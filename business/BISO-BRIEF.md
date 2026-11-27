@@ -27,7 +27,7 @@ How fast can these be closed, and how do we know they are really closed?
 | Critical findings (OpenVAS) | 11 | 2 |
 | Open network ports | 28 | 12 |
 | Urgent problems fixed inside the 7-day target | | 10 of 10, in 0 to 3 days |
-| Average time to fix | | 2.2 days |
+| Average time to fix (MTTR) | | 1.6 days per ticket ([how counted](../METRICS.md)) |
 | Licence cost | | $0 (free and community editions) |
 
 **How we know:** every fix was tested from the attacker's position, then confirmed by re-scanning with the tool that first found it. That check caught two fixes that looked done but were not.

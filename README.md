@@ -1,6 +1,10 @@
 # Vulnerability Management Lab
 
+![Vulnerability Management Lab: MTTR 1.6 days, 10 of 10 P1 fixed on time, critical findings 11 to 2, no KEV left unmanaged](dashboard/social-preview.png)
+
 **Status:** First cycle finished on 27 Nov 2026. Next: scans with login credentials.
+
+**Start here:** [Executive dashboard](DASHBOARD.md) · [One-page brief](business/BISO-BRIEF.md) · [How metrics are counted](METRICS.md) · [Evidence index](EVIDENCE.md)
 
 ## In one paragraph
 
@@ -14,8 +18,11 @@ I built a small, isolated lab network and pointed three security scanners at one
 | OpenVAS: critical / high findings | 11 / 8 | 2 / 3 |
 | Nessus: critical / high findings | 7 / 4 | 2 / 1 |
 | Qualys: confirmed findings (most severe level) | 74 (4) | 51 (0) |
-| Urgent problems fixed on time | | 10 of 10 |
+| Urgent (P1) tickets fixed on time | | 10 of 10 |
+| Average time to fix (MTTR) | | 1.6 days |
 | Urgent problems accepted as risk | | 1 |
+
+Metrics are counted per ticket. See [METRICS.md](METRICS.md) for the method and why the issue register shows different figures.
 
 **How the problems were fixed:** turned off 4 unsafe services, changed the settings of 4, replaced 2 weak keys or certificates. Nothing was patched, because the server's operating system stopped getting updates in 2013.
 
@@ -75,24 +82,21 @@ Each scanner saw a different picture. None saw everything.
 
 ## Lab network
 
-```mermaid
-flowchart LR
-    internet((Internet)) --- nat[VirtualBox NAT] --- pf["pfSense<br/>10.10.10.1"]
-    subgraph labnet["lab-net 10.10.10.0/24 (internal only)"]
-        pf
-        kali["Kali: OpenVAS, Nessus<br/>10.10.10.101"]
-        qualys["Qualys scanner<br/>10.10.10.102"]
-        ms2["Metasploitable 2 (target)<br/>10.10.10.100"]
-    end
-    pf --- kali
-    pf --- qualys
-    pf --- ms2
-    kali -- scans --> ms2
-    qualys -- scans --> ms2
-    ms2 --x|"outbound blocked"| pf
-```
+![Lab network: pfSense joins Kali, the Qualys scanner and the targets on an internal network; outbound traffic from the target is blocked](architecture/lab-network.png)
 
-More detail: [architecture/NETWORK.md](architecture/NETWORK.md).
+Rules and details: [architecture/NETWORK.md](architecture/NETWORK.md).
+
+## Screenshots
+
+| Before: Nessus finds 7 critical problems | After: backdoor ports refused from the attacker's machine |
+|---|---|
+| ![Nessus Run 3 before fixes: 7 critical findings](scans/non-credentialed/nessus/2026-11-26_nessus-run3-ungrouped-1.png) | ![Kali: ports 21 and 1524 refused](evidence/2026-11-26_kali-vt001-ports-21-1524-refused.png) |
+| **After: Nessus final re-scan, 2 critical left** | **A fix that broke the training site (rolled back)** |
+| ![Nessus Run 3c after fixes](scans/non-credentialed/nessus/2026-11-27_nessus-run3c-ungrouped-1.png) | ![DVWA returning HTTP 500 after PHP-CGI was disabled](evidence/2026-11-26_kali-vt010-dvwa-broken-500.png) |
+| **Listening ports after the fixes** | **New certificate on mail and database ports** |
+| ![netstat after fixes](evidence/2026-11-26_ms2-netstat-after-1.png) | ![New TLS certificate on ports 25 and 5432](evidence/2026-11-27_kali-vt011-smtp-postgres-new-cert.png) |
+
+More: [evidence index](EVIDENCE.md).
 
 ## Program documents
 
@@ -100,7 +104,7 @@ Each role in a security program leaves a record. These are the records for this 
 
 | Role | Document | What it answers |
 |---|---|---|
-| Business leader | [One-page brief](business/BISO-BRIEF.md) | What changed, what it cost, what decisions are needed |
+| Business leader | [Executive dashboard](DASHBOARD.md), [one-page brief](business/BISO-BRIEF.md) | What changed, what it cost, what decisions are needed |
 | Security architect | [Network](architecture/NETWORK.md), [threat model](architecture/THREAT-MODEL-STRIDE.md), [decision records](architecture/adr/) | How the lab is built, what could go wrong, why each choice was made |
 | Policy owner | [POL-001 remediation standard](governance/POL-001_vulnerability-remediation-standard.md) | How fast each priority must be fixed, and how a fix is proved |
 | Vulnerability manager | [Remediation register](governance/REMEDIATION-REGISTER.md), [tickets](governance/TICKETS-P1_metasploitable2.md) | Every issue, deadline, fix date, and the time-to-fix metrics |

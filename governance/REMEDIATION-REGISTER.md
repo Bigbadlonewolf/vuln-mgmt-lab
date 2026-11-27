@@ -2,9 +2,9 @@
 
 Exported from the live tracker on 27 Nov 2026. Issue numbers come from the first OpenVAS scan (24 Nov). Due date = scan date + the days allowed for the tier ([POL-001](POL-001_vulnerability-remediation-standard.md)). CSV copy: [data/remediation-register.csv](../data/remediation-register.csv).
 
-**Mean time to remediate (fixed issues): 2.2 days.** **Deadline compliance: 6 of 6 (100%).**
+This is the **inventory view**: every issue from the first scan, any priority. Issue-level figures: 6 issues fully fixed, all on time, average 2.2 days (clock from 24 Nov).
 
-MTTR counts only issues fully fixed. Accepted and partly fixed issues are excluded, so the figure is not flattered by them.
+**Headline metrics are counted per ticket, not per issue.** Ticket view: MTTR 1.6 days, 10 of 10 on time. Why the two differ, and the standard used: [METRICS.md](../METRICS.md).
 
 | # | Issue | Tier | Due | Fixed | Days to fix | Met deadline | Why this tier | KEV | Max EPSS | Scan confirmed | Fix | Status / notes |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
