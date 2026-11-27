@@ -1,0 +1,428 @@
+Scan Results,11/26/2026 at 12:31:26 (GMT-0500)
+Independent security Research,,,,New York,United States of America,
+Lanre Oluokun,ndepe3lu,Manager
+
+Launch Date,Active Hosts,Total Hosts,Type,Status,Reference,Scanner Appliance,Duration,Scan Title,Asset Groups,IPs,Excluded IPs,Option Profile
+11/26/2026 at 10:44:26 (GMT-0500),1,1,On-demand,Finished,scan/1795707912.79306,"lab-qualys-scanner (Scanner 15.5.7-1, Vulnerability Signatures 2.6.753-2)",01:33:18,Run2b-QUALYS-noncred-fullTCP-MS2,,10.10.10.100,,Lab-FullTCP
+
+IP,DNS,NetBIOS,OS,IP Status,QID,Title,Type,Severity,Port,Protocol,FQDN,SSL,CVE ID,Vendor Reference,Bugtraq ID,Threat,Impact,Solution,Exploitability,Associated Malware,Results,PCI Vuln,Instance,Category
+10.10.10.100,metasploitable.localdomain,METASPLOITABLE,Linux 2.2-2.6,"host scanned, found vuln",86857,Apache Tomcat Web Application Manager Accessible Using Default Credentials,Vuln,5,8180,tcp,,,"CVE-2009-3099, CVE-2009-3548, CVE-2009-4189, CVE-2010-0557, CVE-2010-4094",,"36954, 36253, 37086, 38084, 44172","Apache Tomcat is a Java-based Web server for multiple operating systems.
+ 
+Apache Tomcat Web Application Manager is accessible using default credentials.  
+Detection tries to look for following username:password combinations: 
+admin:admin  
+admin:  
+admin:password  
+admin:Password1  
+admin:12345 
+admin:123456 
+tomcat:tomcat  
+tomcat:admin  
+ovwebusr:OvW*busr1  
+j2deployer:j2deployer  
+cxsdk:kdsxc  
+administrator:  
+admin:j5Brn9  
+ADMIN:ADMIN  
+admin:tomcat  
+root:root  
+root:changethis  
+xampp:xampp  
+tomcat:changethis  
+role1:role1  
+role:changethis  
+QCC:QLogic66  
+both:tomcat  
+manager:manager  
+role1:tomcat  
+root:Password1  
+root:changethis  
+root:password  
+root:password1  
+root:r00t  
+root:toor  
+tomcat:s3cret  
+tomcat:password1  
+tomcat:password  
+tomcat:  
+Note: Increase ""failureCount"" in ""server.xml"" to allow our scanner try all the above combinations. Refer to LockOutRealm (https://tomcat.apache.org/tomcat-7.0-doc/realm-howto.htmlLockOutRealm) for more info.",Successfully exploiting this issue may allow attackers to obtain administrative access to the application.,Change the default passwords by editing the tomcat-users.xml file located in the /conf/ subdirectory of the Tomcat installation.,"Source: Core Security
+Reference:CVE-2010-4094
+Description:HP Rational Quality Manager Backdoor Account Code Execution Exploit - Core Security Category : Exploits/Remote
+Reference:CVE-2010-0557
+Description:IBM Cognos Server Backdoor Account Remote Exploit - Core Security Category : Exploits/Remote
+Reference:CVE-2009-3548
+Description:Tomcat Deploy Manager Default Account Code Execution Exploit - Core Security Category : Exploits/Remote
+Reference:CVE-2010-4094
+Description:HP Rational Quality Manager Server Backdoor Account Code Execution Exploit - Core Security Category : Exploits/Remote
+
+Source: Metasploit
+Reference:CVE-2009-4189
+Description:Tomcat Application Manager Login Utility - Metasploit Ref : /modules/auxiliary/scanner/http/tomcat_mgr_login
+Link:https://github.com/rapid7/metasploit-framework/blob/master//modules/auxiliary/scanner/http/tomcat_mgr_login.rb
+Reference:CVE-2010-0557
+Description:Tomcat Application Manager Login Utility - Metasploit Ref : /modules/auxiliary/scanner/http/tomcat_mgr_login
+Link:https://github.com/rapid7/metasploit-framework/blob/master//modules/auxiliary/scanner/http/tomcat_mgr_login.rb
+Reference:CVE-2010-4094
+Description:Tomcat Application Manager Login Utility - Metasploit Ref : /modules/auxiliary/scanner/http/tomcat_mgr_login
+Link:https://github.com/rapid7/metasploit-framework/blob/master//modules/auxiliary/scanner/http/tomcat_mgr_login.rb
+Reference:CVE-2009-3548
+Description:Tomcat Application Manager Login Utility - Metasploit Ref : /modules/auxiliary/scanner/http/tomcat_mgr_login
+Link:https://github.com/rapid7/metasploit-framework/blob/master//modules/auxiliary/scanner/http/tomcat_mgr_login.rb
+Reference:CVE-2009-4189
+Description:Apache Tomcat Manager Application Deployer Authenticated Code Execution - Metasploit Ref : /modules/exploit/multi/http/tomcat_mgr_deploy
+Link:https://github.com/rapid7/metasploit-framework/blob/master//modules/exploits/multi/http/tomcat_mgr_deploy.rb
+Reference:CVE-2010-0557
+Description:Apache Tomcat Manager Application Deployer Authenticated Code Execution - Metasploit Ref : /modules/exploit/multi/http/tomcat_mgr_deploy
+Link:https://github.com/rapid7/metasploit-framework/blob/master//modules/exploits/multi/http/tomcat_mgr_deploy.rb
+Reference:CVE-2010-4094
+Description:Apache Tomcat Manager Application Deployer Authenticated Code Execution - Metasploit Ref : /modules/exploit/multi/http/tomcat_mgr_deploy
+Link:https://github.com/rapid7/metasploit-framework/blob/master//modules/exploits/multi/http/tomcat_mgr_deploy.rb
+Reference:CVE-2009-3548
+Description:Apache Tomcat Manager Application Deployer Authenticated Code Execution - Metasploit Ref : /modules/exploit/multi/http/tomcat_mgr_deploy
+Link:https://github.com/rapid7/metasploit-framework/blob/master//modules/exploits/multi/http/tomcat_mgr_deploy.rb
+Reference:CVE-2009-4189
+Description:Apache Tomcat Manager Application Deployer Authenticated Code Execution - Metasploit Ref : /modules/exploit/multi/http/glassfish_deployer
+Link:https://github.com/rapid7/metasploit-framework/blob/master//modules/exploits/multi/http/tomcat_mgr_deploy.rb
+Reference:CVE-2010-0557
+Description:Apache Tomcat Manager Application Deployer Authenticated Code Execution - Metasploit Ref : /modules/exploit/multi/http/glassfish_deployer
+Link:https://github.com/rapid7/metasploit-framework/blob/master//modules/exploits/multi/http/tomcat_mgr_deploy.rb
+Reference:CVE-2010-4094
+Description:Apache Tomcat Manager Application Deployer Authenticated Code Execution - Metasploit Ref : /modules/exploit/multi/http/glassfish_deployer
+Link:https://github.com/rapid7/metasploit-framework/blob/master//modules/exploits/multi/http/tomcat_mgr_deploy.rb
+Reference:CVE-2009-3548
+Description:Apache Tomcat Manager Application Deployer Authenticated Code Execution - Metasploit Ref : /modules/exploit/multi/http/glassfish_deployer
+Link:https://github.com/rapid7/metasploit-framework/blob/master//modules/exploits/multi/http/tomcat_mgr_deploy.rb
+Reference:CVE-2009-4189
+Description:Apache Tomcat Manager Application Deployer Authenticated Code Execution - Metasploit Ref : /modules/exploit/windows/http/ultraminihttp_bof
+Link:https://github.com/rapid7/metasploit-framework/blob/master//modules/exploits/multi/http/tomcat_mgr_deploy.rb
+Reference:CVE-2010-0557
+Description:Apache Tomcat Manager Application Deployer Authenticated Code Execution - Metasploit Ref : /modules/exploit/windows/http/ultraminihttp_bof
+Link:https://github.com/rapid7/metasploit-framework/blob/master//modules/exploits/multi/http/tomcat_mgr_deploy.rb
+Reference:CVE-2010-4094
+Description:Apache Tomcat Manager Application Deployer Authenticated Code Execution - Metasploit Ref : /modules/exploit/windows/http/ultraminihttp_bof
+Link:https://github.com/rapid7/metasploit-framework/blob/master//modules/exploits/multi/http/tomcat_mgr_deploy.rb
+Reference:CVE-2009-3548
+Description:Apache Tomcat Manager Application Deployer Authenticated Code Execution - Metasploit Ref : /modules/exploit/windows/http/ultraminihttp_bof
+Link:https://github.com/rapid7/metasploit-framework/blob/master//modules/exploits/multi/http/tomcat_mgr_deploy.rb
+Reference:CVE-2009-3548
+Description:Apache Tomcat Manager Authenticated Upload Code Execution - Metasploit Ref : /modules/exploit/multi/http/tomcat_mgr_upload
+Link:https://github.com/rapid7/metasploit-framework/blob/master//modules/exploits/multi/http/tomcat_mgr_upload.rb
+Reference:CVE-2009-4189
+Description:Apache Tomcat Manager Authenticated Upload Code Execution - Metasploit Ref : /modules/exploit/multi/http/tomcat_mgr_upload
+Link:https://github.com/rapid7/metasploit-framework/blob/master//modules/exploits/multi/http/tomcat_mgr_upload.rb
+Reference:CVE-2010-0557
+Description:Apache Tomcat Manager Authenticated Upload Code Execution - Metasploit Ref : /modules/exploit/multi/http/tomcat_mgr_upload
+Link:https://github.com/rapid7/metasploit-framework/blob/master//modules/exploits/multi/http/tomcat_mgr_upload.rb
+Reference:CVE-2010-4094
+Description:Apache Tomcat Manager Authenticated Upload Code Execution - Metasploit Ref : /modules/exploit/multi/http/tomcat_mgr_upload
+Link:https://github.com/rapid7/metasploit-framework/blob/master//modules/exploits/multi/http/tomcat_mgr_upload.rb
+
+Source: The Exploit-DB
+Reference:CVE-2009-3099
+Description:HP Operations Manager - Default Manager 8.1 Account Remote Security - The Exploit-DB Ref : 33210
+Link:http://www.exploit-db.com/exploits/33210
+Reference:CVE-2009-4189
+Description:Apache Tomcat Manager - Application Deployer (Authenticated) Code Execution (Metasploit) - The Exploit-DB Ref : 16317
+Link:http://www.exploit-db.com/exploits/16317
+Reference:CVE-2010-0557
+Description:Apache Tomcat Manager - Application Deployer (Authenticated) Code Execution (Metasploit) - The Exploit-DB Ref : 16317
+Link:http://www.exploit-db.com/exploits/16317
+Reference:CVE-2010-4094
+Description:Apache Tomcat Manager - Application Deployer (Authenticated) Code Execution (Metasploit) - The Exploit-DB Ref : 16317
+Link:http://www.exploit-db.com/exploits/16317
+Reference:CVE-2009-3548
+Description:Apache Tomcat Manager - Application Deployer (Authenticated) Code Execution (Metasploit) - The Exploit-DB Ref : 16317
+Link:http://www.exploit-db.com/exploits/16317
+Reference:CVE-2009-3548
+Description:Apache Tomcat Manager - Application Upload (Authenticated) Code Execution (Metasploit) - The Exploit-DB Ref : 31433
+Link:http://www.exploit-db.com/exploits/31433
+
+Source: exploitdb
+Reference:CVE-2009-3548
+Description:Apache Tomcat Manager - Application Deployer (Authenticated) Code Execution (Metasploit)
+Link:https://www.exploit-db.com/exploits/16317
+Reference:CVE-2009-3548
+Description:Apache Tomcat Manager - Application Upload (Authenticated) Code Execution (Metasploit)
+Link:https://www.exploit-db.com/exploits/31433
+Reference:CVE-2009-3099
+Description:HP Operations Manager - Default Manager 8.1 Account Remote Security
+Link:https://www.exploit-db.com/exploits/33210
+Reference:CVE-2010-0557
+Description:Apache Tomcat Manager - Application Deployer (Authenticated) Code Execution (Metasploit)
+Link:https://www.exploit-db.com/exploits/16317
+Reference:CVE-2009-4189
+Description:Apache Tomcat Manager - Application Deployer (Authenticated) Code Execution (Metasploit)
+Link:https://www.exploit-db.com/exploits/16317
+Reference:CVE-2010-4094
+Description:Apache Tomcat Manager - Application Deployer (Authenticated) Code Execution (Metasploit)
+Link:https://www.exploit-db.com/exploits/16317
+Reference:CVE-2010-4094
+Description:Apache Tomcat Manager - Authenticated Application Upload Code Execution (Metasploit)
+Link:https://www.exploit-db.com/exploits/31433
+Reference:CVE-2010-0557
+Description:Apache Tomcat Manager - Authenticated Application Upload Code Execution (Metasploit)
+Link:https://www.exploit-db.com/exploits/31433
+Reference:CVE-2009-4189
+Description:Apache Tomcat Manager - Authenticated Application Upload Code Execution (Metasploit)
+Link:https://www.exploit-db.com/exploits/31433
+
+Source: seebug
+Reference:CVE-2009-3548
+Description:Apache Tomcat Manager Application Deployer Authenticated Code Execution
+Link:https://www.seebug.org/vuldb/ssvid-70835
+Reference:CVE-2009-3548
+Description:Apache Tomcat Manager - Application Upload Authenticated Code Execution
+Link:https://www.seebug.org/vuldb/ssvid-84760
+Reference:CVE-2009-3099
+Description:HP Operations Manager Default Manager 8.1 Account Remote Security Vulnerability
+Link:https://www.seebug.org/vuldb/ssvid-86451
+
+Source: saint
+Reference:CVE-2009-3548
+Description:HP Performance Manager Apache Tomcat Policy Bypass
+Link:https://my.saintcorporation.com/cgi-bin/exploit_info/hp_performance_mngr_tomcat_default_password
+Reference:CVE-2010-0557
+Description:IBM Cognos Express Server Backdoor Account Remote Code Execution
+Link:https://my.saintcorporation.com/cgi-bin/exploit_info/ibm_cognos_express_backdoor_account
+Reference:CVE-2010-4094
+Description:IBM Rational Quality Manager and Test Lab Manager Policy Bypass
+Link:https://my.saintcorporation.com/cgi-bin/exploit_info/ibm_rational_quality_manager_default_credentials
+
+Source: packetstorm
+Reference:CVE-2009-3548
+Description:Apache Tomcat Manager Code Execution
+Link:https://packetstormsecurity.com/files/125021/Apache-Tomcat-Manager-Code-Execution.html
+Reference:CVE-2010-0557
+Description:Apache Tomcat Manager Code Execution
+Link:https://packetstormsecurity.com/files/125021/Apache-Tomcat-Manager-Code-Execution.html
+Reference:CVE-2009-4189
+Description:Apache Tomcat Manager Code Execution
+Link:https://packetstormsecurity.com/files/125021/Apache-Tomcat-Manager-Code-Execution.html
+Reference:CVE-2010-4094
+Description:Apache Tomcat Manager Code Execution
+Link:https://packetstormsecurity.com/files/125021/Apache-Tomcat-Manager-Code-Execution.html
+
+Source: metasploit
+Reference:CVE-2009-3548
+Description:Apache Tomcat Manager Application Deployer Authenticated Code Execution
+Link:https://github.com/rapid7/metasploit-framework
+Reference:CVE-2010-0557
+Description:Apache Tomcat Manager Application Deployer Authenticated Code Execution
+Link:https://github.com/rapid7/metasploit-framework
+Reference:CVE-2009-4189
+Description:Apache Tomcat Manager Application Deployer Authenticated Code Execution
+Link:https://github.com/rapid7/metasploit-framework
+Reference:CVE-2010-4094
+Description:Apache Tomcat Manager Application Deployer Authenticated Code Execution
+Link:https://github.com/rapid7/metasploit-framework
+Reference:CVE-2010-0557
+Description:Apache Tomcat Manager Authenticated Upload Code Execution
+Link:https://raw.githubusercontent.com/rapid7/metasploit-framework/master/modules/exploits/multi/http/tomcat_mgr_upload.rb
+Reference:CVE-2009-3548
+Description:Tomcat Application Manager Login Utility
+Link:https://raw.githubusercontent.com/rapid7/metasploit-framework/master/modules/auxiliary/scanner/http/tomcat_mgr_login.rb
+Reference:CVE-2009-4189
+Description:Apache Tomcat Manager Application Deployer Authenticated Code Execution
+Link:https://raw.githubusercontent.com/rapid7/metasploit-framework/master/modules/exploits/multi/http/tomcat_mgr_deploy.rb
+Reference:CVE-2009-4189
+Description:Tomcat Application Manager Login Utility
+Link:https://raw.githubusercontent.com/rapid7/metasploit-framework/master/modules/auxiliary/scanner/http/tomcat_mgr_login.rb
+Reference:CVE-2009-4189
+Description:Apache Tomcat Manager Authenticated Upload Code Execution
+Link:https://raw.githubusercontent.com/rapid7/metasploit-framework/master/modules/exploits/multi/http/tomcat_mgr_upload.rb
+Reference:CVE-2010-0557
+Description:Apache Tomcat Manager Application Deployer Authenticated Code Execution
+Link:https://raw.githubusercontent.com/rapid7/metasploit-framework/master/modules/exploits/multi/http/tomcat_mgr_deploy.rb
+Reference:CVE-2010-0557
+Description:Tomcat Application Manager Login Utility
+Link:https://raw.githubusercontent.com/rapid7/metasploit-framework/master/modules/auxiliary/scanner/http/tomcat_mgr_login.rb
+Reference:CVE-2009-3548
+Description:Apache Tomcat Manager Application Deployer Authenticated Code Execution
+Link:https://raw.githubusercontent.com/rapid7/metasploit-framework/master/modules/exploits/multi/http/tomcat_mgr_deploy.rb
+Reference:CVE-2009-3548
+Description:Apache Tomcat Manager Authenticated Upload Code Execution
+Link:https://raw.githubusercontent.com/rapid7/metasploit-framework/master/modules/exploits/multi/http/tomcat_mgr_upload.rb
+Reference:CVE-2010-4094
+Description:Apache Tomcat Manager Authenticated Upload Code Execution
+Link:https://raw.githubusercontent.com/rapid7/metasploit-framework/master/modules/exploits/multi/http/tomcat_mgr_upload.rb
+Reference:CVE-2010-4094
+Description:Tomcat Application Manager Login Utility
+Link:https://raw.githubusercontent.com/rapid7/metasploit-framework/master/modules/auxiliary/scanner/http/tomcat_mgr_login.rb
+Reference:CVE-2010-4094
+Description:Apache Tomcat Manager Application Deployer Authenticated Code Execution
+Link:https://raw.githubusercontent.com/rapid7/metasploit-framework/master/modules/exploits/multi/http/tomcat_mgr_deploy.rb
+
+Source: 0day.today
+Reference:CVE-2009-3548
+Description:Apache Tomcat Manager Code Execution Exploit
+Link:https://0day.today/exploit/21853
+Reference:CVE-2010-0557
+Description:Apache Tomcat Manager Code Execution Exploit
+Link:https://0day.today/exploit/21853
+Reference:CVE-2009-4189
+Description:Apache Tomcat Manager Code Execution Exploit
+Link:https://0day.today/exploit/21853
+Reference:CVE-2010-4094
+Description:Apache Tomcat Manager Code Execution Exploit
+Link:https://0day.today/exploit/21853
+Reference:CVE-2010-4094
+Description:Apache Tomcat Manager Code Execution Exploit
+Link:https://raw.githubusercontent.com/vulncheck-oss/0day.today.archive/main/remote-exploits/21853.txt
+Reference:CVE-2010-0557
+Description:Apache Tomcat Manager Code Execution Exploit
+Link:https://raw.githubusercontent.com/vulncheck-oss/0day.today.archive/main/remote-exploits/21853.txt
+Reference:CVE-2009-4189
+Description:Apache Tomcat Manager Code Execution Exploit
+Link:https://raw.githubusercontent.com/vulncheck-oss/0day.today.archive/main/remote-exploits/21853.txt
+Reference:CVE-2009-3548
+Description:Apache Tomcat Manager Code Execution Exploit
+Link:https://raw.githubusercontent.com/vulncheck-oss/0day.today.archive/main/remote-exploits/21853.txt
+
+Source: coreimpact
+Reference:CVE-2009-3548
+Description:Tomcat Deploy Manager Default Account Code Execution Exploit
+Link:https://www.coresecurity.com/core-labs/exploits
+Reference:CVE-2010-0557
+Description:IBM Cognos Server Backdoor Account Remote Exploit
+Link:https://www.coresecurity.com/core-labs/exploits
+Reference:CVE-2010-4094
+Description:HP Rational Quality Manager Backdoor Account Code Execution Exploit
+Link:https://www.coresecurity.com/core-labs/exploits
+
+Source: vulncheck-initial-access
+Reference:CVE-2009-3548
+Description:Apache Tomcat Windows Installer Blank Admin Password Manager WAR Deploy RCE
+Link:https://api.vulncheck.com/v3/index/initial-access?cve=CVE-2009-3548",,"Tomcat Manager Web App at Port:8180 Insecure Password
+Username=""tomcat"" and Password=""tomcat""",yes,,Web server
+10.10.10.100,metasploitable.localdomain,METASPLOITABLE,Linux 2.2-2.6,"host scanned, found vuln",15161,ISC BIND Denial of Service (DoS) Vulnerability (CVE-2015-5477),Vuln,4,53,tcp,,,CVE-2015-5477,aa-01272,,"ISC BIND (Berkley Internet Domain Name) is an implementation of DNS protocols. 
+
+
+BIND Affected versions: 
+All versions of BIND 9 from BIND 9.1.0 (inclusive) through BIND 9.9.7-P1 and BIND 9.10.2-P2 are vulnerable. 
+
+QID Detection Logic: 
+This unauthenticated check detects vulnerable systems by fetching the version information from the BIND service.","An error in the handling of TKEY queries can be exploited by an attacker for use as a denial-of-service vector, as a constructed packet can use the defect to trigger a REQUIRE assertion failure, causing BIND to exit.","Customers are advised to upgrade latest release of  ISC BIND. (https://kb.isc.org/docs/aa-01272) 
+ Patch: 
+Following are links for downloading patches to fix the vulnerabilities:
+  aa-01272 (https://kb.isc.org/docs/aa-01272)","Source: exploitdb
+Reference:CVE-2015-5477
+Description:ISC BIND 9 - TKEY Remote Denial of Service (PoC)
+Link:https://www.exploit-db.com/exploits/37723
+Reference:CVE-2015-5477
+Description:ISC BIND 9 - TKEY (PoC)
+Link:https://www.exploit-db.com/exploits/37721
+
+Source: seebug
+Reference:CVE-2015-5477
+Description:BIND9 TKEY assert Dos
+Link:https://www.seebug.org/vuldb/ssvid-89243
+
+Source: packetstorm
+Reference:CVE-2015-5477
+Description:BIND TKEY Query Denial Of Service
+Link:https://packetstormsecurity.com/files/132926/BIND-TKEY-Query-Denial-Of-Service.html
+Reference:CVE-2015-5477
+Description:BIND TKEY Query Denial of Service
+Link:https://packetstormsecurity.com/files/180552/BIND-TKEY-Query-Denial-of-Service.html
+
+Source: metasploit
+Reference:CVE-2015-5477
+Description:BIND TKEY Query Denial of Service
+Link:https://raw.githubusercontent.com/rapid7/metasploit-framework/master/modules/auxiliary/dos/dns/bind_tkey.rb
+
+Source: 0day.today
+Reference:CVE-2015-5477
+Description:ISC BIND9 TKEY Remote DoS PoC
+Link:https://0day.today/exploit/23970
+Reference:CVE-2015-5477
+Description:BIND9 TKEY Query Denial of Service Exploit
+Link:https://0day.today/exploit/23960
+Reference:CVE-2015-5477
+Description:BIND9 - TKEY PoC Exploit
+Link:https://0day.today/exploit/23948
+Reference:CVE-2015-5477
+Description:BIND9 - TKEY PoC Exploit
+Link:https://raw.githubusercontent.com/vulncheck-oss/0day.today.archive/main/dos-poc/23948.txt
+Reference:CVE-2015-5477
+Description:BIND9 TKEY Query Denial of Service Exploit
+Link:https://raw.githubusercontent.com/vulncheck-oss/0day.today.archive/main/dos-poc/23960.txt
+Reference:CVE-2015-5477
+Description:ISC BIND9 TKEY Remote DoS PoC
+Link:https://raw.githubusercontent.com/vulncheck-oss/0day.today.archive/main/dos-poc/23970.txt
+
+Source: github-exploits
+Reference:CVE-2015-5477
+Description:knqyf263/cve-2015-5477 exploit repository
+Link:https://github.com/knqyf263/cve-2015-5477
+Reference:CVE-2015-5477
+Description:robertdavidgraham/cve-2015-5477 exploit repository
+Link:https://github.com/robertdavidgraham/cve-2015-5477
+Reference:CVE-2015-5477
+Description:xycloops123/TKEY-remote-DoS-vulnerability-exploit exploit repository
+Link:https://github.com/xycloops123/TKEY-remote-DoS-vulnerability-exploit
+
+Source: coreimpact
+Reference:CVE-2015-5477
+Description:ISC BIND TKEY assert DoS
+Link:https://www.coresecurity.com/core-labs/exploits
+
+Source: cisa-kev
+Reference:CVE-2015-5477
+Description:ISC BIND Data Processing Errors Vulnerability
+Link:https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json
+
+Source: gist
+Reference:CVE-2015-5477
+Description:CVE-2015-5477 POC
+Link:https://gist.github.com/bojieli/6d4c370643c6b9f64227
+
+Source: gitlab-exploits
+Reference:CVE-2015-5477
+Description:LinuxGun/cve-2015-5477 exploit repository
+Link:https://gitlab.com/LinuxGun/cve-2015-5477
+
+Source: nist-nvd2
+Reference:CVE-2015-5477
+Description:named in ISC BIND 9.x before 9.9.7-P2 and 9.10.x before 9.10.2-P3 allows remote attackers to cause a denial of service (REQUIRE assertion failure and daemon exit) via TKEY queries.
+Link:https://www.exploit-db.com/exploits/37721/
+Reference:CVE-2015-5477
+Description:named in ISC BIND 9.x before 9.9.7-P2 and 9.10.x before 9.10.2-P3 allows remote attackers to cause a denial of service (REQUIRE assertion failure and daemon exit) via TKEY queries.
+Link:https://www.exploit-db.com/exploits/37723/
+
+Source: vulncheck-threat-actors
+Reference:CVE-2015-5477
+Description:Unattributed
+Link:https://blog.sucuri.net/2015/08/bind9-denial-of-service-exploit-in-the-wild.html
+Reference:CVE-2015-5477
+Description:Ethereal Panda
+Link:https://foresiet.com/wp-content/uploads/2026/11/Foresiet_Global_Threat_Intelligence_Report_October_2026.pdf
+Reference:CVE-2015-5477
+Description:Ethereal Panda
+Link:https://www.cisa.gov/news-events/cybersecurity-advisories/aa26-281a",,Vulnerable ISC BIND - 9.4.2 detected on port 53 over TCP.,no,,DNS and BIND
+10.10.10.100,metasploitable.localdomain,METASPLOITABLE,Linux 2.2-2.6,"host scanned, found vuln",38170,SSL Certificate - Subject Common Name Does Not Match Server FQDN,Vuln,2,25,tcp,,over ssl,,,,"An SSL Certificate associates an entity (person, organization, host, etc.) with a Public Key. In an SSL connection, the client authenticates the remote server using the server's Certificate and extracts the Public Key in the Certificate to establish the secure connection.
+ 
+A certificate whose Subject commonName or subjectAltName does not match the server FQDN offers only encryption without authentication.
+ 
+Please note that a false positive reporting of this vulnerability is possible in the following case:
+ If the common name of the certificate uses a wildcard such as *.somedomainname.com and the reverse DNS resolution of the target IP is not configured. In this case there is no way for Qualys to associate the wildcard common name to the IP. Adding a reverse DNS lookup entry to the target IP will solve this problem.","A man-in-the-middle attacker can exploit this vulnerability in tandem with a DNS cache poisoning attack to lure the client to another server, and then steal all the encryption communication.",Please install a server certificate whose Subject commonName or subjectAltName matches the server FQDN.,,,"Certificate 0 emailAddress=root@ubuntu804-base.localdomain,CN=ubuntu804-base.localdomain,OU=Office_for_Complication_of_Otherwise_Simple_Affairs,O=OCOSA,L=Everywhere,ST=There_is_no_such_thing_outside_US,C=XX (ubuntu804-base.localdomain) doesn't resolve",no,,General remote services
+10.10.10.100,metasploitable.localdomain,METASPLOITABLE,Linux 2.2-2.6,"host scanned, found vuln",38170,SSL Certificate - Subject Common Name Does Not Match Server FQDN,Vuln,2,5432,tcp,,over ssl,,,,"An SSL Certificate associates an entity (person, organization, host, etc.) with a Public Key. In an SSL connection, the client authenticates the remote server using the server's Certificate and extracts the Public Key in the Certificate to establish the secure connection.
+ 
+A certificate whose Subject commonName or subjectAltName does not match the server FQDN offers only encryption without authentication.
+ 
+Please note that a false positive reporting of this vulnerability is possible in the following case:
+ If the common name of the certificate uses a wildcard such as *.somedomainname.com and the reverse DNS resolution of the target IP is not configured. In this case there is no way for Qualys to associate the wildcard common name to the IP. Adding a reverse DNS lookup entry to the target IP will solve this problem.","A man-in-the-middle attacker can exploit this vulnerability in tandem with a DNS cache poisoning attack to lure the client to another server, and then steal all the encryption communication.",Please install a server certificate whose Subject commonName or subjectAltName matches the server FQDN.,,,"Certificate 0 emailAddress=root@ubuntu804-base.localdomain,CN=ubuntu804-base.localdomain,OU=Office_for_Complication_of_Otherwise_Simple_Affairs,O=OCOSA,L=Everywhere,ST=There_is_no_such_thing_outside_US,C=XX (ubuntu804-base.localdomain) doesn't resolve",no,,General remote services
+10.10.10.100,metasploitable.localdomain,METASPLOITABLE,Linux 2.2-2.6,"host scanned, found vuln",42017,Remote Access or Management Service Detected,Ig,3,,,,,,,,"A remote access or remote management service was detected. If such a service is accessible to malicious users it can be used to carry different type of attacks. Malicious users could try to brute force credentials or collect additional information on the service which could enable them in crafting further attacks. 
+ 
+The Results section includes information on the remote access service that was found on the target.
+ 
+Services like Telnet, Rlogin, SSH, windows remote desktop, pcAnywhere, Citrix Management Console, Remote Admin (RAdmin), VNC, OPENVPN and ISAKMP are checked.",Consequences vary by the type of attack.,Expose the remote access or remote management services only to the system administrators or intended users of the system.,,,"Service name: X11 on TCP port 6000.
+Service name: SSH on TCP port 22.
+Apache Tomcat Manager Detected on port: 8180
+Tomcat Manager Application""
+Service name: TFTP on UDP port 69.
+Service name: FTP on TCP port 21.
+Service name: Telnet on TCP port 23.
+Service name: Rlogin TCP port 513.
+Service name: SHELL on TCP port 1524.
+Service name: VNC on TCP port 5900.
+Service name: FTP on TCP port 2121.",no,,General remote services

@@ -1,0 +1,12 @@
+ticket,title,ip,business_unit,tier,detected,detected_by,deadline,fixed,verified,status,reopened,fix_type,exception_ref
+VT-001,Backdoors (vsftpd Ingreslock UnrealIRCd),10.10.10.100,Security Training,P1,2026-11-24,OpenVAS,2026-12-01,2026-11-26,2026-11-27,fixed,0,disable,
+VT-002,Remote services with no login,10.10.10.100,Security Training,P1,2026-11-24,OpenVAS,2026-12-01,2026-11-26,2026-11-27,fixed,0,disable,
+VT-003,Default or weak logins,10.10.10.100,Security Training,P1,2026-11-24,OpenVAS,2026-12-01,2026-11-27,2026-11-27,fixed,1,reconfigure,
+VT-004,Ghostcat Tomcat AJP (KEV),10.10.10.100,Security Training,P1,2026-11-24,OpenVAS,2026-12-01,2026-11-26,2026-11-27,fixed,0,reconfigure,
+VT-005,WebDAV upload and TRACE,10.10.10.100,Security Training,P1,2026-11-24,OpenVAS,2026-12-01,2026-11-26,2026-11-27,fixed,0,reconfigure,
+VT-006,Samba command execution and null session,10.10.10.100,Security Training,P1,2026-11-24,OpenVAS,2026-12-01,2026-11-26,2026-11-27,fixed,0,reconfigure,
+VT-007,ISC BIND (KEV),10.10.10.100,Security Training,P1,2026-11-25,Qualys,2026-12-02,2026-11-26,2026-11-27,fixed,0,disable,
+VT-008,NFS RPC and TFTP exposure,10.10.10.100,Security Training,P1,2026-11-25,Qualys,2026-12-02,2026-11-26,2026-11-27,fixed,0,disable,
+VT-009,Weak Debian SSH host key,10.10.10.100,Security Training,P1,2026-11-26,Nessus,2026-12-03,2026-11-26,2026-11-27,fixed,0,replace,
+VT-010,PHP-CGI CVE-2012-1823 (KEV),10.10.10.100,Security Training,P1,2026-11-24,OpenVAS,2026-12-01,,,accepted,0,,RA-001 amendment 1
+VT-011,Weak Debian keys in TLS certificates,10.10.10.100,Security Training,P1,2026-11-26,Nessus,2026-12-03,2026-11-27,2026-11-27,fixed,0,replace,

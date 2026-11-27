@@ -1,0 +1,45 @@
+{
+  "policy": "POL-001 v1.0",
+  "tiers": {
+    "P1": {
+      "days": 7,
+      "rule": "In CISA KEV, or exploitation proven by a scan"
+    },
+    "P2": {
+      "days": 30,
+      "rule": "CVSS >= 7.0 or EPSS >= 0.10"
+    },
+    "P3": {
+      "days": 90,
+      "rule": "CVSS 4.0 to 6.9, or a configuration weakness"
+    },
+    "P4": {
+      "days": 180,
+      "rule": "Low impact or informational"
+    }
+  },
+  "epss_threshold": 0.1,
+  "cvss_high": 7.0,
+  "cvss_medium": 4.0,
+  "criticality_uplift": {
+    "High": 1,
+    "Medium": 0,
+    "Low": 0
+  },
+  "openvas_min_qod": 70,
+  "proof_patterns": [
+    "\\bactive check\\b",
+    "\\bbackdoor\\b",
+    "\\bdefault credentials\\b",
+    "\\bbrute force logins?\\b",
+    "\\bremote shell\\b",
+    "\\bcommand execution\\b",
+    "\\brce\\b",
+    "\\bremote execution service\\b",
+    "\\btheft of\\b",
+    "\\bdangerous methods\\b",
+    "\\bit was possible to\\b",
+    "\\bexploited by nessus\\b"
+  ],
+  "proof_note": "Heuristic: a confirmed finding whose title or scanner output matches one of these patterns is treated as proven. An analyst confirms every P1 before a ticket is raised."
+}

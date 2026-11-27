@@ -1,0 +1,3 @@
+cveID,vendorProject,product,vulnerabilityName,dateAdded,shortDescription,requiredAction,dueDate,knownRansomwareCampaignUse,notes
+CVE-2020-1938,Apache,Tomcat,Apache Tomcat Improper Privilege Management,2022-03-03,x,x,2022-03-17,Unknown,
+CVE-2015-5477,ISC,BIND,ISC BIND Denial of Service,2026-10-08,x,x,2026-10-29,Unknown,
