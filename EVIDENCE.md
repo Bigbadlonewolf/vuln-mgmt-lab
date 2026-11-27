@@ -155,3 +155,10 @@ Passwords never appear. Where a screen showed one, it was blurred or the screens
 | 27 Nov 2026 | OpenVAS scan | Run 1c requested | [2026-11-27_openvas-run1c-requested.png](evidence/2026-11-27_openvas-run1c-requested.png) |
 | 27 Nov 2026 | Qualys scan | Run 2c launch form (IP corrected before launch) | [2026-11-27_qualys-run2c-launch-form-wrong-ip.png](evidence/2026-11-27_qualys-run2c-launch-form-wrong-ip.png) |
 | 27 Nov 2026 | Qualys scan | Run 2c running | [2026-11-27_qualys-run2c-running.png](evidence/2026-11-27_qualys-run2c-running.png) |
+| 27 Nov 2026 | Phase 2 build | Ubuntu-Target install complete, OpenSSH installed | [2026-11-27_ubuntu-target-install-complete.png](evidence/2026-11-27_ubuntu-target-install-complete.png) |
+| 27 Nov 2026 | Phase 2 build | Ubuntu-Target VM: ISO removed, lab-net | [2026-11-27_ubuntu-target-vm-settings-labnet.png](evidence/2026-11-27_ubuntu-target-vm-settings-labnet.png) |
+| 27 Nov 2026 | Phase 2 build | Ubuntu-Target: scansvc in sudo group | [2026-11-27_ubuntu-target-scansvc-sudo-group.png](evidence/2026-11-27_ubuntu-target-scansvc-sudo-group.png) |
+| 27 Nov 2026 | Phase 2 build | Ubuntu-Target static IP 10.10.10.50 | [2026-11-27_ubuntu-target-static-ip.png](evidence/2026-11-27_ubuntu-target-static-ip.png) |
+| 27 Nov 2026 | Phase 2 build | Kali to Ubuntu-Target: scansvc SSH + sudo (ALL : ALL) ALL | [2026-11-27_ubuntu-target-scansvc-ssh-sudo-verified.png](evidence/2026-11-27_ubuntu-target-scansvc-ssh-sudo-verified.png) |
+| 27 Nov 2026 | Phase 2 build | Ubuntu-Target snapshot before credentialed scan | [2026-11-27_ubuntu-target-snapshot.png](evidence/2026-11-27_ubuntu-target-snapshot.png) |
+| 27 Nov 2026 | Phase 2 build | WinServer_Target VM: 4 GB, 2 vCPU, 50 GB, Server 2022 eval ISO, lab-net | [2026-11-27_winserver-target-vm-settings-labnet.png](evidence/2026-11-27_winserver-target-vm-settings-labnet.png) |
