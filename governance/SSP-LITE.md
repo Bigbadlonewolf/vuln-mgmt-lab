@@ -1,0 +1,53 @@
+# System security plan (lite)
+
+## System
+
+| Field | Value |
+|---|---|
+| Name | Vulnerability Management Lab |
+| Purpose | Practise and prove a full scan, rank, fix, verify cycle |
+| Owner | Lanre Oluokun |
+| Data held | None real. Training data only |
+| Impact level | Low (no real data, no business service) |
+
+## Boundary
+
+Everything on the internal VirtualBox network `lab-net` (10.10.10.0/24), plus the pfSense firewall that joins it to the host's NAT network. The host PC and the internet are outside the boundary. pfSense blocks all outbound traffic from the target.
+
+## Inventory
+
+| System | Role | Address | OS | Status |
+|---|---|---|---|---|
+| pfSense 2.7.2 | Firewall, DHCP (.100 to .200), egress block | 10.10.10.1 | FreeBSD | Running |
+| Kali Linux 2026.3 | OpenVAS and Nessus scanner, admin box | 10.10.10.101 | Debian-based | Running |
+| Qualys CE scanner appliance | Qualys scanner | 10.10.10.102 | Vendor appliance | Running when scanning |
+| Metasploitable 2 | Target | 10.10.10.100 | Ubuntu 8.04 (end of life) | Running; retire by 31 Dec 2026 |
+| Ubuntu Server 26.04.1 | Target (planned) | DHCP | Ubuntu 26.04.1 | VM created, not installed |
+| Windows Server (evaluation) | Target (planned) | DHCP | Windows Server | VM created, not installed |
+| Host PC | Runs VirtualBox 7.2.22 | Outside boundary | Windows | i7-8700, 64 GB memory |
+
+## Network services on the target after the fixes
+
+22 SSH, 23 Telnet, 25 SMTP, 80 HTTP, 139/445 SMB, 2121 FTP, 3306 MySQL, 5432 PostgreSQL, 5900 VNC, 6000 X11, 8180 Tomcat. AJP 8009 listens on localhost only. Source: `netstat` 26 Nov 2026 and Nessus Run 3c.
+
+## Accounts with privileged access
+
+| Account | Where | Purpose | Control |
+|---|---|---|---|
+| msfadmin | Target | Operator login | Default password kept (RA-001 amendment 2); blocked from FTP |
+| scansvc | Target | Credentialed scanning | Full sudo; unique lab-only password; blocked from FTP |
+| admin | pfSense | Firewall admin | Password change not yet recorded in evidence (action) |
+
+## Continuous monitoring
+
+| Activity | How often |
+|---|---|
+| Non-credentialed scan, all three scanners | After every change, and monthly |
+| Credentialed scan, all three scanners | Monthly, once set up |
+| CISA KEV and EPSS check of open findings | Weekly |
+| Review of risk acceptances | By each review date (90 days maximum) |
+| POA&M milestone check | At each milestone date |
+
+## Related records
+
+[POL-001](POL-001_vulnerability-remediation-standard.md) · [Risk register](RISK-REGISTER.md) · [Control mapping](CONTROL-MAPPING.md) · [Remediation register](REMEDIATION-REGISTER.md) · [Threat model](../architecture/THREAT-MODEL-STRIDE.md)

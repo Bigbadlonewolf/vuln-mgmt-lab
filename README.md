@@ -73,17 +73,49 @@ Each scanner saw a different picture. None saw everything.
 - **The wrong passwords.** I changed the passwords for the database and admin web page. OpenVAS showed the server's own user accounts still had default passwords. Fixed the same day. Nessus never tested those logins, so trusting one scanner would have closed this too early.
 - **A fix that broke things.** Turning off one service stopped an attack on the KEV list, and also took down the training websites on the server. I undid the change within minutes and accepted the risk in writing, because the server exists to run those websites.
 
+## Lab network
+
+```mermaid
+flowchart LR
+    internet((Internet)) --- nat[VirtualBox NAT] --- pf["pfSense<br/>10.10.10.1"]
+    subgraph labnet["lab-net 10.10.10.0/24 (internal only)"]
+        pf
+        kali["Kali: OpenVAS, Nessus<br/>10.10.10.101"]
+        qualys["Qualys scanner<br/>10.10.10.102"]
+        ms2["Metasploitable 2 (target)<br/>10.10.10.100"]
+    end
+    pf --- kali
+    pf --- qualys
+    pf --- ms2
+    kali -- scans --> ms2
+    qualys -- scans --> ms2
+    ms2 --x|"outbound blocked"| pf
+```
+
+More detail: [architecture/NETWORK.md](architecture/NETWORK.md).
+
+## Program documents
+
+Each role in a security program leaves a record. These are the records for this lab.
+
+| Role | Document | What it answers |
+|---|---|---|
+| Business leader | [One-page brief](business/BISO-BRIEF.md) | What changed, what it cost, what decisions are needed |
+| Security architect | [Network](architecture/NETWORK.md), [threat model](architecture/THREAT-MODEL-STRIDE.md), [decision records](architecture/adr/) | How the lab is built, what could go wrong, why each choice was made |
+| Policy owner | [POL-001 remediation standard](governance/POL-001_vulnerability-remediation-standard.md) | How fast each priority must be fixed, and how a fix is proved |
+| Vulnerability manager | [Remediation register](governance/REMEDIATION-REGISTER.md), [tickets](governance/TICKETS-P1_metasploitable2.md) | Every issue, deadline, fix date, and the time-to-fix metrics |
+| Risk manager | [Risk register](governance/RISK-REGISTER.md), [RA-001](governance/RA-001_risk-acceptance_training-apps.md), [RA-002](governance/RA-002_risk-acceptance_ssh-legacy-algorithms.md) | Which risks remain, who owns them, why they are accepted |
+| System security officer | [System security plan](governance/SSP-LITE.md), [POA&M-001](governance/POAM-001_eol-os_metasploitable2.md) | What is in scope, how it is monitored, the plan for what cannot be fixed now |
+| Compliance | [Control mapping](governance/CONTROL-MAPPING.md) | Which NIST, CIS, ISO 27001 and NYDFS controls the work supports |
+
 ## Records
 
 | File | What it is |
 |---|---|
-| [Tickets](governance/TICKETS-P1_metasploitable2.md) | All 11 urgent problems: fix, proof, re-scan result |
-| [RA-001](governance/RA-001_risk-acceptance_training-apps.md) | Risk accepted: training websites, one KEV item, one default password |
-| [RA-002](governance/RA-002_risk-acceptance_ssh-legacy-algorithms.md) | Risk accepted: old remote-login encryption, kept so scanners can log in |
-| [POA&M-001](governance/POAM-001_eol-os_metasploitable2.md) | Plan to retire the outdated server by 31 Dec 2026 |
 | [Scan results](scans/) | Every scan report, split into non-credentialed and credentialed |
-| [Build report](reports/2026-11-25_VM-Lab-Build-Report.docx) | Step-by-step record with screenshots |
-| [Evidence](evidence/) | Dated screenshots for every claim |
+| [Build report](reports/BUILD-REPORT.md) | Step-by-step record with screenshots (also as [Word](reports/2026-11-25_VM-Lab-Build-Report.docx)) |
+| [Evidence index](EVIDENCE.md) | Every screenshot, by date, tied to its ticket |
+| [Data](data/) | CVE, KEV and EPSS lists, workbooks, remediation register CSV |
 
 The work follows NIST CSF 2.0 (ID.RA-06, GV.RM), NIST SP 800-53 (RA-5, RA-7, SI-2, CA-5, SC-7) and NIST IR 8286.
 
@@ -115,6 +147,10 @@ The work follows NIST CSF 2.0 (ID.RA-06, GV.RM), NIST SP 800-53 (RA-5, RA-7, SI-
 | Metasploitable 2 | The target | 10.10.10.100 |
 
 All machines run in VirtualBox on one PC (Intel i7-8700, 64 GB memory).
+
+## Licence
+
+Text and images: [CC BY 4.0](LICENSE). Scanner reports belong to their tools' output formats and are shared as evidence.
 
 ## Next
 

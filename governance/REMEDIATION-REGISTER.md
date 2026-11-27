@@ -1,0 +1,24 @@
+# Remediation register
+
+Exported from the live tracker on 27 Nov 2026. Issue numbers come from the first OpenVAS scan (24 Nov). Due date = scan date + the days allowed for the tier ([POL-001](POL-001_vulnerability-remediation-standard.md)). CSV copy: [data/remediation-register.csv](../data/remediation-register.csv).
+
+**Mean time to remediate (fixed issues): 2.2 days.** **Deadline compliance: 6 of 6 (100%).**
+
+MTTR counts only issues fully fixed. Accepted and partly fixed issues are excluded, so the figure is not flattered by them.
+
+| # | Issue | Tier | Due | Fixed | Days to fix | Met deadline | Why this tier | KEV | Max EPSS | Scan confirmed | Fix | Status / notes |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| 1 | End-of-life OS (Ubuntu 8.04) | P1 | 2026-12-01 |  |  |  | No vendor fixes since 2013 | - | - | Yes | Retire or replace | Contained 23 Nov (isolated network, egress blocked). Retirement under POA&M-001 by 31 Dec 2026 |
+| 2 | Backdoors (vsftpd, Ingreslock, UnrealIRCd) | P1 | 2026-12-01 | 2026-11-26 | 2 | Y | Scan got a root shell | N | 0.96184 | Yes, root shell | Disable services | VT-001. Verified by Nessus 3b, OpenVAS 1b, Qualys 2c |
+| 3 | Remote code execution, no login (DistCC, dRuby, Java RMI, r-services) | P1 | 2026-12-01 | 2026-11-26 | 2 | Y | Scan ran commands | N | 0.87359 | Yes | Disable services | VT-002. Verified by OpenVAS 1b, Qualys 2c |
+| 4 | Default or weak logins | P1 | 2026-12-01 | 2026-11-27 | 3 | Y | Scan logged in | N | 0.53338 | Yes, logged in | Change passwords, lock accounts | VT-003. Reopened after OpenVAS 1b (OS accounts), re-fixed same day, verified by OpenVAS 1c. msfadmin default kept (RA-001 amendment 2) |
+| 5 | Outdated web software (Ghostcat, PHP-CGI and others) | P1 | 2026-12-01 |  |  |  | 2 CVEs in KEV; PHP-CGI exploited by scan | Y | 0.99998 | Yes | Mitigate / accept | Ghostcat mitigated (VT-004, verified). PHP-CGI accepted (VT-010, RA-001 amendment 1). Version findings under POA&M-001 |
+| 6 | Web server misconfiguration (PUT upload, TRACE) | P1 | 2026-12-01 | 2026-11-26 | 2 | Y | PUT upload worked | N | 0.37022 | Yes | Harden Apache | VT-005. Verified by Nessus 3b, OpenVAS 1b. /doc listing and phpinfo remain |
+| 7 | Deliberately vulnerable apps (DVWA, Mutillidae) | Accepted | 2027-02-22 |  |  |  | Kept as training targets | N | 0.0307 | Yes | None | RA-001, review 22 Feb 2027 |
+| 8 | Samba command execution, null session | P1 | 2026-12-01 | 2026-11-26 | 2 | Y | Scan ran a command | N | 0.49759 | Yes | Reconfigure | VT-006. Verified by Nessus 3b, OpenVAS 1b, Qualys 2c. SMB signing not enforced (P3) |
+| 9 | UnrealIRCd | P2 | 2026-12-24 | 2026-11-26 | 2 | Y | CVSS 8.1, not proven | N | 0.0127 | Version only | Disable | Closed with VT-001 |
+| 10 | Cleartext protocols (Telnet, FTP, VNC) | P3 | 2027-02-22 |  |  |  | Configuration weakness | - | - | Config check | Replace with encrypted versions | Open |
+| 11 | PostgreSQL TLS (5432) | P2 | 2026-12-24 |  |  |  | EPSS 0.99999 (POODLE), not proven | N | 0.99999 | Config check | TLS config + new cert | Weak-key cert replaced (VT-011, verified). Old protocols and ciphers still open |
+| 12 | SSH crypto (22) | P3 | 2027-02-22 |  |  |  | Configuration weakness | - | - | Config check | Replace host key; accept algorithms | Weak host key replaced (VT-009, verified). Legacy algorithms accepted (RA-002) |
+| 13 | SMTP (25) | P2 | 2026-12-24 |  |  |  | EPSS 0.33, not proven | N | 0.33341 | Version/config check | Patch and reconfigure | Weak-key cert replaced (VT-011, verified). STARTTLS injection and VRFY still open |
+| 14 | Network information leaks | P4 | 2027-05-23 |  |  |  | Low impact | N | 0.32154 | Yes | sysctl / firewall, or accept | Open |
