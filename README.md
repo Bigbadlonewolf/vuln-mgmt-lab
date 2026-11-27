@@ -1,0 +1,122 @@
+# Vulnerability Management Lab
+
+**Status:** First cycle finished on 27 Nov 2026. Next: scans with login credentials.
+
+## In one paragraph
+
+I built a small, isolated lab network and pointed three security scanners at one deliberately weak Linux server. The scanners found 11 urgent problems. I fixed 10 of them within 0 to 3 days, against a 7-day target. The eleventh could not be fixed without breaking the server's purpose, so I accepted that risk in writing. I then re-scanned with all three scanners to prove each fix worked. The re-scans caught two fixes that were incomplete. Both were corrected.
+
+## Results
+
+| Measure | Before | After |
+|---|---|---|
+| Open network ports | 28 | 12 |
+| OpenVAS: critical / high findings | 11 / 8 | 2 / 3 |
+| Nessus: critical / high findings | 7 / 4 | 2 / 1 |
+| Qualys: confirmed findings (most severe level) | 74 (4) | 51 (0) |
+| Urgent problems fixed on time | | 10 of 10 |
+| Urgent problems accepted as risk | | 1 |
+
+**How the problems were fixed:** turned off 4 unsafe services, changed the settings of 4, replaced 2 weak keys or certificates. Nothing was patched, because the server's operating system stopped getting updates in 2013.
+
+## Words used in this repo
+
+| Term | Meaning |
+|---|---|
+| Vulnerability | A weakness an attacker could use |
+| Scanner | A tool that checks a computer for known weaknesses |
+| CVSS | A 0 to 10 score for how bad a weakness is |
+| EPSS | The chance (0 to 1) that attackers will use a weakness in the next 30 days |
+| CISA KEV | A US government list of weaknesses attackers are already using |
+| P1, P2, P3, P4 | Priority. P1 is the most urgent |
+| Ticket | A work order: what to fix, by when, and how to prove it |
+| Risk acceptance | A signed decision to live with a risk, with a reason and conditions |
+| POA&M | Plan of action and milestones: a dated plan for a problem that cannot be fixed now |
+| Non-credentialed scan | The scanner looks from outside, without logging in |
+| Credentialed scan | The scanner logs in and checks from inside |
+
+## The situation
+
+The target is Metasploitable 2, a Linux server built to be insecure for training. It runs Ubuntu 8.04 from 2008. It sits on a private lab network. A firewall stops it from reaching the internet. It holds no real data.
+
+## The problem
+
+Each scanner saw a different picture. None saw everything.
+
+| | OpenVAS | Qualys | Nessus |
+|---|---|---|---|
+| Findings | 54 | 307 (73 certain, 234 guesses from version numbers) | 28 |
+| Found that the others missed | A web exploit that worked, a file upload that worked, weak database and remote-desktop passwords | A DNS flaw on the KEV list, a file-transfer service leaking the password file, a default admin login | Encryption keys that can be guessed |
+| Main blind spot | Its default port list missed one service | Most results are guesses | Hides version-based findings, so it missed backdoors and default logins |
+
+## How I worked through it
+
+1. **Scan** with three tools, then scan all 65,535 ports to see what the defaults missed.
+2. **Check each weakness** against CVSS, EPSS and the KEV list.
+3. **Group** hundreds of findings into 17 problems, one fix each.
+4. **Set a priority and a deadline** using a written rule:
+
+   | Priority | Rule | Fix within |
+   |---|---|---|
+   | P1 | On the KEV list, or the scanner proved it works | 7 days |
+   | P2 | High score (CVSS 7+) or likely to be used (EPSS 0.10+) | 30 days |
+   | P3 | Weak settings | 90 days |
+   | P4 | Low impact | 180 days |
+
+5. **Write a ticket** for each P1. In a company, the security team writes the ticket and the system administrator fixes it. Here I did both jobs, so the hand-off is written down.
+6. **Fix and test** each one from the attacker's side. Example: after closing a port, try to connect and show it is refused.
+7. **Re-scan.** A ticket closes only when a re-scan shows the problem gone.
+
+## What the re-scans caught
+
+- **Half a fix.** One problem was weak keys in two places: the remote login service and the email and database encryption. The first fix covered only the remote login. Nessus still flagged the rest. Fixed the next day.
+- **The wrong passwords.** I changed the passwords for the database and admin web page. OpenVAS showed the server's own user accounts still had default passwords. Fixed the same day. Nessus never tested those logins, so trusting one scanner would have closed this too early.
+- **A fix that broke things.** Turning off one service stopped an attack on the KEV list, and also took down the training websites on the server. I undid the change within minutes and accepted the risk in writing, because the server exists to run those websites.
+
+## Records
+
+| File | What it is |
+|---|---|
+| [Tickets](governance/TICKETS-P1_metasploitable2.md) | All 11 urgent problems: fix, proof, re-scan result |
+| [RA-001](governance/RA-001_risk-acceptance_training-apps.md) | Risk accepted: training websites, one KEV item, one default password |
+| [RA-002](governance/RA-002_risk-acceptance_ssh-legacy-algorithms.md) | Risk accepted: old remote-login encryption, kept so scanners can log in |
+| [POA&M-001](governance/POAM-001_eol-os_metasploitable2.md) | Plan to retire the outdated server by 31 Dec 2026 |
+| [Scan results](scans/) | Every scan report, split into non-credentialed and credentialed |
+| [Build report](reports/2026-11-25_VM-Lab-Build-Report.docx) | Step-by-step record with screenshots |
+| [Evidence](evidence/) | Dated screenshots for every claim |
+
+The work follows NIST CSF 2.0 (ID.RA-06, GV.RM), NIST SP 800-53 (RA-5, RA-7, SI-2, CA-5, SC-7) and NIST IR 8286.
+
+## What is still open
+
+| Problem | Plan |
+|---|---|
+| Outdated operating system (critical) | Retire the server by 31 Dec 2026 (POA&M-001) |
+| Old encryption on email and database ports | P2, due 24 Dec 2026 |
+| PHP web exploit on the KEV list | Accepted (RA-001) |
+| Training websites | Accepted (RA-001) |
+| Old remote-login encryption | Accepted (RA-002) |
+
+## Limits
+
+- One person played every role: security, system admin, risk owner and approver. The signed documents say so.
+- Passwords set during the fixes are for this lab only.
+- EPSS scores came from a public copy of the official data, so they are close but not exact.
+- The free Nessus version cannot export reports, so Nessus results are screenshots.
+- No dollar value is given for the risk. The server holds no data, so the loss would be zero.
+
+## Lab setup
+
+| Machine | Job | Address |
+|---|---|---|
+| pfSense | Firewall; blocks the target from the internet | 10.10.10.1 |
+| Kali Linux | Runs OpenVAS and Nessus | 10.10.10.101 |
+| Qualys scanner | Runs Qualys | 10.10.10.102 |
+| Metasploitable 2 | The target | 10.10.10.100 |
+
+All machines run in VirtualBox on one PC (Intel i7-8700, 64 GB memory).
+
+## Next
+
+1. Scan with login credentials, using all three scanners, against three servers: Metasploitable 2, Ubuntu Server and Windows Server.
+2. Retire Metasploitable 2 by 31 Dec 2026.

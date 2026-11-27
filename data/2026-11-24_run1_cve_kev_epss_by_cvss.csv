@@ -1,0 +1,78 @@
+CVE,Ports,Scanner finding(s),Max CVSS (scanner),In KEV (Y/N),EPSS score,EPSS percentile,KEV date added,KEV ransomware use,Metasploit module
+CVE-2008-5305,80,TWiki < 4.2.4 Multiple XSS / Command Execution Vulnerabilities,10.0,N,0.04640,0.922,,,N
+CVE-2008-5304,80,TWiki < 4.2.4 Multiple XSS / Command Execution Vulnerabilities,10.0,N,0.02243,0.840,,,N
+CVE-1999-0618,512,The rexec service is running,10.0,N,0.01908,0.811,,,N
+CVE-2020-1938,8009,Apache Tomcat AJP RCE Vulnerability (Ghostcat) - Active Check,9.8,Y,0.99270,0.999,2022-03-03,Unknown,Y
+CVE-2011-2523,21;6200,vsftpd Compromised Source Packages Backdoor Vulnerability - Active Check,9.8,N,0.96184,0.999,,,Y
+CVE-2004-2687,3632,DistCC RCE Vulnerability (CVE-2004-2687),9.3,N,0.87359,0.998,,,Y
+CVE-2026-65313,5900,VNC Brute Force Login,9.0,N,0.00266,0.224,,,N
+CVE-2016-7144,6697,UnrealIRCd Authentication Spoofing Vulnerability (Sep 2016),8.1,N,0.01270,0.718,,,N
+CVE-2012-1823,80,"PHP < 5.3.13, 5.4.x < 5.4.3 Multiple Vulnerabilities - Active Check",7.5,Y,0.99998,1.000,2022-03-25,Unknown,Y
+CVE-2011-3556,1099,Java RMI Server Insecure Default Configuration RCE Vulnerability - Active Check,7.5,N,0.76405,0.996,,,Y
+CVE-2012-2311,80,"PHP < 5.3.13, 5.4.x < 5.4.3 Multiple Vulnerabilities - Active Check",7.5,N,0.69266,0.994,,,N
+CVE-1999-0502,21;2121,FTP Brute Force Logins With Default Credentials Reporting,7.5,N,0.53338,0.990,,,Y
+CVE-2012-2336,80,"PHP < 5.3.13, 5.4.x < 5.4.3 Multiple Vulnerabilities - Active Check",7.5,N,0.52085,0.990,,,N
+CVE-2012-2335,80,"PHP < 5.3.13, 5.4.x < 5.4.3 Multiple Vulnerabilities - Active Check",7.5,N,0.33672,0.985,,,N
+CVE-2014-9198,21;2121,FTP Brute Force Logins With Default Credentials Reporting,7.5,N,0.04193,0.915,,,N
+CVE-1999-0508,21;2121,FTP Brute Force Logins With Default Credentials Reporting,7.5,N,0.03560,0.900,,,Y
+CVE-2016-8731,21;2121,FTP Brute Force Logins With Default Credentials Reporting,7.5,N,0.02645,0.865,,,N
+CVE-2017-8218,21;2121,FTP Brute Force Logins With Default Credentials Reporting,7.5,N,0.02055,0.825,,,N
+CVE-2018-19063,21;2121,FTP Brute Force Logins With Default Credentials Reporting,7.5,N,0.01995,0.820,,,N
+CVE-2018-19064,21;2121,FTP Brute Force Logins With Default Credentials Reporting,7.5,N,0.01995,0.820,,,N
+CVE-2001-1594,21;2121,FTP Brute Force Logins With Default Credentials Reporting,7.5,N,0.01679,0.784,,,N
+CVE-2013-7404,21;2121,FTP Brute Force Logins With Default Credentials Reporting,7.5,N,0.01679,0.784,,,N
+CVE-2015-7261,21;2121,FTP Brute Force Logins With Default Credentials Reporting,7.5,N,0.01598,0.773,,,N
+CVE-1999-0507,21;2121,FTP Brute Force Logins With Default Credentials Reporting,7.5,N,0.01516,0.762,,,N
+CVE-2020-36915,21;2121,FTP Brute Force Logins With Default Credentials Reporting,7.5,N,0.01333,0.730,,,N
+CVE-2018-25147,21;2121,FTP Brute Force Logins With Default Credentials Reporting,7.5,N,0.01303,0.724,,,N
+CVE-2018-9068,21;2121,FTP Brute Force Logins With Default Credentials Reporting,7.5,N,0.01053,0.666,,,N
+CVE-2018-17771,21;2121,FTP Brute Force Logins With Default Credentials Reporting,7.5,N,0.00477,0.444,,,N
+CVE-1999-0501,21;2121,FTP Brute Force Logins With Default Credentials Reporting,7.5,N,0.00385,0.361,,,N
+CVE-2014-0224,5432,SSL/TLS: OpenSSL CCS Man in the Middle Security Bypass Vulnerability,7.4,N,0.95326,0.999,,,Y
+CVE-2011-1575,25,Multiple Vendors STARTTLS Implementation Plaintext Arbitrary Command Injection Vulnerability,6.8,N,0.33341,0.985,,,N
+CVE-2011-0411,25,Multiple Vendors STARTTLS Implementation Plaintext Arbitrary Command Injection Vulnerability,6.8,N,0.15576,0.970,,,N
+CVE-2011-2165,25,Multiple Vendors STARTTLS Implementation Plaintext Arbitrary Command Injection Vulnerability,6.8,N,0.05156,0.929,,,N
+CVE-2011-1431,25,Multiple Vendors STARTTLS Implementation Plaintext Arbitrary Command Injection Vulnerability,6.8,N,0.04593,0.922,,,N
+CVE-2011-1926,25,Multiple Vendors STARTTLS Implementation Plaintext Arbitrary Command Injection Vulnerability,6.8,N,0.03999,0.911,,,N
+CVE-2011-1430,25,Multiple Vendors STARTTLS Implementation Plaintext Arbitrary Command Injection Vulnerability,6.8,N,0.03212,0.889,,,N
+CVE-2011-1506,25,Multiple Vendors STARTTLS Implementation Plaintext Arbitrary Command Injection Vulnerability,6.8,N,0.02471,0.855,,,N
+CVE-2011-1432,25,Multiple Vendors STARTTLS Implementation Plaintext Arbitrary Command Injection Vulnerability,6.8,N,0.02283,0.842,,,N
+CVE-2009-4898,80,TWiki Cross-Site Request Forgery Vulnerability (Sep 2010),6.8,N,0.00607,0.521,,,N
+CVE-1999-0497,21,Anonymous FTP Login Reporting,6.4,N,0.07220,0.947,,,Y
+CVE-2012-6708,80,jQuery < 1.9.0 XSS Vulnerability,6.1,N,0.08632,0.954,,,N
+CVE-2018-20212,80,TWiki < 6.1.0 XSS Vulnerability,6.1,N,0.01586,0.772,,,N
+CVE-2007-2447,445,Samba 3.0.0 <= 3.0.25rc3 MS-RPC Remote Shell Command Execution Vulnerability - Active Check,6.0,N,0.49759,0.990,,,Y
+CVE-2009-1339,80,TWiki CSRF Vulnerability,6.0,N,0.00786,0.588,,,N
+CVE-2014-3566,5432,SSL/TLS: Deprecated SSLv2 and SSLv3 Protocol Detection | SSL/TLS: SSLv3 Protocol CBC Cipher Suites Information Disclosure Vulnerability (POODLE),5.9,N,0.99999,1.000,,,Y
+CVE-2015-4000,5432,SSL/TLS: Report Weak Cipher Suites,5.9,N,0.99860,1.000,,,Y
+CVE-2013-2566,5432,SSL/TLS: Report Weak Cipher Suites,5.9,N,0.84424,0.997,,,Y
+CVE-2016-0800,5432,SSL/TLS: Deprecated SSLv2 and SSLv3 Protocol Detection,5.9,N,0.82112,0.997,,,Y
+CVE-2015-2808,5432,SSL/TLS: Report Weak Cipher Suites,5.9,N,0.73851,0.995,,,N
+CVE-2014-7883,80,HTTP Debugging Methods (TRACE/TRACK) Enabled,5.8,N,0.37022,0.986,,,N
+CVE-2003-1567,80,HTTP Debugging Methods (TRACE/TRACK) Enabled,5.8,N,0.25164,0.981,,,N
+CVE-2005-3398,80,HTTP Debugging Methods (TRACE/TRACK) Enabled,5.8,N,0.13108,0.966,,,Y
+CVE-2004-2320,80,HTTP Debugging Methods (TRACE/TRACK) Enabled,5.8,N,0.02887,0.877,,,N
+CVE-2004-2763,80,HTTP Debugging Methods (TRACE/TRACK) Enabled,5.8,N,0.02178,0.835,,,N
+CVE-2008-7253,80,HTTP Debugging Methods (TRACE/TRACK) Enabled,5.8,N,0.02093,0.828,,,N
+CVE-2010-0386,80,HTTP Debugging Methods (TRACE/TRACK) Enabled,5.8,N,0.01692,0.786,,,N
+CVE-2009-2823,80,HTTP Debugging Methods (TRACE/TRACK) Enabled,5.8,N,0.01684,0.785,,,N
+CVE-2007-3008,80,HTTP Debugging Methods (TRACE/TRACK) Enabled,5.8,N,0.01454,0.752,,,N
+CVE-2006-4683,80,HTTP Debugging Methods (TRACE/TRACK) Enabled,5.8,N,0.01392,0.742,,,N
+CVE-2012-2223,80,HTTP Debugging Methods (TRACE/TRACK) Enabled,5.8,N,0.01329,0.729,,,N
+CVE-2008-0149,80,phpinfo() Output Reporting (HTTP),5.3,N,0.07543,0.948,,,N
+CVE-2023-49282,80,phpinfo() Output Reporting (HTTP),5.3,N,0.02203,0.837,,,N
+CVE-2023-49283,80,phpinfo() Output Reporting (HTTP),5.3,N,0.02203,0.837,,,N
+CVE-2024-10486,80,phpinfo() Output Reporting (HTTP),5.3,N,0.00944,0.635,,,N
+CVE-2011-1473,5432,"SSL/TLS: Renegotiation DoS Vulnerability (CVE-2011-1473, CVE-2011-5094)",5.0,N,0.66873,0.993,,,N
+CVE-1999-0678,80,/doc directory browsable,5.0,N,0.31408,0.984,,,N
+CVE-2005-0283,80,QWikiwiki directory traversal vulnerability,5.0,N,0.03070,0.884,,,N
+CVE-2011-5094,5432,"SSL/TLS: Renegotiation DoS Vulnerability (CVE-2011-1473, CVE-2011-5094)",5.0,N,0.02666,0.866,,,N
+CVE-2015-0204,5432,SSL/TLS: Deprecated TLSv1.0 and TLSv1.1 Protocol Detection,4.3,N,0.98685,0.999,,,N
+CVE-2012-0053,80,Apache HTTP Server httpOnly Cookie Information Disclosure Vulnerability,4.3,N,0.82198,0.997,,,N
+CVE-2011-3389,5432,SSL/TLS: Deprecated TLSv1.0 and TLSv1.1 Protocol Detection,4.3,N,0.73327,0.995,,,Y
+CVE-2011-4969,80,jQuery < 1.6.3 XSS Vulnerability,4.3,N,0.19191,0.975,,,N
+CVE-2010-4480,80,phpMyAdmin error.php Cross Site Scripting Vulnerability,4.3,N,0.05829,0.936,,,N
+CVE-2025-3200,5432,SSL/TLS: Deprecated TLSv1.0 and TLSv1.1 Protocol Detection,4.3,N,0.00370,0.345,,,N
+CVE-2024-41270,5432,SSL/TLS: Deprecated TLSv1.0 and TLSv1.1 Protocol Detection,4.3,N,0.00308,0.273,,,N
+CVE-2023-41928,5432,SSL/TLS: Deprecated TLSv1.0 and TLSv1.1 Protocol Detection,4.3,N,0.00133,0.072,,,N
+CVE-1999-0524,general,ICMP Timestamp Reply Information Disclosure,2.1,N,0.32154,0.984,,,N
