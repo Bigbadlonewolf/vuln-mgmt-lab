@@ -16,5 +16,7 @@ Lab risks after the first cycle, as of 27 Nov 2026. Likelihood and impact use Hi
 | R-10 | Nessus Essentials licence expires 26 Dec 2026 | High | Low | Mitigate | Finish credentialed runs first, or renew | 20 Dec 2026 |
 | R-11 | Public repo shows lab addresses and the Qualys login name | Medium | Low | Accept | Private address range; no passwords published; decision 27 Nov 2026 | When repo changes |
 | R-12 | A fix creates new findings (example: new certificate flagged for missing fields) | Medium | Low | Mitigate | Re-scan after every fix | Each fix |
+| R-13 | New servers added without updating the egress block (Ubuntu and Windows had internet access) | High (it happened) | Medium | Mitigate | Add .50 and .51 to the block alias; build checklist step "add to alias and test"; found 2 Dec 2026 (F-1) | When fixed, then each new server |
+| R-14 | pfSense admin password left at the factory default | Medium | High | Mitigate | Change password; capture warning banner gone; found 2 Dec 2026 (F-2) | Now |
 
 Treatment choices follow NIST IR 8286: accept, avoid, mitigate, transfer. No risk here is transferred.

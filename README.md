@@ -93,6 +93,8 @@ Each scanner saw a different picture. None saw everything.
 
 **Credentialed headline:** the Windows server looked clean from outside. With a login, Nessus found 25 critical missing updates on it. A credentialed scan that quietly fails looks exactly like a clean server, so every login result was checked before the numbers were trusted. [Read the write-up](scans/credentialed/README.md).
 
+**Control gap found 2 Dec:** preparing the Windows patch revealed that the firewall's internet block covered only the original server, and the firewall still had its factory admin password. Both are logged as P1 findings and are being fixed. [Details](scans/credentialed/README.md#a-control-gap-found-while-preparing-the-patch).
+
 **The tool in one line:** scanner CSV in, ranked and owned work list out, with KEV, EPSS, due date and approver on every row.
 
 ```bash

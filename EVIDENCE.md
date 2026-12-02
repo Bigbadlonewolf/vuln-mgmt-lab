@@ -170,3 +170,5 @@ Passwords never appear. Where a screen showed one, it was blurred or the screens
 | 27 Nov 2026 | Phase 2 build | Kali: scansvc opens admin share C$ (network admin rights proven) | [2026-11-27_kali-smbclient-scansvc-admin-share.png](evidence/2026-11-27_kali-smbclient-scansvc-admin-share.png) |
 | 27 Nov 2026 | Phase 2 build | Windows: host name winsrv-target, fixed address, DNS | [2026-11-27_winsrv-target-ipconfig.png](evidence/2026-11-27_winsrv-target-ipconfig.png) |
 | 27 Nov–2 Dec 2026 | Credentialed scans | Nessus Run 4 and OpenVAS Run 5 screenshots and reports | [scans/credentialed](scans/credentialed/README.md#evidence) |
+| 2 Dec 2026 | Control gap | pfSense LAN rules before change; default-password warning visible | [2026-12-02_pfsense-lan-rules-before-change.png](evidence/2026-12-02_pfsense-lan-rules-before-change.png) |
+| 2 Dec 2026 | Control gap | Egress-block alias holds only 10.10.10.100 | [2026-12-02_pfsense-block-alias-only-ms2.png](evidence/2026-12-02_pfsense-block-alias-only-ms2.png) |

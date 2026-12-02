@@ -29,7 +29,7 @@ flowchart LR
 | Rule | Why |
 |---|---|
 | Targets sit only on `lab-net`, an internal VirtualBox network | The deliberately weak server must never be reachable from outside |
-| pfSense blocks all outbound traffic from the target | If the target were taken over, it could not reach the internet |
+| pfSense blocks all outbound traffic from the targets | If a target were taken over, it could not reach the internet. *Gap found 2 Dec 2026: only Metasploitable was in the block list; Ubuntu and Windows being added (F-1)* |
 | The Qualys appliance may reach the Qualys cloud | It needs to upload results and download signatures |
 | One scanner runs at a time | The host crashes above about 10 virtual CPUs |
 

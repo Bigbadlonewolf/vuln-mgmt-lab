@@ -40,11 +40,27 @@ The cause wasn't found. The OpenVAS logs showed no decryption or login errors, a
 
 That's a judgement call. One scanner with verified logins beats three scanners that might be quietly scanning from outside. Qualys and OpenVAS remain part of the [non-credentialed comparison](../non-credentialed/).
 
+## A control gap found while preparing the patch
+
+Planning the Windows update meant checking how the server would reach Microsoft. That check turned up two problems with the firewall itself.
+
+| # | Finding | Why it matters | Status |
+|---|---|---|---|
+| F-1 | **The egress block covers only Metasploitable.** The pfSense block rule uses an alias that holds one address, 10.10.10.100. Windows and Ubuntu were added later, and nobody added them to it. Both servers have had open internet access since they were built. | A server that's taken over could reach out to an attacker. The design says all targets are blocked; in practice only one was. | Open. Add .50 and .51 to the alias, then prove the block with a connection test |
+| F-2 | **The pfSense admin password is still the factory default.** pfSense shows a warning banner saying so. | Anyone on the lab network who knows the default could log in and switch off the egress block, including an attacker who has taken over the deliberately weak training server, which can reach the firewall's admin page. | Open. Change the password, then capture the banner gone |
+
+**What still holds:** Metasploitable's own block works, so the conditions of RA-001 and RA-002, which cover that server only, are still met. F-2 weakens the control those acceptances lean on, so both findings are rated P1 under POL-001 and are being fixed now.
+
+**The lesson:** when a server joins the network, the firewall rules have to change with it. The build checklist for new servers now includes "add to the egress-block alias and test".
+
+Evidence: [LAN rules before the change](../../evidence/2026-12-02_pfsense-lan-rules-before-change.png) · [block alias holding one address](../../evidence/2026-12-02_pfsense-block-alias-only-ms2.png)
+
 ## What happens next
 
 | Priority | Action | Owner (simulated) | Due |
 |---|---|---|---|
-| 1 | Install the latest Windows cumulative update on winsrv-target, offline because the lab blocks internet access, then re-scan to prove critical findings drop | Branch IT Manager, Retail Banking | Within 7 days for KEV-listed items, 30 days for the rest (POL-001) |
+| 1 | Install the latest Windows cumulative update on winsrv-target, then re-scan to prove critical findings drop | Branch IT Manager, Retail Banking | Within 7 days for KEV-listed items, 30 days for the rest (POL-001) |
+| 0 | Close F-1 and F-2: change the pfSense admin password; add .50 and .51 to the egress-block alias and prove it with a failed connection test | Lab owner | Now (P1) |
 | 2 | Retire Metasploitable | Training Platform Lead | 31 Dec 2026 (POA&M-001) |
 | 3 | Keep Ubuntu on the normal patch cycle | Payments Platform Owner | Ongoing |
 

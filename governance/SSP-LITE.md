@@ -12,7 +12,7 @@
 
 ## Boundary
 
-Everything on the internal VirtualBox network `lab-net` (10.10.10.0/24), plus the pfSense firewall that joins it to the host's NAT network. The host PC and the internet are outside the boundary. pfSense blocks all outbound traffic from the target.
+Everything on the internal VirtualBox network `lab-net` (10.10.10.0/24), plus the pfSense firewall that joins it to the host's NAT network. The host PC and the internet are outside the boundary. pfSense is meant to block all outbound traffic from the targets. **Gap found 2 Dec 2026:** the block covered only Metasploitable (10.10.10.100); Ubuntu and Windows were reachable to the internet. Fix in progress (see [credentialed scans, F-1](../scans/credentialed/README.md#a-control-gap-found-while-preparing-the-patch)).
 
 ## Inventory
 
@@ -22,8 +22,8 @@ Everything on the internal VirtualBox network `lab-net` (10.10.10.0/24), plus th
 | Kali Linux 2026.3 | OpenVAS and Nessus scanner, admin box | 10.10.10.101 | Debian-based | Running |
 | Qualys CE scanner appliance | Qualys scanner | 10.10.10.102 | Vendor appliance | Running when scanning |
 | Metasploitable 2 | Target | 10.10.10.100 | Ubuntu 8.04 (end of life) | Running; retire by 31 Dec 2026 |
-| Ubuntu Server 26.04.1 | Target (planned) | DHCP | Ubuntu 26.04.1 | VM created, not installed |
-| Windows Server (evaluation) | Target (planned) | DHCP | Windows Server | VM created, not installed |
+| Ubuntu Server 26.04.1 | Target, Payments (simulated) | 10.10.10.50 (fixed) | Ubuntu 26.04.1 | Running; credentialed scan done 30 Nov 2026 |
+| Windows Server 2022 (evaluation) | Target, Retail Banking (simulated) | 10.10.10.51 (fixed) | Windows Server 2022 | Running; credentialed scan done 27 Nov 2026 |
 | Host PC | Runs VirtualBox 7.2.22 | Outside boundary | Windows | i7-8700, 64 GB memory |
 
 ## Network services on the target after the fixes
@@ -36,7 +36,7 @@ Everything on the internal VirtualBox network `lab-net` (10.10.10.0/24), plus th
 |---|---|---|---|
 | msfadmin | Target | Operator login | Default password kept (RA-001 amendment 2); blocked from FTP |
 | scansvc | Target | Credentialed scanning | Full sudo; unique lab-only password; blocked from FTP |
-| admin | pfSense | Firewall admin | Password change not yet recorded in evidence (action) |
+| admin | pfSense | Firewall admin | **Still the factory default** (pfSense warning, 2 Dec 2026). Change in progress (F-2) |
 
 ## Continuous monitoring
 
