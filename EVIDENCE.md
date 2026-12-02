@@ -162,3 +162,11 @@ Passwords never appear. Where a screen showed one, it was blurred or the screens
 | 27 Nov 2026 | Phase 2 build | Kali to Ubuntu-Target: scansvc SSH + sudo (ALL : ALL) ALL | [2026-11-27_ubuntu-target-scansvc-ssh-sudo-verified.png](evidence/2026-11-27_ubuntu-target-scansvc-ssh-sudo-verified.png) |
 | 27 Nov 2026 | Phase 2 build | Ubuntu-Target snapshot before credentialed scan | [2026-11-27_ubuntu-target-snapshot.png](evidence/2026-11-27_ubuntu-target-snapshot.png) |
 | 27 Nov 2026 | Phase 2 build | WinServer_Target VM: 4 GB, 2 vCPU, 50 GB, Server 2022 eval ISO, lab-net | [2026-11-27_winserver-target-vm-settings-labnet.png](evidence/2026-11-27_winserver-target-vm-settings-labnet.png) |
+| 27 Nov 2026 | Phase 2 build | Windows: static IP 10.10.10.51 | [2026-11-27_winserver-target-static-ip.png](evidence/2026-11-27_winserver-target-static-ip.png) |
+| 27 Nov 2026 | Phase 2 build | Windows: scansvc created, added to Administrators | [2026-11-27_winserver-target-scansvc-created.png](evidence/2026-11-27_winserver-target-scansvc-created.png) |
+| 27 Nov 2026 | Phase 2 build | Windows: LocalAccountTokenFilterPolicy = 1 | [2026-11-27_winserver-target-tokenfilter-ip.png](evidence/2026-11-27_winserver-target-tokenfilter-ip.png) |
+| 27 Nov 2026 | Phase 2 build | Windows: scansvc in Administrators, Remote Registry running | [2026-11-27_winserver-target-admins-remoteregistry.png](evidence/2026-11-27_winserver-target-admins-remoteregistry.png) |
+| 27 Nov 2026 | Phase 2 build | Kali: ports 135, 139, 445 open on Windows | [2026-11-27_kali-nmap-winsrv-smb-open.png](evidence/2026-11-27_kali-nmap-winsrv-smb-open.png) |
+| 27 Nov 2026 | Phase 2 build | Kali: scansvc opens admin share C$ (network admin rights proven) | [2026-11-27_kali-smbclient-scansvc-admin-share.png](evidence/2026-11-27_kali-smbclient-scansvc-admin-share.png) |
+| 27 Nov 2026 | Phase 2 build | Windows: host name winsrv-target, fixed address, DNS | [2026-11-27_winsrv-target-ipconfig.png](evidence/2026-11-27_winsrv-target-ipconfig.png) |
+| 27 Nov–2 Dec 2026 | Credentialed scans | Nessus Run 4 and OpenVAS Run 5 screenshots and reports | [scans/credentialed](scans/credentialed/README.md#evidence) |

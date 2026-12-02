@@ -1,4 +1,4 @@
 ip,hostname,role,business_unit,system_owner,risk_approver,criticality,data_class,internet_facing,notes
 10.10.10.100,metasploitable,Legacy training web server,Security Training,Training Platform Lead (simulated),Head of Security Training (simulated),Low,None,No,Deliberately vulnerable; retire by 31 Dec 2026 (POA&M-001)
 10.10.10.50,ubuntu-target,Payments API host,Payments,Payments Platform Owner (simulated),Head of Payments (simulated),High,Customer financial data (simulated),No,Static address
-10.10.10.51,winserver-target,Branch file and print server,Retail Banking,Branch IT Manager (simulated),Head of Retail Banking (simulated),Medium,Internal documents (simulated),No,Static address
+10.10.10.51,winsrv-target,Branch file and print server,Retail Banking,Branch IT Manager (simulated),Head of Retail Banking (simulated),Medium,Internal documents (simulated),No,Static address
