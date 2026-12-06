@@ -18,7 +18,25 @@ This is the **inventory view**: every issue from the first scan, any priority. I
 | 8 | Samba command execution, null session | P1 | 2026-12-01 | 2026-11-26 | 2 | Y | Scan ran a command | N | 0.49759 | Yes | Reconfigure | VT-006. Verified by Nessus 3b, OpenVAS 1b, Qualys 2c. SMB signing not enforced (P3) |
 | 9 | UnrealIRCd | P2 | 2026-12-24 | 2026-11-26 | 2 | Y | CVSS 8.1, not proven | N | 0.0127 | Version only | Disable | Closed with VT-001 |
 | 10 | Cleartext protocols (Telnet, FTP, VNC) | P3 | 2027-02-22 |  |  |  | Configuration weakness | - | - | Config check | Replace with encrypted versions | Open |
-| 11 | PostgreSQL TLS (5432) | P2 | 2026-12-24 |  |  |  | EPSS 0.99999 (POODLE), not proven | N | 0.99999 | Config check | TLS config + new cert | Weak-key cert replaced (VT-011, verified). Old protocols and ciphers still open |
+| 11 | PostgreSQL TLS (5432) | P2 | 2026-12-24 |  |  | Superseded | EPSS 0.99999 (POODLE), not proven | N | 0.99999 | Config check | TLS config + new cert | Weak-key cert replaced (VT-011, verified). Old protocols and ciphers **superseded by retirement**, 6 Dec 2026: the host is removed on 31 Dec, seven days after this deadline. See the note below |
 | 12 | SSH crypto (22) | P3 | 2027-02-22 |  |  |  | Configuration weakness | - | - | Config check | Replace host key; accept algorithms | Weak host key replaced (VT-009, verified). Legacy algorithms accepted (RA-002) |
-| 13 | SMTP (25) | P2 | 2026-12-24 |  |  |  | EPSS 0.33, not proven | N | 0.33341 | Version/config check | Patch and reconfigure | Weak-key cert replaced (VT-011, verified). STARTTLS injection and VRFY still open |
+| 13 | SMTP (25) | P2 | 2026-12-24 |  |  | Superseded | EPSS 0.33, not proven | N | 0.33341 | Version/config check | Patch and reconfigure | Weak-key cert replaced (VT-011, verified). STARTTLS injection and VRFY **superseded by retirement**, 6 Dec 2026. See the note below |
 | 14 | Network information leaks | P4 | 2027-05-23 |  |  |  | Low impact | N | 0.32154 | Yes | sysctl / firewall, or accept | Open |
+
+## Decision, 6 Dec 2026: the P2 TLS items are superseded, not missed
+
+**Issues 11 and 13 will not be fixed.** Both are due 24 Dec 2026. Metasploitable is removed on 31 Dec 2026 under [POA&M-001](POAM-001_eol-os_metasploitable2.md) M3. Hardening TLS on a host that is deleted seven days later buys seven days of protection on a system that holds no data, cannot reach the internet, and exists only as a scanner target.
+
+**Why this is a decision and not a slipped deadline.** The difference matters. A slipped deadline is a fix that did not happen. This is a treatment change recorded before the due date, with a reason, an owner and a condition, which is what NIST IR 8286 expects when circumstances change between the decision and the deadline. The treatment moves from **mitigate** to **avoid**: the weakness goes away with the host.
+
+**What was already fixed.** Both issues were partly remediated on 27 Nov. VT-011 replaced the Debian weak-key certificate they shared, verified by Nessus Run 3c. What remains is the old protocol and cipher configuration, plus STARTTLS command injection and VRFY on port 25. None of these was proven exploitable by any scanner; all three were raised on version or configuration checks.
+
+**The condition.** This holds only while the retirement holds.
+
+> If Metasploitable is still running on **1 Jan 2027**, issues 11 and 13 return as open P2 items, already past their deadline, and must be fixed or formally accepted within seven days.
+
+That condition is the point. Superseding work because a host is going away is sound; superseding it because a host is *supposed* to be going away, and then not checking, is how findings quietly disappear.
+
+**Recorded in:** risk register R-05 (treatment changed to Avoid), POA&M-001 (M2 decision), this register.
+
+**Decided by:** Lanre Oluokun, as risk manager. Approver for a P2 treatment change under the [approval matrix](OWNERSHIP-AND-APPROVALS.md) is the business-unit head: Head of Security Training (simulated). Same person; see R-07.

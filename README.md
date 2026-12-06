@@ -151,7 +151,7 @@ The work follows NIST CSF 2.0 (ID.RA-06, GV.RM), NIST SP 800-53 (RA-5, RA-7, SI-
 | Problem | Plan |
 |---|---|
 | Outdated operating system (critical) | Retire the server by 31 Dec 2026 (POA&M-001) |
-| Old encryption on email and database ports | P2, due 24 Dec 2026 |
+| Old encryption on email and database ports | Superseded 6 Dec 2026: the host retires on 31 Dec, seven days after the P2 deadline. Reverts if it is still running on 1 Jan |
 | PHP web exploit on the KEV list | Accepted (RA-001) |
 | Training websites | Accepted (RA-001) |
 | Old remote-login encryption | Accepted (RA-002) |

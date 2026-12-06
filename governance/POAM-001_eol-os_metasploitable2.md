@@ -24,6 +24,7 @@ The operating system cannot be patched, so the only real fix is to retire or rep
 |---|---|---|---|---|
 | M1 | Contain: confirm internal-network-only and pfSense egress block | 1 Dec 2026 | Met early, 23 Nov 2026 | Before/after ping screenshot; VirtualBox network setting |
 | M2 | Decide: retire, or replace with a supported target (Metasploitable 3 or patched Ubuntu 26.04.1) | 15 Dec 2026 | Open | Decision recorded in this file |
+| M2b | Confirm on 1 Jan 2027 that the host is gone. If it is still running, the two P2 TLS items superseded on 6 Dec (issues 11 and 13) revert to overdue and need a fix or an acceptance within seven days | 1 Jan 2027 | Open | Note in the [remediation register](REMEDIATION-REGISTER.md) |
 | M3 | Retire or replace the host | 31 Dec 2026 | Open | VM removed or new VM settings screenshot |
 | M4 | Re-scan to confirm the EOL finding is gone | 7 Jan 2027 | Open | Re-scan export showing no EOL OS finding |
 
