@@ -103,7 +103,7 @@ Phase 1's metrics (MTTR 1.6 days, 10 of 10 fixed on time) cover the eleven P1 ti
 |---|---|---|---|---|
 | F-1 egress block missing two hosts | 2 Dec 2026 | 6 Dec 2026 | 4 | Fixed and verified |
 | F-2 firewall default admin password | 2 Dec 2026 | 5 Dec 2026 | 3 | Fixed; evidence due 13 Dec |
-| Windows patch failure (R-15) | 27 Nov 2026 | Open | — | Accepted 30 days (RA-003), fix tracked in POA&M-002 |
+| Windows patch failure (R-16) | 27 Nov 2026 | Open | — | Accepted 30 days (RA-003), fix tracked in POA&M-002 |
 
 Both fixed items beat the 7-day P1 deadline. The third missed it, which is why it required a written acceptance rather than a silent extension.
 

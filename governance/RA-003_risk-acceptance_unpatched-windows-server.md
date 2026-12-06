@@ -97,7 +97,7 @@ Controls C-1 and C-2 were each tested and **failed first time**, then fixed and 
 - **CIS Controls v8:** 4.1, 4.4 (secure configuration and firewall), 7.3 (automated patch management, the failing control), 12.2 (secure network architecture).
 - **ISO/IEC 27001:2022:** A.8.8 (technical vulnerabilities), A.8.20 (network security), A.8.22 (segregation of networks).
 - **NYDFS Part 500:** 500.5 (vulnerability management), 500.7 (access privileges).
-- **NIST IR 8286:** recorded in the risk register as R-15, with owner, treatment and review date.
+- **NIST IR 8286:** recorded in the risk register as R-16, with owner, treatment and review date. The shared-control dependency that this acceptance also leans on is tracked separately as R-15 and in the [control dependency review](CONTROL-DEPENDENCY.md).
 
 ## Limitation
 
