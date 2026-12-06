@@ -1,24 +1,25 @@
 # Credentialed scans: looking inside the servers
 
-**Bottom line.** Once the scanner could log in, the riskiest server turned out to be the one that looked safest from outside. From outside, the Windows file server showed nothing urgent: one medium and one low finding. With a login, Nessus found **25 critical and 48 high** findings, all from missing Windows updates. The new Ubuntu payments server came back clean. The old training server turned out to be too old for the scanner to check its patches at all.
+**Bottom line.** Logging in changed the picture. Nessus found **25 critical and 48 high** findings on the Windows server, all from missing updates, and uncovered Shellshock on the training server that no outside scan had reported. The Windows server then proved impossible to patch across four attempts, so it was contained instead and the risk accepted for 30 days under [RA-003](../../governance/RA-003_risk-acceptance_unpatched-windows-server.md). The new Ubuntu payments server came back clean.
 
 | Server | Business unit | Login result | Critical | High | What it means |
 |---|---|---|---|---|---|
-| winsrv-target (Windows Server 2022) | Retail Banking | **Pass** | **25** | **48** | Never updated since its March 2022 build. A few cumulative updates clear most of it. |
+| winsrv-target (Windows Server 2022) | Retail Banking | **Pass** | **25** | **48** | Never updated since its March 2022 build. Patching failed four times; contained and accepted under RA-003. |
 | ubuntu-target (Ubuntu Server 26.04) | Payments | **Pass** | 0 | 0 | Clean. One minor finding. |
-| metasploitable (Ubuntu 8.04) | Security Training | Logged in as root; **patch check failed** | 4 | small* | Nessus has no patch checks left for this 2008 system. More reason to retire it. |
+| metasploitable (Ubuntu 8.04) | Security Training | Logged in as root; **patch check failed** | 4 | not counted* | Nessus has no patch checks left for this 2008 system. More reason to retire it. |
 
 Scanner: Nessus Essentials, Advanced Scan, all 65,535 TCP ports. Run 4, 27 Nov to 1 Dec 2026. Details for each host are in the [screenshots below](#evidence).
-\* The high segment on the Metasploitable bar is too small to carry a label in the screenshot, so no count is claimed.
+\* The high-severity segment on the Metasploitable bar carries no readable label in the screenshot, and Nessus Essentials cannot export, so the exact figure is not available. No number is claimed rather than one estimated.
 
 ## Why credentialed scanning matters
 
 An outside scan only sees what a server shows on the network: open ports and the banners that services print. It has to guess the rest. A credentialed scan logs in, reads the list of installed software, and checks each item against known flaws. It's the difference between looking at a house from the street and walking through it.
 
-This lab shows the gap clearly:
+**The clean example: Metasploitable.** Same scanner, same host, same week. Logging in revealed **Shellshock** (CVE-2014-6271, critical 9.8), which the earlier non-credentialed Nessus runs had not reported. That is a controlled before-and-after.
 
-- **Windows:** the outside view (the OpenVAS run whose login failed) found one medium and one low finding. The inside view found 25 critical missing updates, several with an EPSS score above 0.9, meaning they're very likely to be exploited.
-- **Metasploitable:** logging in revealed **Shellshock** (CVE-2014-6271, critical 9.8), which no outside scan had reported.
+**The Windows example, with its caveat.** The credentialed scan found 25 critical missing updates, several with an EPSS score above 0.9, meaning they are very likely to be exploited. No non-credentialed **Nessus** baseline was taken for this host, so the same before-and-after cannot be shown for it. The nearest evidence is the OpenVAS run whose login failed against the same server, which reported one medium and one low. That is a different scanner with a different plugin set, so it is indicative, not a controlled comparison.
+
+Running a baseline now would not close the gap either: the host firewall has since been restricted to the admin box, so a scan today measures a different configuration from the one scanned on 27 November. The gap is recorded rather than papered over, and the build checklist now includes "run a non-credentialed baseline before the first credentialed scan".
 
 ## What it took to get the logins working
 
@@ -46,23 +47,65 @@ Planning the Windows update meant checking how the server would reach Microsoft.
 
 | # | Finding | Why it matters | Status |
 |---|---|---|---|
-| F-1 | **The egress block covers only Metasploitable.** The pfSense block rule uses an alias that holds one address, 10.10.10.100. Windows and Ubuntu were added later, and nobody added them to it. Both servers have had open internet access since they were built. | A server that's taken over could reach out to an attacker. The design says all targets are blocked; in practice only one was. | Open. Add .50 and .51 to the alias, then prove the block with a connection test |
-| F-2 | **The pfSense admin password is still the factory default.** pfSense shows a warning banner saying so. | Anyone on the lab network who knows the default could log in and switch off the egress block, including an attacker who has taken over the deliberately weak training server, which can reach the firewall's admin page. | Open. Change the password, then capture the banner gone |
+| F-1 | **The egress block covers only Metasploitable.** The pfSense block rule uses an alias that holds one address, 10.10.10.100. Windows and Ubuntu were added later, and nobody added them to it. Both servers have had open internet access since they were built. | A server that's taken over could reach out to an attacker. The design says all targets are blocked; in practice only one was. | **Closed 6 Dec 2026.** .50 and .51 added to the alias; the block proven from the server itself |
+| F-2 | **The pfSense admin password is still the factory default.** pfSense shows a warning banner saying so. | Anyone on the lab network who knows the default could log in and switch off the egress block, including an attacker who has taken over the deliberately weak training server, which can reach the firewall's admin page. | **Password changed 5 Dec 2026.** Screenshot of the cleared banner due by 13 Dec 2026 |
 
-**What still holds:** Metasploitable's own block works, so the conditions of RA-001 and RA-002, which cover that server only, are still met. F-2 weakens the control those acceptances lean on, so both findings are rated P1 under POL-001 and are being fixed now.
+**What still held:** Metasploitable's own block worked throughout, so the conditions of RA-001 and RA-002, which cover that server only, were never breached. F-2 weakened the control those acceptances lean on, so both findings were rated P1 under POL-001 and fixed within four days.
 
 **The lesson:** when a server joins the network, the firewall rules have to change with it. The build checklist for new servers now includes "add to the egress-block alias and test".
 
-Evidence: [LAN rules before the change](../../evidence/2026-12-02_pfsense-lan-rules-before-change.png) · [block alias holding one address](../../evidence/2026-12-02_pfsense-block-alias-only-ms2.png)
+**How each fix was proven.** Both controls were tested, **both failed the first test**, and both were fixed and re-tested. Those failures are kept in the evidence folder rather than quietly deleted, because a control nobody has seen refuse anything is not yet a control.
+
+- **Internet block:** the first check used a hostname and failed only at the name-lookup stage, which a typo could also cause. Re-tested against a raw address, 8.8.8.8 on port 53, which cannot be misspelled: `PingSucceeded False`, `TcpTestSucceeded False`, from source address 10.10.10.51.
+- **Inbound limit:** the first test showed Ubuntu still reaching port 445, because the File and Printer Sharing rules enabled for credentialed scanning allowed SMB from **any** address. "Block by default" does nothing against an existing allow rule. Scoping those rules to 10.10.10.101 fixed it. Re-tested both ways: Kali (allowed) sees ports 135, 139 and 445 open; Ubuntu (not allowed) times out on 445.
+
+Evidence: [LAN rules before the change](../../evidence/2026-12-02_pfsense-lan-rules-before-change.png) · [alias holding one address](../../evidence/2026-12-02_pfsense-block-alias-only-ms2.png) · [alias with all three targets](../../evidence/2026-12-05_pfsense-block-alias-all-targets.png) · [internet block proven](../../evidence/2026-12-06_winsrv-egress-blocked-full-output.png) · [firewall set to block by default](../../evidence/2026-12-06_winsrv-firewall-default-inbound-block.png) · [both directions tested](../../evidence/2026-12-06_ubuntu-blocked-winsrv-445-verified.png) · failed first tests: [inbound](../../evidence/2026-12-05_ubuntu-reaches-winsrv-445-control-failed.png), [DNS-only check](../../evidence/2026-12-06_winsrv-dns-resolution-fails-egress-blocked.png)
+
+## Patching the Windows server: four failures and a decision
+
+The plan was simple: install the missing updates, re-scan, and show the critical count fall from 25. It did not work.
+
+| # | Date | What was tried | What happened |
+|---|---|---|---|
+| 1 | 3 Dec | Windows Update, 4 GB memory | Stuck at 44% for about 12 hours |
+| 2 | 4 Dec | Windows Update, 8 GB memory and 4 CPUs | Reached 100%, then the restart hung for over a day |
+| 3 | 4 Dec | Restart after the hang | Boot failed, `0xc0000017`. The cause was ours: the VM's memory had been left at 48 MB after an edit. Restoring a snapshot fixed it in ten minutes |
+| 4 | 5 Dec | Windows Update again | Installed to 100%, then Windows rolled it back on restart. Build unchanged at 20348.587 |
+
+The usual repair tool could not run either: `DISM /Online /Cleanup-Image /RestoreHealth` returned `0x800f0827`, meaning a pending update operation was in the way.
+
+**The decision.** Rather than keep retrying, the server was contained and the remaining risk accepted for a fixed 30 days, with the patching work kept open on a dated plan:
+
+- **[RA-003](../../governance/RA-003_risk-acceptance_unpatched-windows-server.md)** — the 25 critical and 48 high findings accepted until 5 Jan 2027, conditional on the controls above holding.
+- **[POA&M-002](../../governance/POAM-002_patch-failure_winsrv-target.md)** — find the cause in the install logs, install one package by hand offline, re-scan, close by 5 Jan 2027.
+- **[ADR-006](../../architecture/adr/ADR-006-contain-a-server-that-cannot-be-patched.md)** — why containment was chosen, and the target design: its own network segment, a jump box with just-in-time access, and monitoring.
+
+**The trade-off, stated plainly.** The same controls that contain the risk are what stop Windows Update working: with no internet access it now fails with "update files are missing". That is deliberate. The remaining patch will be copied in by hand rather than downloaded, so the block stays in place.
+
+**Snapshots did the heavy lifting.** Two bad outcomes, a 24-hour hang and an unbootable server, each cost about ten minutes because `pre-credentialled-winsrv-scan-2026-11-27` and `pre-patch-2026-12-04` existed. Taking a snapshot before each attempt was the single most useful habit in this phase.
 
 ## What happens next
 
 | Priority | Action | Owner (simulated) | Due |
 |---|---|---|---|
-| 1 | Install the latest Windows cumulative update on winsrv-target, then re-scan to prove critical findings drop | Branch IT Manager, Retail Banking | Within 7 days for KEV-listed items, 30 days for the rest (POL-001) |
-| 0 | Close F-1 and F-2: change the pfSense admin password; add .50 and .51 to the egress-block alias and prove it with a failed connection test | Lab owner | Now (P1) |
-| 2 | Retire Metasploitable | Training Platform Lead | 31 Dec 2026 (POA&M-001) |
-| 3 | Keep Ubuntu on the normal patch cycle | Payments Platform Owner | Ongoing |
+| 1 | Capture the pfSense dashboard with the default-password warning cleared (the last piece of F-2 evidence) | Lab owner | 13 Dec 2026 |
+| 2 | Diagnose the patch rollback from the CBS log and the update history error code | Branch IT Manager, Retail Banking | 15 Dec 2026 (POA&M-002 M2) |
+| 3 | Install the newest cumulative update by hand, offline | Branch IT Manager, Retail Banking | 22 Dec 2026 (M3) |
+| 4 | Re-scan and record the fall in critical findings, before the Nessus licence expires on 26 Dec | Lab owner | 24 Dec 2026 (M4) |
+| 5 | Retire Metasploitable | Training Platform Lead | 31 Dec 2026 (POA&M-001) |
+| 6 | Keep Ubuntu on the normal patch cycle | Payments Platform Owner | Ongoing |
+
+## How these findings are counted
+
+Phase 1's metrics (MTTR 1.6 days, 10 of 10 fixed on time) cover the eleven P1 tickets raised against Metasploitable. The three P1s raised in this phase are tracked here and in the [risk register](../../governance/RISK-REGISTER.md) rather than in that ticket log, so the Phase 1 figures stay a closed, comparable set:
+
+| Finding | Found | Resolved | Days | Outcome |
+|---|---|---|---|---|
+| F-1 egress block missing two hosts | 2 Dec 2026 | 6 Dec 2026 | 4 | Fixed and verified |
+| F-2 firewall default admin password | 2 Dec 2026 | 5 Dec 2026 | 3 | Fixed; evidence due 13 Dec |
+| Windows patch failure (R-15) | 27 Nov 2026 | Open | — | Accepted 30 days (RA-003), fix tracked in POA&M-002 |
+
+Both fixed items beat the 7-day P1 deadline. The third missed it, which is why it required a written acceptance rather than a silent extension.
 
 ## Limits
 
@@ -84,6 +127,8 @@ Evidence: [LAN rules before the change](../../evidence/2026-12-02_pfsense-lan-ru
 | 1 Dec | Metasploitable login valid, root reached, Shellshock found | [valid login](nessus/2026-12-01_nessus-run4-ms2-valid-credentials.png) · [results](nessus/2026-12-01_nessus-run4b-ms2-vulns-1.png) |
 | 1 Dec | Patch check not possible on Ubuntu 8.04 | [patch check](nessus/2026-12-01_nessus-run4-ms2-patch-assessment-failed.png) |
 | 1 Dec | Final summary, all three servers | [summary](nessus/2026-12-01_nessus-run4-hosts-summary.png) |
+
+**Patching attempts**: [KB5122882 installing](../../evidence/2026-12-02_winsrv-windows-update-installing.png) · [build unchanged after rollback](../../evidence/2026-12-05_winsrv-winver-20348-587-after-rollback.png)
 
 **Login checks from Kali**: [Metasploitable sudo](setup/2026-11-29_kali-ssh-ms2-scansvc-sudo.png) · [Ubuntu classic sudo](setup/2026-11-30_kali-ssh-ubuntu-classic-sudo.png) · [Metasploitable first-try login](setup/2026-12-01_kali-ssh-ms2-first-try.png)
 

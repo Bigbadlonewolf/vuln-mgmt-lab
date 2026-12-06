@@ -172,3 +172,15 @@ Passwords never appear. Where a screen showed one, it was blurred or the screens
 | 27 Nov–2 Dec 2026 | Credentialed scans | Nessus Run 4 and OpenVAS Run 5 screenshots and reports | [scans/credentialed](scans/credentialed/README.md#evidence) |
 | 2 Dec 2026 | Control gap | pfSense LAN rules before change; default-password warning visible | [2026-12-02_pfsense-lan-rules-before-change.png](evidence/2026-12-02_pfsense-lan-rules-before-change.png) |
 | 2 Dec 2026 | Control gap | Egress-block alias holds only 10.10.10.100 | [2026-12-02_pfsense-block-alias-only-ms2.png](evidence/2026-12-02_pfsense-block-alias-only-ms2.png) |
+| 2 Dec 2026 | Patching | Windows Update installing KB5122882 (attempt 2) | [2026-12-02_winsrv-windows-update-installing.png](evidence/2026-12-02_winsrv-windows-update-installing.png) |
+| 5 Dec 2026 | Patching | winver after rollback: build still 20348.587 | [2026-12-05_winsrv-winver-20348-587-after-rollback.png](evidence/2026-12-05_winsrv-winver-20348-587-after-rollback.png) |
+| 5 Dec 2026 | Control fix | Egress-block alias now holds all three targets | [2026-12-05_pfsense-block-alias-all-targets.png](evidence/2026-12-05_pfsense-block-alias-all-targets.png) |
+| 5 Dec 2026 | Control test | Inbound limit FAILED first test: Ubuntu reached port 445 | [2026-12-05_ubuntu-reaches-winsrv-445-control-failed.png](evidence/2026-12-05_ubuntu-reaches-winsrv-445-control-failed.png) |
+| 5 Dec 2026 | Control test | Inbound limit failed on retest, before rule scoping | [2026-12-05_ubuntu-reaches-winsrv-445-retest-failed.png](evidence/2026-12-05_ubuntu-reaches-winsrv-445-retest-failed.png) |
+| 5 Dec 2026 | Control test | Kali still reaches Windows after the firewall change | [2026-12-05_kali-nmap-winsrv-allowed-after-firewall.png](evidence/2026-12-05_kali-nmap-winsrv-allowed-after-firewall.png) |
+| 6 Dec 2026 | Control test | DNS lookup fails from the server (weaker first check) | [2026-12-06_winsrv-dns-resolution-fails-egress-blocked.png](evidence/2026-12-06_winsrv-dns-resolution-fails-egress-blocked.png) |
+| 6 Dec 2026 | Control verified | Internet block VERIFIED by raw address 8.8.8.8:53 | [2026-12-06_winsrv-egress-blocked-8888-verified.png](evidence/2026-12-06_winsrv-egress-blocked-8888-verified.png) |
+| 6 Dec 2026 | Control verified | Internet block, full output showing source 10.10.10.51 | [2026-12-06_winsrv-egress-blocked-full-output.png](evidence/2026-12-06_winsrv-egress-blocked-full-output.png) |
+| 6 Dec 2026 | Control verified | Windows Firewall: default inbound action Block on all profiles | [2026-12-06_winsrv-firewall-default-inbound-block.png](evidence/2026-12-06_winsrv-firewall-default-inbound-block.png) |
+| 6 Dec 2026 | Control verified | Kali still allowed after rule scoping | [2026-12-06_kali-nmap-winsrv-still-allowed.png](evidence/2026-12-06_kali-nmap-winsrv-still-allowed.png) |
+| 6 Dec 2026 | Control verified | Inbound limit VERIFIED: Ubuntu times out on port 445 | [2026-12-06_ubuntu-blocked-winsrv-445-verified.png](evidence/2026-12-06_ubuntu-blocked-winsrv-445-verified.png) |

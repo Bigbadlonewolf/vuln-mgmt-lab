@@ -16,7 +16,9 @@ Lab risks after the first cycle, as of 27 Nov 2026. Likelihood and impact use Hi
 | R-10 | Nessus Essentials licence expires 26 Dec 2026 | High | Low | Mitigate | Finish credentialed runs first, or renew | 20 Dec 2026 |
 | R-11 | Public repo shows lab addresses and the Qualys login name | Medium | Low | Accept | Private address range; no passwords published; decision 27 Nov 2026 | When repo changes |
 | R-12 | A fix creates new findings (example: new certificate flagged for missing fields) | Medium | Low | Mitigate | Re-scan after every fix | Each fix |
-| R-13 | New servers added without updating the egress block (Ubuntu and Windows had internet access) | High (it happened) | Medium | Mitigate | Add .50 and .51 to the block alias; build checklist step "add to alias and test"; found 2 Dec 2026 (F-1) | When fixed, then each new server |
-| R-14 | pfSense admin password left at the factory default | Medium | High | Mitigate | Change password; capture warning banner gone; found 2 Dec 2026 (F-2) | Now |
+| R-13 | New servers added without updating the egress block (Ubuntu and Windows had internet access) | High (it happened) | Medium | Mitigate | **Fixed and verified 6 Dec 2026**: .50 and .51 added to the block alias; proven by a connection test to 8.8.8.8 by raw address. Build checklist now includes "add to alias and test" | Each new server |
+| R-14 | pfSense admin password left at the factory default | Medium | High | Mitigate | **Changed 5 Dec 2026**; screenshot of the cleared warning banner still to be captured by 13 Dec 2026 | 13 Dec 2026 |
+| R-15 | Windows Server cannot take its updates: the cumulative update rolls back on restart | High (it happened) | High | Accept for 30 days, with compensating controls | RA-003 (no internet, inbound limited to the admin box, isolated network, snapshots); fix tracked in POA&M-002 | 5 Jan 2027 |
+| R-16 | Host-firewall scoping silently breaks future credentialed scans: inbound rules now allow 10.10.10.101 only | Medium | Medium | Mitigate | Any new scanner must be added to the rule scope; scan login result checked before trusting any finding count | Each new scanner |
 
 Treatment choices follow NIST IR 8286: accept, avoid, mitigate, transfer. No risk here is transferred.
