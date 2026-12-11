@@ -135,3 +135,29 @@ Both fixed items beat the 7-day P1 deadline. The third missed it, which is why i
 **OpenVAS attempt**: [credentials](openvas/2026-12-01_openvas-credentials.png) · [targets](openvas/2026-12-01_openvas-targets-final.png) · [Windows login failure](openvas/2026-12-01_openvas-run5-winsrv-hosts-auth.png) · [WinRM error](openvas/2026-12-01_openvas-run5-winsrv-winrm-error.png) · reports: [Windows](openvas/2026-12-02_Run5-OPENVAS-cred-winsrv_auth-fail.pdf), [Metasploitable](openvas/2026-12-02_Run5-OPENVAS-cred-ms2_auth-fail.pdf), [Ubuntu](openvas/2026-12-02_Run5-OPENVAS-cred-ubuntu_auth-fail.pdf)
 
 Server build evidence (static addresses, scan accounts, firewall and admin-share checks) is listed in the main [evidence index](../../EVIDENCE.md).
+
+---
+
+## Postscript, 10 December 2026 — the pre-decommission re-scan
+
+Both target hosts in this write-up have been decommissioned. Before they went, one last credentialed scan was run against the Windows server, so the asset's final state is on record rather than lost with it.
+
+**Run5, Nessus credentialed, 10.10.10.51, 10 December 2026.** Same policy (Advanced Scan), same severity base (CVSS v3.0), same plugin set (last updated 11 November, which predates the Run4 baseline), authentication passed on both runs.
+
+| Severity | Run4, 1 Dec | Run5, 10 Dec |
+|---|---|---|
+| Critical | 25 | 23 |
+| High | 48 | 34 |
+| Info | 97 | 97 |
+
+**The host was never patched.** `winver` reported build 20348.587 on both dates, after six failed attempts. The lower numbers are not an improvement and are not recorded as one.
+
+The whole difference is a single finding group: `Microsoft .NET Framework (Multiple Issues)`, 21 findings, present on 1 December and absent on 10 December. Every other group matched within one finding, and the information-only count was identical at 97 — the scan did the same work against the same host.
+
+The likeliest explanation is that the patch attempt that stalled on 7 December applied .NET components before failing, changing what the patch-level plugins detect without changing the build number. **That was not confirmed.** The host was decommissioned before the question could be settled, and it is recorded as an open question rather than an answer.
+
+What it illustrates is worth more than the answer would have been: a host can report as unpatched by version while being partially patched in fact, and a re-scan returning fewer findings is not automatically good news. On a real patch-compliance programme, both halves of that sentence cause trouble.
+
+### The non-credentialed comparison for Windows was never closed
+
+This write-up notes that the credentialed-versus-non-credentialed comparison exists only for Metasploitable, because no non-credentialed Nessus baseline was ever taken for the Windows host. That gap is now permanent. The host is gone, and the comparison can never be run.

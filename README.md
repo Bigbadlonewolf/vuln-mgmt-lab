@@ -150,8 +150,8 @@ The work follows NIST CSF 2.0 (ID.RA-06, GV.RM), NIST SP 800-53 (RA-5, RA-7, SI-
 
 | Problem | Plan |
 |---|---|
-| Outdated operating system (critical) | Retire the server by 31 Dec 2026 (POA&M-001) |
-| Old encryption on email and database ports | Superseded 6 Dec 2026: the host retires on 31 Dec, seven days after the P2 deadline. Reverts if it is still running on 1 Jan |
+| Outdated operating system (critical) | **Retired 10 Dec 2026**, 21 days early (POA&M-001 M3) |
+| Old encryption on email and database ports | **Permanently superseded 10 Dec 2026** — the host was retired 14 days before the P2 deadline, so the reversion condition can no longer fire. Not fixed; treated by Avoid |
 | PHP web exploit on the KEV list | Accepted (RA-001) |
 | Training websites | Accepted (RA-001) |
 | Old remote-login encryption | Accepted (RA-002) |
@@ -171,7 +171,7 @@ The work follows NIST CSF 2.0 (ID.RA-06, GV.RM), NIST SP 800-53 (RA-5, RA-7, SI-
 | pfSense | Firewall; blocks the target from the internet | 10.10.10.1 |
 | Kali Linux | Runs OpenVAS and Nessus | 10.10.10.101 |
 | Qualys scanner | Runs Qualys | 10.10.10.102 |
-| Metasploitable 2 | The target | 10.10.10.100 |
+| ~~Metasploitable 2~~ | The target | 10.10.10.100 — **decommissioned 10 Dec 2026** |
 
 All machines run in VirtualBox on one PC (Intel i7-8700, 64 GB memory).
 
@@ -183,4 +183,34 @@ Text and images: [CC BY 4.0](LICENSE). Scanner reports belong to their tools' ou
 
 1. Install Ubuntu Server (Payments) and Windows Server (Retail Banking).
 2. Credentialed scans with all three scanners against all three servers, fed through `vmtriage`.
-3. Retire Metasploitable 2 by 31 Dec 2026.
+3. ~~Retire Metasploitable 2 by 31 Dec 2026.~~ **Done 10 Dec 2026**, along with the Windows Server target. Both assets decommissioned; see the status note below.
+
+---
+
+## Status, 10 December 2026 — both targets decommissioned
+
+The Windows Server and Metasploitable targets have been removed from the lab.
+
+**Windows Server 2022 (10.10.10.51)** would not take its updates. Six attempts between 27 November and 10 December all failed the same way: the servicing operation stalls partway and never completes, while the operating system stays responsive. Memory, CPU and disk were each ruled out with evidence. The final attempt used the offline route — the package copied in from the admin host so the egress block was never lifted — and failed too. The build number never moved off 20348.587, which dates from February 2022.
+
+**Metasploitable 2 (10.10.10.100)** was retired as planned, 21 days early. It had done its job: the Phase 1 baseline, the credentialed-versus-non-credentialed comparison, and eleven P1 findings that drove the remediation cycle. It was also carrying two P1 risk acceptances running on a 90-day clock against a 30-day policy cap. Both close with the asset.
+
+Decommissioning is the risk treatment **Avoid**. It is not remediation, and nothing fixed by removing the asset is counted as fixed.
+
+### What was harvested before deletion
+
+A host that is gone cannot be tested, so three things were done while the VMs still existed:
+
+- **A final credentialed re-scan of the Windows server**, closing POA&M-002 M4 fourteen days early and before the Nessus licence expires on 26 December.
+- **The last open control test**, R-15 action 2, which required a live target on the lab network.
+- **Final state evidence** for both hosts.
+
+### The one thing that got worse
+
+R-15 action 2 asked whether a host on the lab network can reach the pfSense management interface. It can — ports 443 and 80 both open. The firewall enforcing the egress block is administratively reachable from the hosts it contains, and until 5 December that admin page still had its factory default password.
+
+That finding **survives the decommissioning**, because Ubuntu remains on the same network and the same path exists from it. It is the top open item in the [risk register](governance/RISK-REGISTER.md), with a fix dated 17 December.
+
+### What the lab is now
+
+Kali, pfSense, the Qualys appliance and one clean Ubuntu target with no findings. There is nothing left to scan. The next decision is whether Phase 3 introduces new targets or takes a different direction, and it is worth making deliberately rather than by default.

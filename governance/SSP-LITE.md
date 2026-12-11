@@ -21,9 +21,9 @@ Everything on the internal VirtualBox network `lab-net` (10.10.10.0/24), plus th
 | pfSense 2.7.2 | Firewall, DHCP (.100 to .200), egress block | 10.10.10.1 | FreeBSD | Running |
 | Kali Linux 2026.3 | OpenVAS and Nessus scanner, admin box | 10.10.10.101 | Debian-based | Running |
 | Qualys CE scanner appliance | Qualys scanner | 10.10.10.102 | Vendor appliance | Running when scanning |
-| Metasploitable 2 | Target | 10.10.10.100 | Ubuntu 8.04 (end of life) | Running; retire by 31 Dec 2026 |
+| ~~Metasploitable 2~~ | Target | 10.10.10.100 | Ubuntu 8.04 (end of life) | **DECOMMISSIONED 10 Dec 2026**, 21 days early. VM removed from VirtualBox (files retained 90 days); [nmap confirms host down](../evidence/2026-12-10_nmap-both-targets-down-after-decommission.png). Closes RA-001, R-02, R-05, R-09 |
 | Ubuntu Server 26.04.1 | Target, Payments (simulated) | 10.10.10.50 (fixed) | Ubuntu 26.04.1 | Running; credentialed scan done 30 Nov 2026 |
-| Windows Server 2022 (evaluation) | Target, Retail Banking (simulated) | 10.10.10.51 (fixed) | Windows Server 2022, build 20348.587 | Running; credentialed scan done 27 Nov 2026. **Unpatched**: updates roll back (RA-003, POA&M-002). Contained: no internet, inbound from 10.10.10.101 only |
+| ~~Windows Server 2022 **Standard Evaluation**~~ | Target, Retail Banking (simulated) | 10.10.10.51 (fixed) | Windows Server 2022, build 20348.587 (Feb 2022) | **DECOMMISSIONED 10 Dec 2026** after six failed patch attempts; [nmap confirms host down](../evidence/2026-12-10_nmap-both-targets-down-after-decommission.png). Final credentialed scan run before removal (POA&M-002 M4). Closes RA-003 and R-16. Note: this was an **evaluation** edition, a lab artifact rather than a licensed install |
 | Host PC | Runs VirtualBox 7.2.22 | Outside boundary | Windows | i7-8700, 64 GB memory |
 
 ## Network services on the target after the fixes
@@ -36,7 +36,7 @@ Everything on the internal VirtualBox network `lab-net` (10.10.10.0/24), plus th
 |---|---|---|---|
 | msfadmin | Target | Operator login | Default password kept (RA-001 amendment 2); blocked from FTP |
 | scansvc | Target | Credentialed scanning | Full sudo; unique lab-only password; blocked from FTP |
-| admin | pfSense | Firewall admin | Factory default until 5 Dec 2026; **password changed 5 Dec 2026**. Screenshot of the cleared warning banner due by 13 Dec 2026 |
+| admin | pfSense | Firewall admin | Factory default until 5 Dec 2026; **password changed 5 Dec 2026, verified 6 Dec 2026** — dashboard shows no default-password warning ([screenshot](../evidence/2026-12-06_pfsense-dashboard-no-default-password-warning.png)) |
 
 ## Continuous monitoring
 

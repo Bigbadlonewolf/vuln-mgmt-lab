@@ -16,8 +16,9 @@
 | Risk owner | Lanre Oluokun |
 | Approver | Head of Retail Banking (simulated) + CISO (simulated) — see limitation |
 | Accepted on | 6 Dec 2026 |
-| Review by | **5 Jan 2027** (30 days: the maximum for a P1 acceptance under the approval matrix) |
-| Status | Active |
+| Review by | ~~5 Jan 2027~~ — closed 26 days early |
+| Status | **CLOSED 10 Dec 2026 — asset decommissioned** |
+| Closure reason | Closed by removing the asset, not by expiry and not by re-acceptance. The 25 critical and 48 high findings are treated by **Avoid**. See [POA&M-002 M5](POAM-002_patch-failure_winsrv-target.md) |
 
 ## Bottom line
 
@@ -64,7 +65,7 @@ Once internet access was blocked on 5 Dec (see controls below), Windows Update b
 | C-1 | **No internet access.** 10.10.10.51 added to the pfSense egress-block alias | `Test-NetConnection 8.8.8.8 -Port 53` from the server: `PingSucceeded False`, `TcpTestSucceeded False`. Tested by raw address, so no DNS or spelling can affect the result | [alias](../evidence/2026-12-05_pfsense-block-alias-all-targets.png) · [block proven](../evidence/2026-12-06_winsrv-egress-blocked-full-output.png) |
 | C-2 | **Inbound access limited to the admin box.** Windows Firewall default inbound action set to Block on all three profiles; the File and Printer Sharing rules scoped to 10.10.10.101 | Both directions tested. From Kali (allowed): ports 135, 139, 445 open. From Ubuntu (not allowed): port 445 timed out | [profiles](../evidence/2026-12-06_winsrv-firewall-default-inbound-block.png) · [both directions](../evidence/2026-12-06_ubuntu-blocked-winsrv-445-verified.png) |
 | C-3 | **Isolated network.** The server sits only on the internal VirtualBox network `lab-net`, never on the home network | VM network setting | [VM settings](../evidence/2026-11-27_winserver-target-vm-settings-labnet.png) |
-| C-4 | **Firewall administration secured.** The pfSense admin password was changed from the factory default on 5 Dec 2026, so the egress block cannot be switched off by someone who knows the default | Stated by the administrator. **Screenshot of the cleared warning banner still to be captured** — tracked as POA&M-002 milestone M1b, due 13 Dec 2026 | Pending |
+| C-4 | **Firewall administration secured.** The pfSense admin password was changed from the factory default on 5 Dec 2026, so the egress block cannot be switched off by someone who knows the default | Verified 6 Dec 2026: the pfSense dashboard shows no default-password warning banner — [screenshot](../evidence/2026-12-06_pfsense-dashboard-no-default-password-warning.png). Closes POA&M-002 milestone M1b, seven days ahead of its 13 Dec deadline | Met |
 | C-5 | **No real data.** The server holds no business data and no user accounts beyond the local administrator and the scan account | Build record | [build evidence](../EVIDENCE.md) |
 | C-6 | **Rollback ready.** Snapshots `pre-credentialled-winsrv-scan-2026-11-27` and `pre-patch-2026-12-04` exist, so the host can be restored in minutes. Both were used during the failed patching and worked | Snapshot restored twice, 4 and 5 Dec 2026 | Recorded in [POA&M-002](POAM-002_patch-failure_winsrv-target.md) |
 
@@ -77,7 +78,7 @@ Controls C-1 and C-2 were each tested and **failed first time**, then fixed and 
 3. Inbound access stays limited to 10.10.10.101.
 4. No real or personal data is placed on the server.
 5. POA&M-002 stays on schedule. If it slips past 5 Jan 2027, this acceptance is reviewed again, not extended by default.
-6. The pfSense admin password stays off the factory default, and the evidence under C-4 is captured by **13 Dec 2026**.
+6. The pfSense admin password stays off the factory default, and the evidence under C-4 is captured by **13 Dec 2026**. — **Met 6 Dec 2026.** Evidence captured; the condition now reads as a standing requirement that the password remains off the default for the life of this acceptance.
 
 ## Triggers for early review
 
@@ -112,3 +113,19 @@ Approver (Head of Retail Banking, simulated): Lanre Oluokun   Date: 6 Dec 2026
 Approver (CISO, simulated): Lanre Oluokun   Date: 6 Dec 2026
 
 *Signed electronically by typing the name above. All roles are held by the same person in this one-person lab; see the limitation above.*
+
+---
+
+## Closure, 10 December 2026
+
+This acceptance ran from 6 December to 10 December — four days of its thirty.
+
+It closes because the asset was removed, which is the strongest way an acceptance can end. The risk is not accepted, mitigated or transferred; it no longer exists, because the thing carrying it no longer exists.
+
+**Conditions at closure.** All six held for the life of the acceptance. Condition 6, the last one outstanding, was met on 6 December when the pfSense dashboard was captured with no default-password warning — seven days inside its deadline.
+
+**The patch was attempted in good faith and failed six times.** The final attempt, 7–10 December, used the offline route this acceptance anticipated: the update was downloaded on the admin host and copied in over SMB, so condition 2 — the egress block — was never lifted to make patching easier. The host still refused the update. See [POA&M-002 M3](POAM-002_patch-failure_winsrv-target.md).
+
+**A re-scan was run before removal**, on 10 December, so the asset's final state is on record rather than lost with it. See [POA&M-002 M4](POAM-002_patch-failure_winsrv-target.md) — including the finding-count change, which is **not** remediation and is not recorded as such.
+
+**What this acceptance was for.** It bought four days of contained operation while the patch route was exhausted. That was its purpose and it served it. The alternative — leaving a 25-critical host running without documented compensating controls, or deleting it before the patch route was tested — would have been worse governance in both directions.

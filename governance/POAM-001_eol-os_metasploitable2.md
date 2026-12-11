@@ -23,10 +23,24 @@ The operating system cannot be patched, so the only real fix is to retire or rep
 | # | Milestone | Due | Status | Evidence |
 |---|---|---|---|---|
 | M1 | Contain: confirm internal-network-only and pfSense egress block | 1 Dec 2026 | Met early, 23 Nov 2026 | Before/after ping screenshot; VirtualBox network setting |
-| M2 | Decide: retire, or replace with a supported target (Metasploitable 3 or patched Ubuntu 26.04.1) | 15 Dec 2026 | Open | Decision recorded in this file |
-| M2b | Confirm on 1 Jan 2027 that the host is gone. If it is still running, the two P2 TLS items superseded on 6 Dec (issues 11 and 13) revert to overdue and need a fix or an acceptance within seven days | 1 Jan 2027 | Open | Note in the [remediation register](REMEDIATION-REGISTER.md) |
-| M3 | Retire or replace the host | 31 Dec 2026 | Open | VM removed or new VM settings screenshot |
-| M4 | Re-scan to confirm the EOL finding is gone | 7 Jan 2027 | Open | Re-scan export showing no EOL OS finding |
+| M2 | Decide: retire, or replace with a supported target (Metasploitable 3 or patched Ubuntu 26.04.1) | 15 Dec 2026 | **Met 10 Dec 2026** (5 days early) — decision: **retire, no replacement** | Decision recorded below |
+| M2b | Confirm on 1 Jan 2027 that the host is gone. If it is still running, the two P2 TLS items superseded on 6 Dec (issues 11 and 13) revert to overdue and need a fix or an acceptance within seven days | 1 Jan 2027 | **Met early, 10 Dec 2026** — host removed, so the reversion condition can no longer fire | [nmap: host down](../evidence/2026-12-10_nmap-both-targets-down-after-decommission.png) |
+| M3 | Retire or replace the host | 31 Dec 2026 | **Met 10 Dec 2026** (21 days early) | VM removed from VirtualBox; [nmap confirms host down](../evidence/2026-12-10_nmap-both-targets-down-after-decommission.png) |
+| M4 | Re-scan to confirm the EOL finding is gone | 7 Jan 2027 | **Closed 10 Dec 2026 — superseded by retirement.** No re-scan is possible or needed: the asset no longer exists, so the finding is removed by avoidance rather than remediation | [nmap: 0 hosts up on 10.10.10.100](../evidence/2026-12-10_nmap-both-targets-down-after-decommission.png) |
+
+## Decision, 10 December 2026 — retire, no replacement
+
+M2 asked whether to retire the host or replace it with a supported target. **Retire, with no replacement.**
+
+The host existed to give the scanners something to find. It did that: it produced the Phase 1 baseline, the credentialed-versus-non-credentialed comparison, and eleven P1 findings that drove the remediation cycle. It had also accumulated two P1 risk acceptances running on a 90-day clock against a 30-day policy cap (R-02, R-09), both of which close with the asset.
+
+Replacing it would mean rebuilding a deliberately vulnerable host and re-accepting the same risks to produce findings the lab has already demonstrated. The remaining lab — Kali, pfSense, the Qualys appliance and a clean Ubuntu target — carries no deliberately vulnerable asset, which is the correct end state for a programme that has finished its scanning phase.
+
+**Retirement is a risk treatment of Avoid**, not a lapse. It is recorded as such against R-05 in the [risk register](RISK-REGISTER.md).
+
+### Last action before removal
+
+The host was kept alive long enough to run one outstanding control test — R-15 action 2, open since 5 December, which required a target on `lab-net` to be running. See the [risk register](RISK-REGISTER.md) entry for R-15: the test **confirmed a control gap** rather than clearing one, and that gap survives the retirement.
 
 ## Interim risk (1 Dec to 31 Dec 2026)
 

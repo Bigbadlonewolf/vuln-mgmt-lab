@@ -43,11 +43,61 @@ Every attempt was the **same package**, KB5122882 (2026-09 cumulative update, ve
 | # | Milestone | Due | Status | Evidence |
 |---|---|---|---|---|
 | M1 | Contain: block internet access and limit inbound access to the admin box, both verified | 6 Dec 2026 | **Met**, 6 Dec 2026 | [egress](../evidence/2026-12-06_winsrv-egress-blocked-full-output.png) · [inbound](../evidence/2026-12-06_ubuntu-blocked-winsrv-445-verified.png) |
-| M1b | Capture the pfSense dashboard with the default-password warning cleared (the last evidence for RA-003 control C-4) | 13 Dec 2026 | Open | Dashboard screenshot |
-| M2 | Find the cause, in this order: (a) read the failure code in Windows Update history and the last `FAILED`/`ERROR` lines of `C:\Windows\Logs\CBS\CBS.log`; (b) check for a stuck operation via `C:\Windows\WinSxS\pending.xml` and the `RebootPending` registry key; (c) try `DISM /Online /Cleanup-Image /RevertPendingActions`, then restart; (d) if that is refused or unsupported on this servicing state, try `DISM /Online /Cleanup-Image /StartComponentCleanup` and `sfc /scannow`; (e) if the component store is corrupt, repair it from the installation ISO with `/Source:wim:` since the server has no internet access | 15 Dec 2026 | Open | Error code and log extract recorded in this file |
-| M3 | Install the **newest** cumulative update for build 20348 as a single `.msu`, copied in from the host rather than downloaded, with a fresh snapshot taken first. If it is rejected, install the matching servicing stack update first and retry | **22 Dec 2026** (pulled forward; see the deadline risk below) | Open | `winver` before and after, showing the build revision rise |
-| M4 | Re-scan with Nessus (credentialed) and record the fall in critical findings | **24 Dec 2026** (before the licence expires) | Open | Before and after host summary screenshots |
-| M5 | Close RA-003, or re-accept with reasons if the patch still fails | 5 Jan 2027 | Open | Updated RA-003 |
+| M1b | Capture the pfSense dashboard with the default-password warning cleared (the last evidence for RA-003 control C-4) | 13 Dec 2026 | **Met 6 Dec 2026** (7 days early) | [Dashboard screenshot, no warning banner](../evidence/2026-12-06_pfsense-dashboard-no-default-password-warning.png) |
+| M2 | Find the cause, in this order: (a) read the failure code in Windows Update history and the last `FAILED`/`ERROR` lines of `C:\Windows\Logs\CBS\CBS.log`; (b) check for a stuck operation via `C:\Windows\WinSxS\pending.xml` and the `RebootPending` registry key; (c) try `DISM /Online /Cleanup-Image /RevertPendingActions`, then restart; (d) if that is refused or unsupported on this servicing state, try `DISM /Online /Cleanup-Image /StartComponentCleanup` and `sfc /scannow`; (e) if the component store is corrupt, repair it from the installation ISO with `/Source:wim:` since the server has no internet access | 15 Dec 2026 | **Partially met, 10 Dec 2026** — steps (a)–(e) all attempted; a single root cause was **not** established before the asset was decommissioned | See "M2 — what the diagnosis found" below |
+| M3 | Install the **newest** cumulative update for build 20348 as a single `.msu`, copied in from the host rather than downloaded, with a fresh snapshot taken first. If it is rejected, install the matching servicing stack update first and retry | **22 Dec 2026** (pulled forward; see the deadline risk below) | **Attempted and failed, 7–10 Dec 2026. Closed 10 Dec as void — asset decommissioned** | [`winver` unchanged at 20348.587 after six attempts](../evidence/2026-12-10_winsrv-winver-20348-587-after-six-attempts.png) |
+| M4 | Re-scan with Nessus (credentialed) and record the fall in critical findings | **24 Dec 2026** (before the licence expires) | **Met 10 Dec 2026** (14 days early, before both the licence expiry and the decommissioning) | [Run5 summary](../evidence/2026-12-10_run5-nessus-cred-winsrv-summary-23crit-34high.png) · [Run4 comparison](../evidence/2026-12-10_run4-nessus-cred-comparison-25crit-48high.png) |
+| M5 | Close RA-003, or re-accept with reasons if the patch still fails | 5 Jan 2027 | **Met 10 Dec 2026** — RA-003 closed by decommissioning, not by expiry or re-acceptance | [RA-003](RA-003_risk-acceptance_unpatched-windows-server.md) |
+
+## M2 — what the diagnosis found, and what it did not
+
+M2 is recorded as **partially met**. All five prescribed steps were attempted; none produced a definitive root cause, and the asset was decommissioned before one was established. Writing it up as "met" would overstate the result.
+
+What was ruled out, each with evidence:
+
+| Hypothesis | Verdict |
+|---|---|
+| Insufficient memory or CPU | **Ruled out.** 4096 MB, 2 vCPUs — adequate for Server 2022 |
+| Insufficient disk | **Ruled out.** 34.1 GB free of 49.4 GB |
+| Host hung | **Ruled out.** PowerShell responded instantly throughout. The OS was healthy; the servicing operation was not |
+| Egress block starving Windows Update of payload | **Ruled out for the final attempt.** DISM was run with `/LimitAccess`, which stops it reaching Windows Update at all, and it stalled regardless |
+| Corrupt component store | **Not ruled out, not confirmed.** `/RestoreHealth` from the installation ISO ran for roughly 67 hours and reached 27.1% without completing |
+| Deep VirtualBox snapshot chain degrading large sequential I/O | **Not tested.** A snapshot was taken before each of six attempts; the chain was never flattened or measured |
+
+The honest conclusion is that six servicing operations on this host all stalled partway and never completed, while the operating system itself stayed responsive. That signature is recorded; its cause is not.
+
+## M3 — the sixth and final attempt, 7–10 December 2026
+
+The offline route was attempted exactly as M3 specifies. It failed, and the asset was retired rather than patched.
+
+| Step | What happened |
+|---|---|
+| Prerequisite chain established | The November 2026 cumulative (KB5131090, build 20348.5870) could not be applied directly. Its own Microsoft article requires a July 2025 or later update first, plus servicing stack KB5131089. The host was on 20348.587 — February 2022 — roughly four and a half years behind |
+| KB5062572 downloaded and transferred | July 2025 cumulative, 399.5 MB, downloaded on the admin host and copied to the server over SMB rather than downloaded by it, so the egress block (RA-003 condition 2) was never lifted |
+| `wusa` install, 7 Dec | Ran for approximately eight hours at "Installing", then stalled. The OS stayed responsive throughout — PowerShell answered instantly — so the host was not hung; the installer was |
+| `DISM /RestoreHealth` from the installation ISO, 7–10 Dec | Run with `/Source:wim:` and `/LimitAccess` exactly as M2(e) prescribes. Reached 27.1% over roughly 67 hours. An operation that normally completes in 10–30 minutes |
+| Resources ruled out | 4096 MB RAM, 2 vCPUs, 34.1 GB free of 49.4 GB. None of these was the constraint |
+
+**Six attempts, one outcome.** The build number never moved off 20348.587. The decision recorded on 10 December was to decommission the asset rather than continue, which is a treatment of **Avoid**.
+
+## M4 — the pre-decommission re-scan, 10 December 2026
+
+Run with Nessus credentialed against 10.10.10.51 before removal, with the same policy (Advanced Scan), the same severity base (CVSS v3.0) and the same plugin set (last updated 11 November, which predates the Run4 baseline) as Run4. Authentication passed on both runs.
+
+| Severity | Run4, 1 Dec | Run5, 10 Dec | Change |
+|---|---|---|---|
+| Critical | 25 | 23 | −2 |
+| High | 48 | 34 | −14 |
+| Medium | 6 | *not recorded* | — |
+| Info | 97 | 97 | 0 |
+
+**This is not remediation and is not counted as such.** The host was never patched; `winver` reported 20348.587 on both dates.
+
+The entire difference is one finding group. `Microsoft .NET Framework (Multiple Issues)`, carrying 21 findings, was present on 1 December and absent on 10 December. Every other group matched within one finding, and the information-only count was identical at 97 — meaning the scan did the same work against the same host.
+
+The most likely explanation is that the stalled 7 December patch attempt applied .NET components before it failed, changing what the patch-level plugins detect without changing the build number. **The cause was not established before decommissioning** and the host no longer exists to test. It is recorded here as an open question rather than a conclusion.
+
+The honest reading for a patch-compliance programme: a host can report as unpatched by version while being partially patched in fact, and a re-scan showing fewer findings is not automatically good news.
 
 ## Constraint worth noting
 

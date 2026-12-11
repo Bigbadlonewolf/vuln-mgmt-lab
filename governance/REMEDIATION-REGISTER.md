@@ -18,9 +18,9 @@ This is the **inventory view**: every issue from the first scan, any priority. I
 | 8 | Samba command execution, null session | P1 | 2026-12-01 | 2026-11-26 | 2 | Y | Scan ran a command | N | 0.49759 | Yes | Reconfigure | VT-006. Verified by Nessus 3b, OpenVAS 1b, Qualys 2c. SMB signing not enforced (P3) |
 | 9 | UnrealIRCd | P2 | 2026-12-24 | 2026-11-26 | 2 | Y | CVSS 8.1, not proven | N | 0.0127 | Version only | Disable | Closed with VT-001 |
 | 10 | Cleartext protocols (Telnet, FTP, VNC) | P3 | 2027-02-22 |  |  |  | Configuration weakness | - | - | Config check | Replace with encrypted versions | Open |
-| 11 | PostgreSQL TLS (5432) | P2 | 2026-12-24 |  |  | Superseded | EPSS 0.99999 (POODLE), not proven | N | 0.99999 | Config check | TLS config + new cert | Weak-key cert replaced (VT-011, verified). Old protocols and ciphers **superseded by retirement**, 6 Dec 2026: the host is removed on 31 Dec, seven days after this deadline. See the note below |
+| 11 | PostgreSQL TLS (5432) | P2 | 2026-12-24 |  |  | Superseded | EPSS 0.99999 (POODLE), not proven | N | 0.99999 | Config check | TLS config + new cert | Weak-key cert replaced (VT-011, verified). Old protocols and ciphers **superseded by retirement — PERMANENT from 10 Dec 2026**. The host was decommissioned 14 days before this deadline, so the reversion condition can never fire |
 | 12 | SSH crypto (22) | P3 | 2027-02-22 |  |  |  | Configuration weakness | - | - | Config check | Replace host key; accept algorithms | Weak host key replaced (VT-009, verified). Legacy algorithms accepted (RA-002) |
-| 13 | SMTP (25) | P2 | 2026-12-24 |  |  | Superseded | EPSS 0.33, not proven | N | 0.33341 | Version/config check | Patch and reconfigure | Weak-key cert replaced (VT-011, verified). STARTTLS injection and VRFY **superseded by retirement**, 6 Dec 2026. See the note below |
+| 13 | SMTP (25) | P2 | 2026-12-24 |  |  | Superseded | EPSS 0.33, not proven | N | 0.33341 | Version/config check | Patch and reconfigure | Weak-key cert replaced (VT-011, verified). STARTTLS injection and VRFY **superseded by retirement — PERMANENT from 10 Dec 2026**, 14 days before this deadline |
 | 14 | Network information leaks | P4 | 2027-05-23 |  |  |  | Low impact | N | 0.32154 | Yes | sysctl / firewall, or accept | Open |
 
 ## Decision, 6 Dec 2026: the P2 TLS items are superseded, not missed
@@ -40,3 +40,11 @@ That condition is the point. Superseding work because a host is going away is so
 **Recorded in:** risk register R-05 (treatment changed to Avoid), POA&M-001 (M2 decision), this register.
 
 **Decided by:** Lanre Oluokun, as risk manager. Approver for a P2 treatment change under the [approval matrix](OWNERSHIP-AND-APPROVALS.md) is the business-unit head: Head of Security Training (simulated). Same person; see R-07.
+
+## Update, 10 December 2026 — the supersession is now permanent
+
+The 6 December decision made issues 11 and 13 superseded *conditionally*: if Metasploitable were still running on 1 January 2027, both would revert to overdue P2 items needing a fix or a formal acceptance within seven days.
+
+**The host was decommissioned on 10 December 2026**, fourteen days before the 24 December deadline and three weeks before the reversion date. The condition can no longer fire. Both issues close as superseded by **Avoid**.
+
+Neither was fixed. That is the honest record: the deadline would have been missed, and the asset was retired before it arrived. Retiring an asset is a legitimate treatment, but it is not remediation, and these two rows are not counted toward the remediation statistics.

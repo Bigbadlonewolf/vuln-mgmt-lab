@@ -11,8 +11,9 @@
 | Risk owner | Lanre Oluokun |
 | Approver | Lanre Oluokun (see limitation below) |
 | Accepted on | 26 Nov 2026 |
-| Review by | **22 Feb 2027** (90-day review interval) |
-| Status | Active |
+| Review by | ~~22 Feb 2027~~ — not reached |
+| Status | **CLOSED 10 Dec 2026 — asset decommissioned** |
+| Closure reason | The accepted risks were properties of Metasploitable 2. The host was removed from the lab on 10 Dec 2026, so the risks are treated by **Avoid**, not by acceptance. See [POA&M-001 M3](POAM-001_eol-os_metasploitable2.md) |
 
 ## Bottom line
 

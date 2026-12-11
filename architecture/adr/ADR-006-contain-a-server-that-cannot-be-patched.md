@@ -57,3 +57,25 @@ Three more as the target state, in this order:
 - **NIST SP 800-53 Rev. 5:** SC-7 (Boundary Protection), SC-7(5) (deny by default), AC-17 (Remote Access), AC-2(11) (conditions for use), SI-4 (System Monitoring), RA-7.
 - **CIS Controls v8:** 12.2 (secure network architecture), 4.4 (host firewall deny by default), 13.1 (network monitoring).
 - **ISO/IEC 27001:2022:** A.8.20, A.8.22 (segregation of networks), A.8.16 (monitoring).
+
+---
+
+## Outcome, 10 December 2026 — containment held, the asset was retired
+
+This ADR chose containment over patching for a host that would not take its updates, and set out a target state of network segmentation, a jump box with just-in-time access, and monitoring.
+
+**The containment worked.** From 6 December to 10 December the egress block and the inbound restriction held, both verified by test rather than assertion, and both failed their first test before being fixed and re-verified. No condition of RA-003 was breached.
+
+**The patch never landed.** Six attempts, the last using the offline route this ADR anticipated — the package copied in from the admin host so the egress block never had to be lifted. The build number never moved off 20348.587.
+
+**The decision taken on 10 December was to retire the asset rather than continue.** That supersedes the target state in this ADR: there is no longer a server to segment, no jump box to build for it, and nothing on that address to monitor.
+
+### What stands
+
+The reasoning in this ADR is not withdrawn. Containment was the right call for a host that could not be patched and could not be deleted yet, and the trade-off it names — *the same controls that contain the risk are what stop Windows Update working* — was borne out exactly. The offline patch route was the correct way to respect that trade-off rather than break it.
+
+### What the follow-on work exposed
+
+One element of the target state turns out to matter more than this ADR gave it credit for. The containment depends on pfSense, and on 10 December a test confirmed that **pfSense's own management interface is reachable from any host on `lab-net`** — see the finding under R-15 in the [risk register](../../governance/RISK-REGISTER.md).
+
+So the containment described here was enforced by a device that the contained host could have reached and reconfigured. That does not invalidate the controls, which were real and tested, but it does mean this ADR understated its own dependency. A containment architecture is only as strong as the administrative isolation of the thing enforcing it. That is the lesson to carry into the next design, and it is why the jump-box element of the target state should survive into any future lab even though this particular server is gone.
