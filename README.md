@@ -211,6 +211,14 @@ R-15 action 2 asked whether a host on the lab network can reach the pfSense mana
 
 That finding **survives the decommissioning**, because Ubuntu remains on the same network and the same path exists from it. It is the top open item in the [risk register](governance/RISK-REGISTER.md), with a fix dated 17 December.
 
+### The one thing that got better
+
+**pfSense was upgraded 2.8.1 → 2.9.2** the same evening, taking the base system from FreeBSD 15 to FreeBSD 16. Ten minutes, no rollback needed. It is the first item in the [remediation register](governance/REMEDIATION-REGISTER.md#infrastructure-remediation-10-december-2026--pfsense-upgraded-to-292) closed by patching rather than by retiring the asset — everything else closed tonight closed by deletion.
+
+It also sharpens R-15 rather than softening it. The only enforcement point left in the lab is now fully current and still administratively reachable from the network it contains. There is no version gap standing beside that finding any more.
+
+Two checks remain before the upgrade is called verified: confirming the package set with `pkg-static info` rather than the dashboard's version string, and confirming the LAN egress-block rule survived.
+
 ### What the lab is now
 
-Kali, pfSense, the Qualys appliance and one clean Ubuntu target with no findings. There is nothing left to scan. The next decision is whether Phase 3 introduces new targets or takes a different direction, and it is worth making deliberately rather than by default.
+Kali, pfSense 2.9.2 and the Qualys appliance, plus one clean Ubuntu target with no findings. There is nothing left to scan. The next decision is whether Phase 3 introduces new targets or takes a different direction, and it is worth making deliberately rather than by default.

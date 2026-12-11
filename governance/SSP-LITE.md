@@ -18,7 +18,7 @@ Everything on the internal VirtualBox network `lab-net` (10.10.10.0/24), plus th
 
 | System | Role | Address | OS | Status |
 |---|---|---|---|---|
-| pfSense 2.7.2 | Firewall, DHCP (.100 to .200), egress block | 10.10.10.1 | FreeBSD | Running |
+| pfSense 2.9.2 | Firewall, DHCP (.100 to .200), egress block | 10.10.10.1 | FreeBSD 16.0-CURRENT | Running; **upgraded 10 Dec 2026** from 2.8.1 ([before](../evidence/2026-12-10_pfsense-2-8-1-before-upgrade-2-9-2-available.png), [after](../evidence/2026-12-10_pfsense-2-9-2-after-upgrade-freebsd16.png)). This row previously read *pfSense 2.7.2*, which was wrong before the upgrade as well — see [the correction](REMEDIATION-REGISTER.md#correction-to-the-record) |
 | Kali Linux 2026.3 | OpenVAS and Nessus scanner, admin box | 10.10.10.101 | Debian-based | Running |
 | Qualys CE scanner appliance | Qualys scanner | 10.10.10.102 | Vendor appliance | Running when scanning |
 | ~~Metasploitable 2~~ | Target | 10.10.10.100 | Ubuntu 8.04 (end of life) | **DECOMMISSIONED 10 Dec 2026**, 21 days early. VM removed from VirtualBox (files retained 90 days); [nmap confirms host down](../evidence/2026-12-10_nmap-both-targets-down-after-decommission.png). Closes RA-001, R-02, R-05, R-09 |

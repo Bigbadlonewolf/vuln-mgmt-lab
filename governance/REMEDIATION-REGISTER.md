@@ -48,3 +48,41 @@ The 6 December decision made issues 11 and 13 superseded *conditionally*: if Met
 **The host was decommissioned on 10 December 2026**, fourteen days before the 24 December deadline and three weeks before the reversion date. The condition can no longer fire. Both issues close as superseded by **Avoid**.
 
 Neither was fixed. That is the honest record: the deadline would have been missed, and the asset was retired before it arrived. Retiring an asset is a legitimate treatment, but it is not remediation, and these two rows are not counted toward the remediation statistics.
+
+---
+
+## Infrastructure remediation, 10 December 2026 — pfSense upgraded to 2.9.2
+
+The rows above all come from the first OpenVAS scan of Metasploitable. This section covers the firewall, which was never a scan target and so never appeared in that table. It is recorded here because it is the first entry in this register closed by **patching** rather than by deleting the asset.
+
+| Item | Asset | Treatment | Raised | Fixed | Status |
+|---|---|---|---|---|---|
+| I-1 | pfSense (10.10.10.1) running a release behind current | Mitigate — patch | 10 Dec 2026, 21:06 EST | 10 Dec 2026, 21:16 EST | Fixed; **package-level confirmation outstanding** |
+
+**Before:** 2.8.1-RELEASE (built 27 Oct 2026), FreeBSD 15.0-CURRENT, dashboard reporting 2.9.2 available ([screenshot](../evidence/2026-12-10_pfsense-2-8-1-before-upgrade-2-9-2-available.png)).
+
+**After:** 2.9.2-RELEASE (built 7 Dec 2026), FreeBSD 16.0-CURRENT, both interfaces up, web interface reachable from 10.10.10.101 ([screenshot](../evidence/2026-12-10_pfsense-2-9-2-after-upgrade-freebsd16.png)). Ten minutes end to end, including the reboot.
+
+### Why this was treated as more than a routine point release
+
+2.9.0 moved the base operating system from FreeBSD 15 to FreeBSD 16. A major base change wearing a point-release number carries a documented failure mode in which the package stage completes, the post-reboot stage does not, and the system is left with new core components and old metadata — on a VM this has presented as a broken PHP install and no web interface. On a firewall that is also the gateway and the DHCP server, that failure takes the network with it.
+
+The upgrade was run from the web interface, which is the path with the reported failures, rather than from the command line. It completed cleanly. That is the outcome, not a vindication of the method: the risk was real and did not land.
+
+### What is still outstanding
+
+The dashboard reads the version from `/etc/version`, and `/etc/version` is precisely the file that reports the old version in the partial-upgrade case. A dashboard showing 2.9.2 is consistent with a clean upgrade and also consistent with a failure — the FreeBSD 16.0-CURRENT line is good supporting evidence that the kernel moved, but it is not the same as confirming the package set.
+
+> **Open:** confirm `pkg-static info | grep pfSense-base` reports `pfSense-base-2.9.2`, and confirm the LAN egress-block rule survived the upgrade. Until both are checked, this item is recorded as fixed on dashboard evidence only.
+
+### What it changes
+
+Before tonight, the firewall being behind was one gap among many on a network of deliberately vulnerable hosts. After the decommissioning of both targets it is the only enforcement point left, and it is now current.
+
+That matters for **R-15**. The finding — that any host on `lab-net` can reach the pfSense management interface on 443 and 80 — now stands on its own. There is no version gap beside it and no vulnerable host to attribute it to. The firewall is patched, correctly configured in every other respect tested so far, and still administratively reachable from the network it contains. That is a cleaner and more useful finding than the one on record this morning.
+
+### Correction to the record
+
+[SSP-LITE](SSP-LITE.md) and [NETWORK.md](../architecture/NETWORK.md) both recorded **pfSense 2.7.2**. That was wrong before tonight's upgrade, not merely out of date: the firewall was already on 2.8.1 when those artifacts were last reviewed. The system inventory in an SSP exists to answer "what is actually running," and on the one device that enforces every network control in this lab, it was answering incorrectly. Both files are corrected to 2.9.2 as part of this entry.
+
+The lesson is worth more than the correction. The inventory was not checked against the asset — it was carried forward. A control mapping built on an inventory nobody re-verified is a mapping of what was believed to be there.

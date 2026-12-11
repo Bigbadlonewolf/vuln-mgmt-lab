@@ -6,7 +6,7 @@ flowchart LR
     subgraph host["Host PC: VirtualBox 7.2.22"]
         nat["VirtualBox NAT"]
         subgraph labnet["lab-net 10.10.10.0/24 (internal only)"]
-            pf["pfSense 2.7.2<br/>10.10.10.1<br/>firewall, DHCP"]
+            pf["pfSense 2.9.2<br/>10.10.10.1<br/>firewall, DHCP"]
             kali["Kali Linux<br/>10.10.10.101<br/>OpenVAS, Nessus"]
             qualys["Qualys scanner<br/>10.10.10.102"]
             ms2["Metasploitable 2<br/>10.10.10.100<br/>target"]
