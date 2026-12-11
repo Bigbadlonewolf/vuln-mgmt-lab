@@ -41,12 +41,12 @@ Can the acceptances still stand, and what stops this happening again?
 
 | # | Action | Proof it worked | Due |
 |---|---|---|---|
-| 1 | Change the pfSense admin password (F-2) | Screenshot: default-password warning gone | **Done 5 Dec 2026**; screenshot due 13 Dec 2026 |
-| 2 | Test whether a target can reach the admin page. From Metasploitable: `nc -zv -w 3 10.10.10.1 443` | Before/after output. Pass = connection refused or timed out | With 1 |
-| 3 | If 2 connects, add a block rule (targets → 10.10.10.1 ports 80, 443, 22) above the anti-lockout rule, or move the admin page to a management interface | Repeat test 2: no connection. Kali still reaches the page | With 1 |
+| 1 | Change the pfSense admin password (F-2) | Screenshot: default-password warning gone | **CLOSED 6 Dec 2026.** Password changed 5 Dec; [evidence](../evidence/2026-12-06_pfsense-dashboard-no-default-password-warning.png) filed 6 Dec, 7 days early |
+| 2 | Test whether a target can reach the admin page. From Metasploitable: `nc -zv -w 3 10.10.10.1 443` | Before/after output. Pass = connection refused or timed out | **RUN 10 Dec 2026 — FAILED.** Ports 443 and 80 both returned open ([evidence](../evidence/2026-12-10_metasploitable-reaches-pfsense-admin-443-80.png)). The test confirmed the gap rather than clearing it. Run from Metasploitable hours before it was decommissioned; the same path exists from ubuntu-target at `10.10.10.50` |
+| 3 | If 2 connects, add a block rule (targets → 10.10.10.1 ports 80, 443, 22) above the anti-lockout rule, or move the admin page to a management interface | Repeat test 2: no connection. Kali still reaches the page | **NOW LIVE — due 17 Dec 2026.** Action 2 connected, so this is no longer conditional. Tracked as [R-15](RISK-REGISTER.md), the only risk currently outside appetite |
 | 4 | Replace host rules with one subnet rule: block `lab-net` targets to any outside address, allow only the scanners' update traffic | `ping -c 3 8.8.8.8` fails from .100, .50 and .51 | **Partly done 6 Dec 2026**: all three hosts are now in the block list and the block is proven from .51. Still a per-host list, not the default-deny subnet rule, so a fourth target would again be exposed until someone remembers. Subnet rule still open |
-| 5 | Add a fifth condition to RA-001 and RA-002: "pfSense admin credential is not a default, and targets cannot reach the pfSense admin interface" | Amended RA files, re-signed | After 1–3 |
-| 6 | Add a trigger to every acceptance: "Re-check this acceptance when any shared compensating control changes or fails" | Amended RA files | After 1–3 |
+| 5 | Add a fifth condition to RA-001 and RA-002: "pfSense admin credential is not a default, and targets cannot reach the pfSense admin interface" | Amended RA files, re-signed | **Overtaken by events, 10 Dec 2026.** Both named acceptances are now closed — RA-001 and RA-002 went with Metasploitable. The condition was never added to either. Carry it to the next acceptance written instead |
+| 6 | Add a trigger to every acceptance: "Re-check this acceptance when any shared compensating control changes or fails" | Amended RA files | **Still open and still needed.** No live acceptance carries this trigger. RA-001, RA-002 and RA-003 are all closed, so there is nothing to amend today — which is exactly why it must be written into the template before the next one is signed |
 
 **Interim position (2 Dec 2026 until action 3 passes):** the acceptances stay active. The only route to the firewall is from a host already on `lab-net`, and no host on `lab-net` holds real data. That is a decision I am making, not a fact I have proved, and it is recorded here so it can be challenged.
 
@@ -69,3 +69,17 @@ A compensating control that sits under several risk acceptances is a single poin
 - **NIST CSF 2.0:** GV.RM-03 (risk management activities feed into enterprise risk), ID.RA-04 (impacts and likelihoods identified), ID.RA-06 (risk responses chosen and tracked), ID.IM-02 (improvements found through testing).
 - **NIST SP 800-53 Rev. 5:** CA-7 (continuous monitoring of controls), SC-7 (boundary protection), IA-5(1) (no default authenticators), RA-3 (risk assessment covers dependencies).
 - **NIST IR 8286:** shared-control dependency recorded in the risk register (R-13, R-14) and linked to the accepted risks it supports.
+
+## Update, 10 Dec 2026 — the test ran, and the chain is not cut
+
+**Action 2 was run and it failed.** From Metasploitable, `nc -zv -w 3 10.10.10.1` returned **open** on both 443 and 80. A host on `lab-net` can reach the firewall's management interface. The question this document was written to answer on 2 December now has an answer, and it is the bad one.
+
+Set that against the timeline. The firewall ran on its **published factory default password from 23 November to 5 December** — twelve days — while being the single shared control underneath four risk acceptances. For those twelve days, anything with a foothold on any lab host could have reached a login page whose credentials are in the vendor documentation, and switched the egress block off. The interim position recorded on 2 December said the acceptances could stay active because reaching the firewall required a foothold. That reasoning held. What it did not say, because nobody had tested it, was that the foothold was sufficient.
+
+**Decommissioning does not fix this.** Metasploitable and the Windows server are gone, but `ubuntu-target` remains at `10.10.10.50` on the same network with the same path. Removing two of three hosts narrowed the exposure; it did not close it.
+
+**Where the six actions now stand.** 1 closed. 2 run and failed. 3 is live and dated 17 December. 4 partly done and still wrong in form — a list of addresses rather than a default-deny subnet rule, now down to one address, which makes the flaw easier to miss rather than less real. 5 overtaken: both acceptances it named are closed, and the condition was never added to either. 6 still open, with nothing left to amend.
+
+**The structural lesson, which outlives this lab.** Five signed decisions rested on one firewall. The firewall's own weaknesses — a default credential, and a management interface reachable from the systems it contained — were discovered by looking at the firewall, not by any control attached to those five decisions. Every acceptance named its compensating controls. None of them required anyone to go and check that those controls were themselves sound. Action 6 exists to fix that, and it is the action still outstanding.
+
+That is the finding worth carrying out of this project: an acceptance is only as good as the control it leans on, and almost nobody audits the control.

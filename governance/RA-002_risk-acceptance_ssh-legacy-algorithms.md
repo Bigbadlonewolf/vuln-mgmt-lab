@@ -13,7 +13,7 @@
 | Approver | Lanre Oluokun (see limitation below) |
 | Accepted on | 26 Nov 2026 |
 | Review by | **24 Feb 2027** (90-day review interval) |
-| Status | Active |
+| Status | **CLOSED 10 Dec 2026 — asset decommissioned** (see the closure note at the end) |
 
 ## Bottom line
 
@@ -69,3 +69,24 @@ Risk owner: Lanre Oluokun   Date: 27 Nov 2026
 Approver: Lanre Oluokun   Date: 27 Nov 2026
 
 *Signed electronically by typing the name above. Owner and approver are the same person in this one-person lab; see the limitation above.*
+
+---
+
+## Closure, 10 December 2026 — asset decommissioned
+
+Metasploitable 2 was removed from VirtualBox on 10 December 2026 and [nmap confirms the host is down](../evidence/2026-12-10_nmap-both-targets-down-after-decommission.png). This acceptance named one asset — `10.10.10.100`, port 22 — so it closes with that host.
+
+**It ran 14 days of its 90.** Accepted 26 November, closed 10 December, 76 days before the 24 February 2027 review. Unlike RA-001 and RA-003 it was never near a policy cap: this was a P3/P4 configuration weakness on a 90-day interval, which is what the standard allows.
+
+**Nothing here was remediated.** The weak ciphers, key exchange and MACs were still enabled when the host was deleted. The treatment moves from **Accept** to **Avoid**, and no part of it counts toward the remediation figures. The one piece of real work inside issue #12, replacing the weak Debian host key (VT-009, 26 Nov, verified by Nessus Run 3c), was never covered by this acceptance and stands on its own.
+
+**What this acceptance was carrying for other records, and where that now rests.**
+
+Two other entries leaned on RA-002's conditions rather than stating their own:
+
+- **R-06** (`scansvc` holds full sudo) cited "RA-002 conditions" for its compensating controls. That account still exists on ubuntu-target at `10.10.10.50`. The risk is live and the controls it pointed at are now closed, so R-06 has been re-scoped to Payments and flagged: its compensating controls are currently undocumented.
+- **R-07** (no separation of duties) lists RA-002 among the places the limitation is stated. Two of those three documents are now closed. The limitation has not changed, but it is increasingly recorded only in retired paperwork.
+
+This is the quiet failure mode of closing an acceptance: the risk it named goes away, and the conditions other records borrowed from it go away too, without anyone noticing that something still depends on them. Both items above were found by reading the register against the inventory on 10 December, not by a control that would have caught it.
+
+**Ubuntu's SSH was never in scope.** No acceptance covers it, and its algorithm set has not been assessed. Ubuntu Server 26.04 ships a modern default, so this is unlikely to be a finding — but "unlikely" is not the same as checked, and it has not been checked.
