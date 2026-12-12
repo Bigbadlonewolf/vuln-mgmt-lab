@@ -29,7 +29,7 @@ Lab risks as of 6 Dec 2026. Owner for all: Lanre Oluokun. Business units are sim
 | R-12 | A fix creates new findings (example: new certificate flagged for missing fields) | All | Medium / Low | Mitigate | Re-scan after every fix (ADR-005); caught 2 incomplete fixes | Low / Low | Inside | Each fix |
 | R-13 | New servers added without updating the egress block (Ubuntu and Windows had internet access) | Payments, Retail Banking | High / High | Mitigate | **Fixed and verified 6 Dec 2026**: .50 and .51 added to the block, proven from the server by raw-address test to 8.8.8.8 (no DNS involved). Build checklist step "add to block and test" added; [FAIR estimate](FAIR-R13_payments-egress.md): ≈ $120k to ≈ $24k a year, illustrative | Low / High | Inside | Each new server |
 | R-14 | pfSense admin password left at the factory default | All | High / High | Mitigate | **Closed 6 Dec 2026.** Password changed 5 Dec; [dashboard screenshot](../evidence/2026-12-06_pfsense-dashboard-no-default-password-warning.png) filed 6 Dec, 7 days before the deadline, showing the default-password warning gone. Note the exposure window: the firewall ran on its factory default from 23 Nov to 5 Dec, 12 days, while it was the sole control holding four risk acceptances — see [R-15](#finding-10-december-2026--r-15-action-2-confirmed-the-control-gap) | Low / Low | Inside | Closed |
-| R-15 | A host on `lab-net` can reach the pfSense management interface on ports 443 and 80. The firewall enforcing the egress block is administratively reachable from the hosts it contains | All | High / High | Mitigate | [Control dependency review](CONTROL-DEPENDENCY.md). Action 1 (password) done 5 Dec, verified 6 Dec; action 4 (egress) done 6 Dec. **Action 2 run 10 Dec 2026 and CONFIRMED the gap** — see the finding below. Network path still open from 10.10.10.50 | Medium / High | **Outside** | **17 Dec 2026** |
+| R-15 | A host on `lab-net` can reach the pfSense management interface on ports 443 and 80. The firewall enforcing the egress block is administratively reachable from the hosts it contains | All | High / High | Mitigate | **Closed 11 Dec 2026, six days before deadline.** Admin interface moved to a dedicated out-of-band network ([ADR-007](../architecture/adr/ADR-007-move-the-firewall-admin-interface-off-the-network-it-protects.md)); `lab-net` blocked to `This Firewall (self)` on 22, 80 and 443; anti-lockout disabled. Verified from the asset in the finding — [ubuntu-target blocked on all three](../evidence/2026-12-11_ubuntu-target-blocked-from-pfsense-admin.png), [Kali blocked too](../evidence/2026-12-11_kali-blocked-from-pfsense-admin.png). See [the closure below](#closure-11-december-2026--r-15-the-control-plane-is-off-the-network-it-controls) | Low / High | Inside (closed) | Closed |
 | R-16 | Windows Server cannot take its updates: the cumulative update installs to 100% then rolls back. 25 critical and 48 high findings stay open | Retail Banking | High / High | Accept for 30 days, with compensating controls | [RA-003](RA-003_risk-acceptance_unpatched-windows-server.md): no internet, inbound limited to the admin box, isolated network, snapshots, all verified 6 Dec 2026. Fix tracked in [POA&M-002](POAM-002_patch-failure_winsrv-target.md) | None — asset removed 10 Dec 2026 | Inside (closed) | Closed. RA-003 closed by decommissioning on 10 Dec, 26 days before its 5 Jan review |
 | R-17 | Host-firewall scoping silently breaks future credentialed scans: inbound rules on winsrv-target allowed 10.10.10.101 only | Retail Banking | Medium / Medium | Mitigate | **Moot from 10 Dec 2026** — the host it applied to is decommissioned. The practice it established stands: check the scan login result before trusting any finding count | None on this asset | Inside (closed) | Retained as a lesson, not a live risk |
 
@@ -44,6 +44,7 @@ Treatment choices follow NIST IR 8286: accept, avoid, mitigate, transfer. No ris
 | 2 Dec 2026 | Added business unit, inherent and residual ratings, appetite column, and R-15. Re-rated R-14 from Medium / High to High / High because the accepted risks make a foothold on `lab-net` easy. Flagged R-02 and R-09 as past the 30-day P1 cap. |
 | 6 Dec 2026 | R-05 treatment changed from Mitigate to Avoid: the P2 TLS items are superseded by the host's retirement on 31 Dec, with a condition that they revert if the host is still running on 1 Jan 2027. |
 | 6 Dec 2026 | R-13 and R-14 closed: egress block fixed and verified, firewall password changed. Residual ratings lowered and both brought inside appetite. R-15 residual lowered to Medium / High: two of its six actions are done, but the admin-page test is still unrun. Added R-16 (Windows cannot be patched, accepted under RA-003) and R-17 (host-firewall scoping could break future credentialed scans). |
+| 11 Dec 2026 | **R-15 closed six days early.** The pfSense admin interface was moved to a dedicated management network with no lab host attached to it, and `lab-net` was blocked from the firewall's admin ports. Residual dropped from Medium / High to Low / High and the risk came back inside appetite. The register now has no risk outside appetite. Treatment stays **Mitigate**: the path was removed by design change, not by retiring an asset. |
 
 ---
 
@@ -108,4 +109,35 @@ That is the same lesson as [action 6](CONTROL-DEPENDENCY.md) in the control depe
 
 **What this reconciliation did not do.** It did not re-rate anything, re-open anything, or change any treatment that was decided on the evidence at the time. Every closure above is dated 10 December and attributed to **Avoid**, not to remediation. Nine of the fourteen remediation-register rows now end in a retired asset, and the [remediation register](REMEDIATION-REGISTER.md) says so above its metrics.
 
-**Still live after reconciliation:** R-06 (narrowed), R-07, R-08, R-10, R-11, R-12, R-15. R-15 remains the only risk outside appetite.
+**Still live after reconciliation:** R-06 (narrowed), R-07, R-08, R-10, R-11, R-12, R-15. R-15 remains the only risk outside appetite. *(R-15 closed the following evening — see below. Live rows are now R-06, R-07, R-08, R-10, R-11 and R-12, and none is outside appetite.)*
+
+---
+
+## Closure, 11 December 2026 — R-15: the control plane is off the network it controls
+
+**The fix was not the one planned above.** The four steps in the previous section describe a permit rule for Kali plus a block rule for everything else. That design keeps the admin page on `lab-net` and puts a rule in front of it, which makes Kali the new single point of failure: compromise the jump box and the path is open again.
+
+The alternative named in [action 3](CONTROL-DEPENDENCY.md) of the control dependency review — *"or move the admin page to a management interface"* — was taken instead. It had been written down on 2 December and then passed over for nine days in favour of the weaker option on the same line.
+
+**What was built.** pfSense was given a third interface on a VirtualBox host-only network, `192.168.56.10/24`, with no lab VM attached to it. The admin GUI is reachable from the Windows host and from nowhere else. `lab-net` is blocked to `This Firewall (self)` on 22, 80 and 443, and the built-in anti-lockout rule is disabled so that block actually applies. Full reasoning, the options rejected, and the build mistakes are in [ADR-007](../architecture/adr/ADR-007-move-the-firewall-admin-interface-off-the-network-it-protects.md).
+
+**Before and after, same test, same ports.**
+
+| Date | Host | Test | Result |
+|---|---|---|---|
+| 10 Dec 2026 | Metasploitable `10.10.10.100` | `nc -zv -w 3 10.10.10.1` on 443 and 80 | **Open** — [evidence](../evidence/2026-12-10_metasploitable-reaches-pfsense-admin-443-80.png) |
+| 11 Dec 2026 | ubuntu-target `10.10.10.50` | `nc -zv -w3 10.10.10.1` on 22, 80 and 443 | **All timed out** — [evidence](../evidence/2026-12-11_ubuntu-target-blocked-from-pfsense-admin.png) |
+| 11 Dec 2026 | Kali `10.10.10.101` | same | **All timed out** — [evidence](../evidence/2026-12-11_kali-blocked-from-pfsense-admin.png) |
+| 11 Dec 2026 | Windows host `192.168.56.1` | browse `https://192.168.56.10` | **Login page served** — [evidence](../evidence/2026-12-11_pfsense-login-served-from-mgmt-interface.png) |
+
+The 10 December test ran from Metasploitable hours before it was decommissioned. The 11 December test ran from `ubuntu-target`, the host the finding actually named once Metasploitable was gone. The closure is evidenced against the asset in the risk, not a stand-in.
+
+**Residual risk, stated honestly.** Low / High, not zero. The impact is unchanged — anyone who did reach the control plane could still switch off the egress block. What changed is likelihood: there is no longer a network path from any lab host, so reaching it requires access to the Windows host or to the VirtualBox console, both outside `lab-net`.
+
+**What this closure does not cover.**
+
+- The Windows host is now the only admin station for the firewall, and [SSP-LITE](SSP-LITE.md) records it as outside the system boundary. That is a documented limitation, not a solved problem.
+- Anti-lockout is off, so a bad rule change has no safety net. Recovery is the console: `pfctl -d`, fix, `pfctl -e`.
+- R-06 is untouched. `scansvc` still holds `(ALL : ALL) ALL` on `ubuntu-target`. R-15 removed what a foothold could reach; it did not make the foothold harder to get.
+
+**Why the treatment stays Mitigate.** Nine of the recent closures in this repo are **Avoid** — the asset was deleted. This one is not. The firewall is still running, still doing the same job, and the risk was removed by changing how it is administered. It is the first control-design fix in the register rather than a retirement, and it is the one that would transfer unchanged to a real network.

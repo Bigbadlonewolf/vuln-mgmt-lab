@@ -43,7 +43,7 @@ Can the acceptances still stand, and what stops this happening again?
 |---|---|---|---|
 | 1 | Change the pfSense admin password (F-2) | Screenshot: default-password warning gone | **CLOSED 6 Dec 2026.** Password changed 5 Dec; [evidence](../evidence/2026-12-06_pfsense-dashboard-no-default-password-warning.png) filed 6 Dec, 7 days early |
 | 2 | Test whether a target can reach the admin page. From Metasploitable: `nc -zv -w 3 10.10.10.1 443` | Before/after output. Pass = connection refused or timed out | **RUN 10 Dec 2026 — FAILED.** Ports 443 and 80 both returned open ([evidence](../evidence/2026-12-10_metasploitable-reaches-pfsense-admin-443-80.png)). The test confirmed the gap rather than clearing it. Run from Metasploitable hours before it was decommissioned; the same path exists from ubuntu-target at `10.10.10.50` |
-| 3 | If 2 connects, add a block rule (targets → 10.10.10.1 ports 80, 443, 22) above the anti-lockout rule, or move the admin page to a management interface | Repeat test 2: no connection. Kali still reaches the page | **NOW LIVE — due 17 Dec 2026.** Action 2 connected, so this is no longer conditional. Tracked as [R-15](RISK-REGISTER.md), the only risk currently outside appetite |
+| 3 | If 2 connects, add a block rule (targets → 10.10.10.1 ports 80, 443, 22) above the anti-lockout rule, or move the admin page to a management interface | ~~Repeat test 2: no connection. Kali still reaches the page~~ → **corrected 11 Dec 2026:** repeat test 2 from every host on `lab-net`, Kali included: no connection. The admin page is reachable from the management network only | **CLOSED 11 Dec 2026, six days early.** Taken by the second option on this line — the admin page moved to a dedicated interface ([ADR-007](../architecture/adr/ADR-007-move-the-firewall-admin-interface-off-the-network-it-protects.md)). Verified from [ubuntu-target](../evidence/2026-12-11_ubuntu-target-blocked-from-pfsense-admin.png) and [Kali](../evidence/2026-12-11_kali-blocked-from-pfsense-admin.png); admin [served from MGMT](../evidence/2026-12-11_pfsense-login-served-from-mgmt-interface.png). [R-15](RISK-REGISTER.md) closed |
 | 4 | Replace host rules with one subnet rule: block `lab-net` targets to any outside address, allow only the scanners' update traffic | `ping -c 3 8.8.8.8` fails from .100, .50 and .51 | **Partly done 6 Dec 2026**: all three hosts are now in the block list and the block is proven from .51. Still a per-host list, not the default-deny subnet rule, so a fourth target would again be exposed until someone remembers. Subnet rule still open |
 | 5 | Add a fifth condition to RA-001 and RA-002: "pfSense admin credential is not a default, and targets cannot reach the pfSense admin interface" | Amended RA files, re-signed | **Overtaken by events, 10 Dec 2026.** Both named acceptances are now closed — RA-001 and RA-002 went with Metasploitable. The condition was never added to either. Carry it to the next acceptance written instead |
 | 6 | Add a trigger to every acceptance: "Re-check this acceptance when any shared compensating control changes or fails" | Amended RA files | **Still open and still needed.** No live acceptance carries this trigger. RA-001, RA-002 and RA-003 are all closed, so there is nothing to amend today — which is exactly why it must be written into the template before the next one is signed |
@@ -83,3 +83,30 @@ Set that against the timeline. The firewall ran on its **published factory defau
 **The structural lesson, which outlives this lab.** Five signed decisions rested on one firewall. The firewall's own weaknesses — a default credential, and a management interface reachable from the systems it contained — were discovered by looking at the firewall, not by any control attached to those five decisions. Every acceptance named its compensating controls. None of them required anyone to go and check that those controls were themselves sound. Action 6 exists to fix that, and it is the action still outstanding.
 
 That is the finding worth carrying out of this project: an acceptance is only as good as the control it leans on, and almost nobody audits the control.
+
+---
+
+## Update, 11 December 2026 — action 3 closed, and the chain is cut
+
+**The network link is gone.** The pfSense admin interface was moved onto its own network. No host on `lab-net` can reach it. Tested from `ubuntu-target` and from Kali, on 22, 80 and 443: every port timed out. The chain written on 2 December now breaks at its second link.
+
+> ~~foothold on a lab host → **pfSense admin page on 10.10.10.1** → log in → delete the egress block~~
+
+A foothold on a lab host no longer reaches an admin page at all. Credentials stopped being the last line of defence and went back to being one layer among several, which is where they belong.
+
+**The verification criterion in action 3 was wrong, and is corrected rather than quietly met.** It read *"Kali still reaches the page"*. That sentence assumed the fix would be a block rule with an exception carved out for the jump box. Under that design Kali becomes the new single point of failure: compromise the admin box and the path reopens. The fix taken was the other option on the same line — move the interface — and under that design Kali is blocked like everything else. Marking the action closed against the original wording would have recorded a pass on a test the work deliberately fails. The criterion has been struck through and replaced above.
+
+**That option had been written down since 2 December.** It sat in the same table cell as the weaker one for nine days. The lesson is small and not flattering: when an action offers two fixes, the document should say which one is preferred and why, or the easier one wins by default.
+
+**Where the six actions now stand.**
+
+| # | Status |
+|---|---|
+| 1 | Closed 6 Dec — password changed and verified |
+| 2 | Run 10 Dec, failed — the test that produced R-15 |
+| 3 | **Closed 11 Dec, six days early** — admin interface moved out of band ([ADR-007](../architecture/adr/ADR-007-move-the-firewall-admin-interface-off-the-network-it-protects.md)) |
+| 4 | **Still open in form.** The egress block is a list of addresses, not a default-deny subnet rule. Now down to one address, which makes the flaw easier to miss rather than less real |
+| 5 | Overtaken — both acceptances it named are closed, and the condition was never added to either. Carry it to the next acceptance written |
+| 6 | **Still open and still needed.** No live acceptance carries the re-check trigger. It must go into the template before the next acceptance is signed |
+
+**What is left is the governance half, not the technical half.** Actions 1, 2 and 3 were things to build and test, and they are done. Actions 4, 5 and 6 are things to write down so the next person inherits the reasoning. Those are the ones still open, which is the usual way round — and the reason this document exists at all.
