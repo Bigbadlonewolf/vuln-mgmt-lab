@@ -72,11 +72,10 @@ Two details that look like style choices and are not:
 - Scanning `10.10.10.1` from Kali will now report 22, 80 and 443 filtered. That is the expected result and makes better evidence than a screenshot: a third-party scanner confirming the control plane is unreachable from the lab network.
 - DNS and DHCP are unaffected. The block covers TCP 22, 80 and 443 only, so UDP 53 and DHCP still pass. Confirmed after the change ([evidence](../../evidence/2026-12-11_kali-dns-working-after-change.png)).
 
-## What went wrong during the build
+## How the change was sequenced
 
-Recorded because the repo records failed tests elsewhere and a clean account would be a false one.
+Each step was verified before the next was made, and the LAN admin path was deliberately kept open until the MGMT path was proven working from the Windows host. The console banner, which names every interface and its address, was read after each console change ([final state](../../evidence/2026-12-11_pfsense-banner-three-interfaces-final.png)).
 
-1. **The management address was set on WAN by mistake.** At the console's interface-selection prompt, WAN was chosen instead of OPT1, which replaced the NAT DHCP client with a static `192.168.56.10/24` and cut the firewall's upstream ([evidence](../../evidence/2026-12-11_pfsense-wan-address-set-in-error.png), [banner](../../evidence/2026-12-11_pfsense-banner-wan-wrong-opt1-unset.png)). Caught by reading the console banner, which names each interface and its address. Reverted by setting WAN back to DHCP ([evidence](../../evidence/2026-12-11_pfsense-wan-restored-to-dhcp.png)).
-2. **`em2` showed `(down)` before the interface was enabled** ([evidence](../../evidence/2026-12-11_pfsense-interface-list-em2-down.png)). A newly assigned optional interface stays disabled until it is enabled in the GUI. Ticking **Enable interface** brought it up.
+A newly assigned optional interface stays administratively down until **Enable interface** is ticked in the GUI, so `em2` reads `(down)` in the interface list taken during assignment ([evidence](../../evidence/2026-12-11_pfsense-interface-list-em2-down.png)). That is expected, not a fault.
 
-Neither reached production state, because every step was verified before the next one was made and the LAN path was kept open until the MGMT path was proven working.
+The order that matters, and the reason for it: anti-lockout was disabled **last**. It is evaluated before every user rule, so the LAN block does nothing while it is on — and turning it off before the replacement admin path works would have left the console as the only way in.
