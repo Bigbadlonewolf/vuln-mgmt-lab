@@ -79,9 +79,9 @@ The [prioritisation dashboard](dashboard/priority/PRIORITY-DASHBOARD.md) shows t
 
 ## Lab network
 
-![Lab network: pfSense joins Kali, the Qualys scanner and the targets on an internal network; outbound traffic from the targets is blocked](architecture/lab-network.png)
+![Lab network: pfSense sits on the internal lab network with Kali, the Qualys appliance and the Ubuntu target, while its admin interface sits on a separate management network reachable only from the Windows host; outbound traffic from the target and firewall admin access from lab-net are both blocked](architecture/lab-network.png)
 
-Rules and details: [architecture/NETWORK.md](architecture/NETWORK.md). The firewall's admin interface sits on a separate management network as of 11 Dec 2026, so no lab host can reach it — the diagram above predates that change and is being redrawn.
+Rules and details: [architecture/NETWORK.md](architecture/NETWORK.md). The firewall's admin interface sits on a separate management network as of 11 Dec 2026, so no lab host can reach it. The diagram is generated from the mermaid source in `NETWORK.md` and was redrawn on 12 Dec 2026 to show that change and to drop the two targets retired on 10 Dec.
 
 ## Screenshots
 
