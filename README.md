@@ -1,101 +1,73 @@
 # Vulnerability Management Lab
 
-![Vulnerability Management Lab: MTTR 1.6 days, 10 of 10 P1 fixed on time, OpenVAS critical findings 11 to 2, no KEV left unmanaged](dashboard/social-preview.png)
+![Vulnerability Management Lab: MTTR 1.6 days per ticket, 10 of 10 P1 tickets on time, OpenVAS critical findings 11 to 2, no KEV left unmanaged](dashboard/social-preview.png)
 
-**Status:** Phase 1 (one server, non-credentialed) finished 27 Nov 2026. **Phase 2 (enterprise) in progress:** three servers owned by simulated business units, credentialed scans done, Windows patching next.
+**Status (12 Dec 2026): Phase 1 complete. Phase 2 complete apart from two governance actions still open (CONTROL-DEPENDENCY actions 4 and 6); action 5 is carried forward into the next risk acceptance written.** This is a home lab, not production. One person played every role, and every finding is from deliberately vulnerable lab machines. Every claim links to dated evidence.
 
-**Start here:** [Executive dashboard](DASHBOARD.md) · [Prioritisation dashboard](dashboard/priority/PRIORITY-DASHBOARD.md) · [One-page brief](business/BISO-BRIEF.md) · [How metrics are counted](METRICS.md) · [Evidence index](EVIDENCE.md)
+**Start here:** [Executive dashboard](DASHBOARD.md) · [Risk register](governance/RISK-REGISTER.md) · [One-page brief](business/BISO-BRIEF.md) · [How metrics are counted](METRICS.md) · [Evidence index](EVIDENCE.md)
 
 ## In one paragraph
 
-I built a small, isolated lab network and pointed three security scanners at one deliberately weak Linux server. The scanners found 11 urgent problems. I fixed 10 of them within 0 to 3 days, against a 7-day target. The eleventh could not be fixed without breaking the server's purpose, so I accepted that risk in writing. I then re-scanned with all three scanners to prove each fix worked. The re-scans caught two fixes that were incomplete. Both were corrected.
+I built an isolated lab network and ran a vulnerability management program on it, end to end. I scanned it with three tools, ranked findings by what attackers actually use (CISA KEV, EPSS), not by CVSS alone, fixed the urgent ones on a deadline, and closed tickets only when a re-scan proved the fix. In Phase 1 I fixed 10 of 10 urgent tickets in 0 to 3 days. In Phase 2 I added two servers owned by simulated business units and switched to credentialed scans. That exposed problems the outside scans missed, and it uncovered three firewall control gaps (R-13, R-14, R-15), all closed. When a server could not be patched, I contained it, accepted the risk in writing for 30 days, and then retired it.
 
 ## Results
+
+### Phase 1: one server, non-credentialed scans (finished 27 Nov 2026)
 
 | Measure | Before | After |
 |---|---|---|
 | Open network ports | 28 | 12 |
-| OpenVAS: critical / high findings | 11 / 8 | 2 / 3 |
-| Nessus: critical / high findings | 7 / 4 | 2 / 1 |
+| OpenVAS: critical / high | 11 / 8 | 2 / 3 |
+| Nessus: critical / high | 7 / 4 | 2 / 1 |
 | Qualys: confirmed findings (most severe level) | 74 (4) | 51 (0) |
 | Urgent (P1) tickets fixed on time | | 10 of 10 |
-| Average time to fix (MTTR) | | 1.6 days |
-| Urgent problems accepted as risk | | 1 |
+| Mean time to fix (MTTR) | | 1.6 days per ticket |
+| Urgent problems accepted as risk | | 1 ([RA-001](governance/RA-001_risk-acceptance_training-apps.md)) |
 
-Metrics are counted per ticket. See [METRICS.md](METRICS.md) for the method and why the issue register shows different figures.
+Read those two figures with the register, not instead of it. They count tickets, which is the standard set in [METRICS.md](METRICS.md). Counted by issue instead, the [remediation register](governance/REMEDIATION-REGISTER.md) shows 6 issues fully fixed at an average of 2.2 days, and two P1 issues — end-of-life OS, and the remainder of a partial fix — that passed their 1 December deadline unfixed and were closed on 10 December by retiring the host. That is the risk treatment Avoid, not a fix, and the register says so on the row.
 
-**How the problems were fixed:** turned off 4 unsafe services, changed the settings of 4, replaced 2 weak keys or certificates. Nothing was patched, because the server's operating system stopped getting updates in 2013.
+### Phase 2: three servers, three simulated business units (finished 11 Dec 2026)
 
-## Words used in this repo
+| What happened | Result | Record |
+|---|---|---|
+| Added Ubuntu 26.04 (Payments) and Windows Server 2022 (Retail Banking) | Fixed addresses, scan accounts, owners and approvers per business unit | [assets](config/assets.csv), [ownership](governance/OWNERSHIP-AND-APPROVALS.md) |
+| Credentialed Nessus scans of all three servers | Windows looked clean from outside; logged in, the first credentialed scan found **25 critical and 48 high** missing updates. On Metasploitable the login revealed Shellshock | [write-up](scans/credentialed/README.md) |
+| OpenVAS credentialed logins | Failed on all three servers; cause not found after about 3 hours. Recorded as a gap, not hidden | [scans/credentialed](scans/credentialed/) |
+| Control gap found while preparing a patch | The internet block covered only the first server, and the firewall still had its factory admin password. Both rated P1 and **closed within four days** (R-13, R-14) | [risk register](governance/RISK-REGISTER.md) |
+| Windows would not patch | Repeated update attempts failed. **Contained** (no internet, inbound from the admin box only), **accepted for 30 days**, given a dated fix plan | [RA-003](governance/RA-003_risk-acceptance_unpatched-windows-server.md), [POA&M-002](governance/POAM-002_patch-failure_winsrv-target.md), [ADR-006](architecture/adr/ADR-006-contain-a-server-that-cannot-be-patched.md) |
+| Firewall admin page reachable from the network it protects (R-15) | Admin interface moved to a separate management network; lab hosts blocked from it. **Closed 11 Dec, six days early**, verified from the lab hosts | [ADR-007](architecture/adr/ADR-007-move-the-firewall-admin-interface-off-the-network-it-protects.md), [evidence](evidence/2026-12-11_ubuntu-target-blocked-from-pfsense-admin.png) |
+| Both vulnerable targets retired 10 Dec | Recorded as the risk treatment **Avoid**, not counted as fixes | [remediation register](governance/REMEDIATION-REGISTER.md) |
+| Loss estimate | A FAIR model for the egress gap: about $120,000 → $24,000 expected annual loss after one firewall rule. **All inputs simulated**; the method is the point | [FAIR R-13](governance/FAIR-R13_payments-egress.md) |
+| Where the risk stands now | No risk in the register is outside appetite. R-06 is rated inside, but its compensating controls have not yet been re-documented — the acceptance they cited is closed | [risk register](governance/RISK-REGISTER.md) |
 
-| Term | Meaning |
-|---|---|
-| Vulnerability | A weakness an attacker could use |
-| Scanner | A tool that checks a computer for known weaknesses |
-| CVSS | A 0 to 10 score for how bad a weakness is |
-| EPSS | The chance (0 to 1) that attackers will use a weakness in the next 30 days |
-| CISA KEV | A US government list of weaknesses attackers are already using |
-| P1, P2, P3, P4 | Priority. P1 is the most urgent |
-| Ticket | A work order: what to fix, by when, and how to prove it |
-| Risk acceptance | A signed decision to live with a risk, with a reason and conditions |
-| POA&M | Plan of action and milestones: a dated plan for a problem that cannot be fixed now |
-| Non-credentialed scan | The scanner looks from outside, without logging in |
-| Credentialed scan | The scanner logs in and checks from inside |
+## How I worked
 
-## The situation
-
-The target is Metasploitable 2, a Linux server built to be insecure for training. It runs Ubuntu 8.04 from 2008. It sits on a private lab network. A firewall stops it from reaching the internet. It holds no real data.
-
-## The problem
-
-Each scanner saw a different picture. None saw everything.
-
-| | OpenVAS | Qualys | Nessus |
-|---|---|---|---|
-| Findings | 54 | 308 (74 confirmed, 234 guesses from version numbers; all-ports scan) | 28 |
-| Found that the others missed | A web exploit that worked, a file upload that worked, weak database and remote-desktop passwords | A DNS flaw on the KEV list, a file-transfer service leaking the password file, a default admin login | Encryption keys that can be guessed |
-| Main blind spot | Its default port list missed one service | Most results are guesses | Hides version-based findings, so it missed backdoors and default logins |
-
-## How I worked through it
-
-1. **Scan** with three tools, then scan all 65,535 ports to see what the defaults missed.
-2. **Check each weakness** against CVSS, EPSS and the KEV list.
-3. **Group** hundreds of findings into 17 problems, one fix each.
-4. **Set a priority and a deadline** using a written rule:
+1. **Scan** with OpenVAS, Nessus and Qualys, then all 65,535 ports to see what the default port lists missed.
+2. **Enrich** every weakness with CVSS, EPSS and CISA KEV status.
+3. **Group** hundreds of findings into problems that need one fix each.
+4. **Set priority and deadline** by a written rule ([POL-001](governance/POL-001_vulnerability-remediation-standard.md)):
 
    | Priority | Rule | Fix within |
    |---|---|---|
    | P1 | On the KEV list, or the scanner proved it works | 7 days |
-   | P2 | High score (CVSS 7+) or likely to be used (EPSS 0.10+) | 30 days |
+   | P2 | CVSS 7+ or EPSS 0.10+ | 30 days |
    | P3 | Weak settings | 90 days |
    | P4 | Low impact | 180 days |
 
-5. **Write a ticket** for each P1. In a company, the security team writes the ticket and the system administrator fixes it. Here I did both jobs, so the hand-off is written down.
-6. **Fix and test** each one from the attacker's side. Example: after closing a port, try to connect and show it is refused.
-7. **Re-scan.** A ticket closes only when a re-scan shows the problem gone.
+5. **Ticket** each P1, as a hand-off from vulnerability manager to system owner. Here one person did both jobs, so the hand-off is written down.
+6. **Fix and test from the attacker's side**, for example by showing a closed port refuses a connection.
+7. **Close only on a re-scan** by the scanner that found the problem.
 
-## What the re-scans caught
+## What the re-scans and credentialed scans caught
 
-- **Half a fix.** One problem was weak keys in two places: the remote login service and the email and database encryption. The first fix covered only the remote login. Nessus still flagged the rest. Fixed the next day.
-- **The wrong passwords.** I changed the passwords for the database and admin web page. OpenVAS showed the server's own user accounts still had default passwords. Fixed the same day. Nessus never tested those logins, so trusting one scanner would have closed this too early.
-- **A fix that broke things.** Turning off one service stopped an attack on the KEV list, and also took down the training websites on the server. I undid the change within minutes and accepted the risk in writing, because the server exists to run those websites.
+- **Half a fix.** Weak keys existed in two places. The first fix covered one. Nessus flagged the rest.
+- **The wrong passwords.** Changing the database and admin passwords wasn't enough. OpenVAS found the server's own user accounts still on defaults. Nessus never tested those logins.
+- **A fix that broke the business.** Disabling PHP-CGI stopped a KEV-listed exploit and took down the training sites. I rolled it back within minutes and accepted the risk in writing.
+- **A failed login looks like a clean server.** Only one of three credentialed logins worked first time, so every login result was checked before any finding count was trusted.
 
-## Phase 2: enterprise vulnerability management
+## The tool: `vmtriage`
 
-| Goal | Status | Where |
-|---|---|---|
-| Add Ubuntu Server and Windows Server | **Done**: Ubuntu 26.04 (Payments) and Windows Server 2022 (Retail Banking), fixed addresses, scan accounts | [assets](config/assets.csv) |
-| Credentialed scans | **Done with Nessus**: all three servers logged in. Windows: 25 critical, 48 high. OpenVAS logins failed and are recorded as a gap | [scans/credentialed](scans/credentialed/) |
-| Automate CVE, KEV and EPSS enrichment in Python | **Done**: `vmtriage`, 10 tests passing in GitHub Actions; weekly KEV/EPSS refresh runs every Monday (first run 30 Nov passed) | [tools/](tools/) |
-| Prioritisation dashboard | **Done** (generated by the tool; shown on baseline data until credentialed scans arrive) | [dashboard](dashboard/priority/PRIORITY-DASHBOARD.md) |
-| SLA and MTTR reporting | **Done**: computed by the tool from the ticket log, per business unit | [tickets](data/tickets.csv), [method](METRICS.md) |
-| Business-unit ownership and risk approval | **Done** (simulated): owners, RACI, who may accept which risk, escalation, approval log | [ownership](governance/OWNERSHIP-AND-APPROVALS.md), [log](data/risk-approvals.csv) |
-
-**Credentialed headline:** the Windows server looked clean from outside. With a login, Nessus found 25 critical missing updates on it. A credentialed scan that quietly fails looks exactly like a clean server, so every login result was checked before the numbers were trusted. [Read the write-up](scans/credentialed/README.md).
-
-**Control gap found 2 Dec:** preparing the Windows patch revealed that the firewall's internet block covered only the original server, and the firewall still had its factory admin password. Both are logged as P1 findings and are being fixed. [Details](scans/credentialed/README.md#a-control-gap-found-while-preparing-the-patch).
-
-**The tool in one line:** scanner CSV in, ranked and owned work list out, with KEV, EPSS, due date and approver on every row.
+Scanner CSV in, ranked and owned work list out, with KEV, EPSS, due date, owner and approver on every row. Ten tests run in GitHub Actions; KEV and EPSS data refresh every Monday. [Docs](tools/README.md).
 
 ```bash
 PYTHONPATH=tools python -m vmtriage enrich <scanner exports...> --out findings.csv
@@ -103,122 +75,75 @@ PYTHONPATH=tools python -m vmtriage metrics data/tickets.csv
 PYTHONPATH=tools python -m vmtriage dashboard findings.csv data/tickets.csv --out dashboard/priority
 ```
 
+The [prioritisation dashboard](dashboard/priority/PRIORITY-DASHBOARD.md) shows the Phase 1 baseline. It can't be regenerated from the Phase 2 credentialed scans, because the free edition of Nessus can't export CSV and the OpenVAS logins failed.
+
 ## Lab network
 
-![Lab network: pfSense joins Kali, the Qualys scanner and the targets on an internal network; outbound traffic from the target is blocked](architecture/lab-network.png)
+![Lab network: pfSense joins Kali, the Qualys scanner and the targets on an internal network; outbound traffic from the targets is blocked](architecture/lab-network.png)
 
-Rules and details: [architecture/NETWORK.md](architecture/NETWORK.md).
+Rules and details: [architecture/NETWORK.md](architecture/NETWORK.md). The firewall's admin interface sits on a separate management network as of 11 Dec 2026, so no lab host can reach it — the diagram above predates that change and is being redrawn.
 
 ## Screenshots
 
 | Before: Nessus finds 7 critical problems | After: backdoor ports refused from the attacker's machine |
 |---|---|
-| ![Nessus Run 3 before fixes: 7 critical findings](scans/non-credentialed/nessus/2026-11-26_nessus-run3-ungrouped-1.png) | ![Kali: ports 21 and 1524 refused](evidence/2026-11-26_kali-vt001-ports-21-1524-refused.png) |
-| **After: Nessus final re-scan, 2 critical left** | **A fix that broke the training site (rolled back)** |
-| ![Nessus Run 3c after fixes](scans/non-credentialed/nessus/2026-11-27_nessus-run3c-ungrouped-1.png) | ![DVWA returning HTTP 500 after PHP-CGI was disabled](evidence/2026-11-26_kali-vt010-dvwa-broken-500.png) |
-| **Listening ports after the fixes** | **New certificate on mail and database ports** |
-| ![netstat after fixes](evidence/2026-11-26_ms2-netstat-after-1.png) | ![New TLS certificate on ports 25 and 5432](evidence/2026-11-27_kali-vt011-smtp-postgres-new-cert.png) |
+| ![Nessus Run 3 before fixes](scans/non-credentialed/nessus/2026-11-26_nessus-run3-ungrouped-1.png) | ![Kali: ports 21 and 1524 refused](evidence/2026-11-26_kali-vt001-ports-21-1524-refused.png) |
+| **Credentialed scan of the "clean" Windows server** | **Lab host blocked from the firewall admin page (R-15 closed)** |
+| ![Nessus credentialed comparison, Windows](evidence/2026-12-10_run4-nessus-cred-comparison-25crit-48high.png) | ![Ubuntu target blocked from pfSense admin](evidence/2026-12-11_ubuntu-target-blocked-from-pfsense-admin.png) |
 
 More: [evidence index](EVIDENCE.md).
 
-## Program documents
+## Program records
 
-Each role in a security program leaves a record. These are the records for this lab.
-
-| Role | Document | What it answers |
-|---|---|---|
-| Business leader | [Executive dashboard](DASHBOARD.md), [one-page brief](business/BISO-BRIEF.md) | What changed, what it cost, what decisions are needed |
-| Security architect | [Network](architecture/NETWORK.md), [threat model](architecture/THREAT-MODEL-STRIDE.md), [decision records](architecture/adr/) | How the lab is built, what could go wrong, why each choice was made |
-| Policy owner | [POL-001 remediation standard](governance/POL-001_vulnerability-remediation-standard.md) | How fast each priority must be fixed, and how a fix is proved |
-| Vulnerability manager | [Remediation register](governance/REMEDIATION-REGISTER.md), [tickets](governance/TICKETS-P1_metasploitable2.md), [prioritisation tool](tools/) | Every issue, deadline, fix date, and the time-to-fix metrics |
-| Risk manager | [Ownership and approvals](governance/OWNERSHIP-AND-APPROVALS.md), [risk register](governance/RISK-REGISTER.md), [RA-001](governance/RA-001_risk-acceptance_training-apps.md), [RA-002](governance/RA-002_risk-acceptance_ssh-legacy-algorithms.md), [risk appetite and KRIs](governance/RISK-APPETITE.md), [control dependency review](governance/CONTROL-DEPENDENCY.md), [FAIR estimate for R-13](governance/FAIR-R13_payments-egress.md) | Which risks remain, who owns them, why they are accepted, which are outside appetite, and what the accepted risks all depend on |
-| System security officer | [System security plan](governance/SSP-LITE.md), [POA&M-001](governance/POAM-001_eol-os_metasploitable2.md) | What is in scope, how it is monitored, the plan for what cannot be fixed now |
-| Compliance | [Control mapping](governance/CONTROL-MAPPING.md) | Which NIST, CIS, ISO 27001 and NYDFS controls the work supports |
-
-## Records
-
-| File | What it is |
+| Role | Records |
 |---|---|
-| [Scan results](scans/) | Every scan report, split into non-credentialed and credentialed |
-| [Build report](reports/BUILD-REPORT.md) | Step-by-step record with screenshots (also as [Word](reports/2026-11-25_VM-Lab-Build-Report.docx)) |
-| [Evidence index](EVIDENCE.md) | Every screenshot, by date, tied to its ticket |
-| [Data](data/) | CVE, KEV and EPSS lists, workbooks, remediation register CSV |
+| Business leader | [Executive dashboard](DASHBOARD.md), [one-page brief](business/BISO-BRIEF.md) |
+| Security architect | [Network](architecture/NETWORK.md), [threat model](architecture/THREAT-MODEL-STRIDE.md), [decision records ADR-001 to 007](architecture/adr/) |
+| Policy owner | [POL-001 remediation standard](governance/POL-001_vulnerability-remediation-standard.md) |
+| Vulnerability manager | [Remediation register](governance/REMEDIATION-REGISTER.md), [P1 tickets](governance/TICKETS-P1_metasploitable2.md), [`vmtriage`](tools/) |
+| Risk manager | [Risk register](governance/RISK-REGISTER.md), [risk appetite and KRIs](governance/RISK-APPETITE.md), [RA-001](governance/RA-001_risk-acceptance_training-apps.md), [RA-002](governance/RA-002_risk-acceptance_ssh-legacy-algorithms.md), [RA-003](governance/RA-003_risk-acceptance_unpatched-windows-server.md), [ownership and approvals](governance/OWNERSHIP-AND-APPROVALS.md), [control dependency review](governance/CONTROL-DEPENDENCY.md), [FAIR estimate](governance/FAIR-R13_payments-egress.md) |
+| System security officer | [System security plan](governance/SSP-LITE.md), [POA&M-001](governance/POAM-001_eol-os_metasploitable2.md), [POA&M-002](governance/POAM-002_patch-failure_winsrv-target.md) |
+| Compliance | [Control mapping](governance/CONTROL-MAPPING.md): NIST CSF 2.0, NIST SP 800-53, CIS Controls v8, ISO 27001, NYDFS Part 500 (indicative, not an audit opinion) |
+| CISO | Not yet written — see [What is open](#what-is-open) |
+| Security programme manager | Not yet written — see [What is open](#what-is-open) |
 
-The work follows NIST CSF 2.0 (ID.RA-06, GV.RM), NIST SP 800-53 (RA-5, RA-7, SI-2, CA-5, SC-7) and NIST IR 8286.
-
-## What is still open
-
-| Problem | Plan |
-|---|---|
-| Outdated operating system (critical) | **Retired 10 Dec 2026**, 21 days early (POA&M-001 M3) |
-| Old encryption on email and database ports | **Permanently superseded 10 Dec 2026** — the host was retired 14 days before the P2 deadline, so the reversion condition can no longer fire. Not fixed; treated by Avoid |
-| PHP web exploit on the KEV list | Accepted (RA-001) |
-| Training websites | Accepted (RA-001) |
-| Old remote-login encryption | Accepted (RA-002) |
+Also: [all scan reports](scans/), [step-by-step build report](reports/BUILD-REPORT.md), [data files](data/).
 
 ## Limits
 
 - One person played every role: security, system admin, risk owner and approver. The signed documents say so.
-- Passwords set during the fixes are for this lab only.
+- All findings come from lab machines, some built to be vulnerable. None are real-world or production findings.
+- Phase 1 scans were non-credentialed. Phase 2 credentialed results come from Nessus only.
 - EPSS scores came from a public copy of the official data, so they are close but not exact.
-- The free Nessus version cannot export reports, so Nessus results are screenshots.
-- No dollar value is given for the risk. The server holds no data, so the loss would be zero.
+- Free Nessus can't export reports, so Nessus results are screenshots.
+- The one dollar figure (FAIR, R-13) uses simulated inputs.
+
+## What is open
+
+| Item | Plan |
+|---|---|
+| Three systems in scope have never been scanned | [POL-001](governance/POL-001_vulnerability-remediation-standard.md) puts scanners and the firewall in scope. pfSense, Kali and the Qualys appliance have not been scanned. Scheduled next |
+| Ubuntu's finding count is twelve days old | 0 critical and 0 high, plus one minor finding, is Nessus Run 4 on 30 Nov. The host currently reports around 50 pending updates. Re-scan before the figure is quoted again |
+| pfSense 2.9.2 upgrade verified on dashboard only | Confirm with `pkg-static info` and check the egress rule survived |
+| Egress block is a host list, not a default-deny rule | [CONTROL-DEPENDENCY](governance/CONTROL-DEPENDENCY.md) action 4. Now down to one address, which makes the flaw easier to miss rather than less real |
+| No live risk acceptance carries a re-check trigger | [CONTROL-DEPENDENCY](governance/CONTROL-DEPENDENCY.md) action 6. Must go into the template before the next acceptance is signed |
+| Scan service account holds full sudo | R-06. `scansvc` has `(ALL : ALL) ALL` on the Ubuntu target, and the acceptance its compensating controls cited is closed |
+| Nessus Essentials licence expires 26 Dec 2026 | R-10. Decision due 20 Dec |
+| Five records missing from the standard set | PRD, roadmap, CISO one-page risk report, programme plan with RACI and blocker log, DPIA-not-applicable statement |
+| Phase 3 direction | Not yet chosen. One option is a patchable server, to show a full patch cycle rather than a containment and a retirement |
 
 ## Lab setup
 
 | Machine | Job | Address |
 |---|---|---|
-| pfSense | Firewall; blocks the target from the internet | 10.10.10.1 |
+| pfSense 2.9.2 | Firewall; blocks targets from the internet; admin on a separate management network | 10.10.10.1 (admin on 192.168.56.10) |
 | Kali Linux | Runs OpenVAS and Nessus | 10.10.10.101 |
 | Qualys scanner | Runs Qualys | 10.10.10.102 |
-| ~~Metasploitable 2~~ | The target | 10.10.10.100 — **decommissioned 10 Dec 2026** |
+| Ubuntu 26.04 (Payments) | Target. 0 critical and 0 high, one minor finding, at the last credentialed scan on 30 Nov 2026 | 10.10.10.50 |
+| Metasploitable 2, Windows Server 2022 | Targets, retired 10 Dec 2026 | 10.10.10.100, 10.10.10.51 |
 
-All machines run in VirtualBox on one PC (Intel i7-8700, 64 GB memory).
+All machines run in VirtualBox on one PC.
 
 ## Licence
 
-Text and images: [CC BY 4.0](LICENSE). Scanner reports belong to their tools' output formats and are shared as evidence.
-
-## Next
-
-1. Install Ubuntu Server (Payments) and Windows Server (Retail Banking).
-2. Credentialed scans with all three scanners against all three servers, fed through `vmtriage`.
-3. ~~Retire Metasploitable 2 by 31 Dec 2026.~~ **Done 10 Dec 2026**, along with the Windows Server target. Both assets decommissioned; see the status note below.
-
----
-
-## Status, 10 December 2026 — both targets decommissioned
-
-The Windows Server and Metasploitable targets have been removed from the lab.
-
-**Windows Server 2022 (10.10.10.51)** would not take its updates. Six attempts between 27 November and 10 December all failed the same way: the servicing operation stalls partway and never completes, while the operating system stays responsive. Memory, CPU and disk were each ruled out with evidence. The final attempt used the offline route — the package copied in from the admin host so the egress block was never lifted — and failed too. The build number never moved off 20348.587, which dates from February 2022.
-
-**Metasploitable 2 (10.10.10.100)** was retired as planned, 21 days early. It had done its job: the Phase 1 baseline, the credentialed-versus-non-credentialed comparison, and eleven P1 findings that drove the remediation cycle. It was also carrying two P1 risk acceptances running on a 90-day clock against a 30-day policy cap. Both close with the asset.
-
-Decommissioning is the risk treatment **Avoid**. It is not remediation, and nothing fixed by removing the asset is counted as fixed.
-
-### What was harvested before deletion
-
-A host that is gone cannot be tested, so three things were done while the VMs still existed:
-
-- **A final credentialed re-scan of the Windows server**, closing POA&M-002 M4 fourteen days early and before the Nessus licence expires on 26 December.
-- **The last open control test**, R-15 action 2, which required a live target on the lab network.
-- **Final state evidence** for both hosts.
-
-### The one thing that got worse
-
-R-15 action 2 asked whether a host on the lab network can reach the pfSense management interface. It can — ports 443 and 80 both open. The firewall enforcing the egress block is administratively reachable from the hosts it contains, and until 5 December that admin page still had its factory default password.
-
-That finding **survives the decommissioning**, because Ubuntu remains on the same network and the same path exists from it. It is the top open item in the [risk register](governance/RISK-REGISTER.md), with a fix dated 17 December.
-
-### The one thing that got better
-
-**pfSense was upgraded 2.8.1 → 2.9.2** the same evening, taking the base system from FreeBSD 15 to FreeBSD 16. Ten minutes, no rollback needed. It is the first item in the [remediation register](governance/REMEDIATION-REGISTER.md#infrastructure-remediation-10-december-2026--pfsense-upgraded-to-292) closed by patching rather than by retiring the asset — everything else closed tonight closed by deletion.
-
-It also sharpens R-15 rather than softening it. The only enforcement point left in the lab is now fully current and still administratively reachable from the network it contains. There is no version gap standing beside that finding any more.
-
-Two checks remain before the upgrade is called verified: confirming the package set with `pkg-static info` rather than the dashboard's version string, and confirming the LAN egress-block rule survived.
-
-### What the lab is now
-
-Kali, pfSense 2.9.2 and the Qualys appliance, plus one clean Ubuntu target with no findings. There is nothing left to scan. The next decision is whether Phase 3 introduces new targets or takes a different direction, and it is worth making deliberately rather than by default.
+Text and images: [CC BY 4.0](LICENSE). Scanner reports are shared as evidence.
