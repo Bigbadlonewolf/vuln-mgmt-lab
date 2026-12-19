@@ -9,3 +9,5 @@
 | [ADR-005](ADR-005-close-tickets-only-after-originating-scanner-rescan.md) | Close a ticket only after a re-scan by the scanner that found it | Accepted | 27 Nov 2026 |
 | [ADR-006](ADR-006-contain-a-server-that-cannot-be-patched.md) | Contain a server that cannot be patched, rather than leave it open | Accepted | 6 Dec 2026 |
 | [ADR-007](ADR-007-move-the-firewall-admin-interface-off-the-network-it-protects.md) | Move the firewall's admin interface off the network it protects | Accepted | 11 Dec 2026 |
+| [ADR-008](ADR-008-do-not-weaken-the-scanner-host-to-scan-it.md) | Do not weaken the scanner host in order to scan it | Accepted | 18 Dec 2026 |
+| [ADR-009](ADR-009-check-that-the-scanner-works-not-that-its-processes-exist.md) | Check that the scanner works, not that its processes exist | Accepted | 18 Dec 2026 |

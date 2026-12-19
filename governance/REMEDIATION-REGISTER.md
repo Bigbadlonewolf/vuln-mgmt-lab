@@ -88,3 +88,11 @@ That matters for **R-15**. The finding — that any host on `lab-net` can reach 
 [SSP-LITE](SSP-LITE.md) and [NETWORK.md](../architecture/NETWORK.md) both recorded **pfSense 2.7.2**. That was wrong before tonight's upgrade, not merely out of date: the firewall was already on 2.8.1 when those artifacts were last reviewed. The system inventory in an SSP exists to answer "what is actually running," and on the one device that enforces every network control in this lab, it was answering incorrectly. Both files are corrected to 2.9.2 as part of this entry.
 
 The lesson is worth more than the correction. The inventory was not checked against the asset — it was carried forward. A control mapping built on an inventory nobody re-verified is a mapping of what was believed to be there.
+
+## Infrastructure phase, from 18 December 2026
+
+The table above is the Metasploitable cycle and is closed. From Run 7 onward the programme scans the lab's own infrastructure, which POL-001 has always had in scope. Those findings are tracked here.
+
+| # | Issue | Asset | Tier | Due | Fixed | Met deadline | Why this tier | KEV | CVSS | Scan confirmed | Fix | Status / notes |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| VT-012 | ICMP Timestamp Reply Information Disclosure (CVE-1999-0524) | lab-qualys-scanner 10.10.10.102 | P4 | 2027-06-16 |  | Open | Low impact, information leak — POL-001 P4, 180 days | N | 2.1 | Yes, OpenVAS Run 7 (QoD 80%) | Firewall ICMP type 13 at the lab-net boundary, or accept | Open. The asset is a sealed vendor appliance with no shell and no patch path ([ADR-008](../architecture/adr/ADR-008-do-not-weaken-the-scanner-host-to-scan-it.md)), so the vendor-fix route does not exist. Mitigation or acceptance only. Tracked as R-19 |

@@ -161,3 +161,48 @@ What it illustrates is worth more than the answer would have been: a host can re
 ### The non-credentialed comparison for Windows was never closed
 
 This write-up notes that the credentialed-versus-non-credentialed comparison exists only for Metasploitable, because no non-credentialed Nessus baseline was ever taken for the Windows host. That gap is now permanent. The host is gone, and the comparison can never be run.
+
+## Run 6, 12 December 2026 — a scan labelled non-credentialed that logged in
+
+**Bottom line.** Run 6 was created to be the non-credentialed baseline for the lab's own infrastructure, the first scan aimed at the scanners and the firewall rather than at the targets. It authenticated. The scan is named `RUN 6-infrastructure-non-credentialed-kali-Qualys` and it is filed here, under credentialed, because that is what it actually did. The baseline it was meant to produce does not exist.
+
+### How it was caught
+
+Four signals in the results, none of them the scan's name:
+
+| Signal | What it showed |
+|---|---|
+| `Auth: Pass` in Host Details | Nessus authenticated to 10.10.10.101 |
+| `Netstat Portscanner (SSH)` among the findings | The port list came from `netstat` over SSH, not from the network |
+| `OS Identification and Installed Software Enumeration over SSH v2` | Local software inventory, which requires a login |
+| Elapsed: 8 minutes | A scan of 65,535 TCP ports does not finish in eight minutes |
+
+Supporting plugins tell the same story: `Package Manager Packages Report (nix)`, `Linux User List Enumeration`, `Linux Mounted Devices`, `OS Security Patch Assessment Available`. All of them need credentials.
+
+### Why the port scan did not run
+
+The scan policy had **Only run network port scanners if local port enumeration failed** enabled, with the port range correctly set to 1–65535 and a SYN scan selected. With a working SSH login, local enumeration succeeded, so by design the network port scanners were skipped. The eight-minute runtime is consistent with that and with nothing else.
+
+This is an inference from the setting, the netstat plugin and the elapsed time together. It was not confirmed by reading the scan's audit trail, and it should be before the conclusion is relied on.
+
+The consequence is the part that matters: **there is no network-visible port picture of 10.10.10.101 from this run.** The question Run 6 was built to answer — what the rest of lab-net can see of the scanner host — is unanswered.
+
+### What the results do and do not show
+
+65 findings on 10.10.10.101, one group rated Mixed (`SSL (Multiple Issues)`, 4 findings) and the remainder informational. That is a credentialed software inventory of a Kali host. It is accurate as far as it goes, and it is not an exposure assessment.
+
+Two things remain open. The result for 10.10.10.102, the Qualys appliance, has not been reviewed; if it also reports `Auth: Pass`, credentials are reaching a host they were never configured for, which is a finding in its own right. And the source of the credentials is unestablished — the Credentials tab was intended to be empty.
+
+### The plugin feed was in error during this run
+
+The console showed a feed error throughout. Nessus Essentials already applies a 30-day plugin delay; a failed feed on top of that means the plugin set behind these results is of unknown age. No finding count from Run 6 should be quoted as current without the plugin set version recorded alongside it. See R-10 in the [risk register](../../governance/RISK-REGISTER.md).
+
+### The lesson, and its mirror image
+
+This write-up already carries the rule that came out of Run 4: *a credentialed scan that silently fails looks exactly like a clean server.* Run 6 is the same error reflected. A scan that silently succeeds at authenticating looks exactly like a non-credentialed one, and it is more dangerous, because the result appears richer rather than thinner and so invites less suspicion.
+
+The rule generalises. **A scan's name is not evidence of what it did.** Read `Auth`, read the plugin list, read the elapsed time, then decide what you are looking at. The build checklist line added after Run 4 — "run a non-credentialed baseline before the first credentialed scan" — now needs its pair: verify the authentication state of every scan in the results, before the results are used.
+
+### Next
+
+Re-run as Run 7 with the Credentials tab empty **and** with *Only run network port scanners if local port enumeration failed* unchecked. Either change alone is not enough: with no credentials the first setting would be harmless, but leaving it in place keeps a single misconfiguration able to void the run again.
