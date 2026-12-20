@@ -93,14 +93,28 @@ Deletion is a legitimate treatment under NIST IR 8286 and real programmes use it
 | **CONTROL-DEPENDENCY action 4** — egress block is a host list, not a default-deny subnet rule | `[TBC]` |
 | **CONTROL-DEPENDENCY action 5** — overtaken | **Carried forward** as a design principle |
 | **CONTROL-DEPENDENCY action 6** — no live acceptance carried a re-check trigger | **Addressed in part.** R-18 and R-19 were written with triggers. Earlier acceptances were not |
-| **pfSense never scanned** — POL-001 names it in scope | `[TBC — scan on 19 Dec, or record as a permanent scope gap]` |
+| **pfSense never scanned** — POL-001 names it in scope | **Permanent scope gap.** Recorded 19 Dec 2026, see below. Not scanned before retirement and now unrecoverable |
 | **OpenVAS credentialed never proven** — Run 5 failed on all three hosts, cause never found | `[TBC — test against the Payments host on 19 Dec, or record as permanently unanswered]` |
 | **Run 8 credentialed infrastructure scan** | **Not applicable.** Would have required weakening the scanner host to measure it. [ADR-008](../architecture/adr/ADR-008-do-not-weaken-the-scanner-host-to-scan-it.md) |
 | **Windows non-credentialed baseline** | **Permanent gap.** The host was retired before one was taken. Recorded, not recoverable |
 | **POA&M-002 Run 5 medium count** | Not recorded. Remains not recorded; no number is invented to close it |
 | `config/assets.csv` **lists only the three targets**, not the scanner or firewall systems that were later brought into scope | `[TBC — reconcile or note as a known inventory gap]` |
 
-Two of these — the Windows baseline and the Run 5 question — are the ones a careful reader will find. Both are stated here before they are found.
+Three of these — the pfSense scope gap, the Windows baseline and the Run 5 question — are the ones a careful reader will find. All three are stated here before they are found.
+
+### Permanent scope gap: the firewall was never scanned
+
+POL-001 puts the firewall in scope. It was never scanned, and on retirement it never will be.
+
+The reason is a consequence of fixing something else. Until 11 December the firewall's administration interface answered to any host on lab-net, which is the condition R-15 recorded as the only risk outside appetite. [ADR-007](../architecture/adr/ADR-007-move-the-firewall-admin-interface-off-the-network-it-protects.md) closed it by moving administration to an out-of-band management network reachable only from the host workstation.
+
+That closure also removed the scanner's path to the target. From 11 December a scan launched from lab-net measured a blocked route rather than the firewall, and scanning it properly would have needed a scanner interface on the management network — which would have partly undone what R-15 bought. The design question was opened and never resolved before the estate was retired.
+
+**So the firewall carries no vulnerability assessment of any kind across the programme's life.** Anything it was running, patched or unpatched, is unknown and stays unknown.
+
+This is the second permanent gap created the same way as the first. The Windows non-credentialed baseline was lost because the host was retired before anyone took one. Both follow the same pattern: a decision that was correct on its own terms closed a measurement window that nobody noticed was closing.
+
+The transferable lesson, and the one a successor programme should carry: **when a control change alters what can be scanned, the baseline is taken before the change, not after.** Neither of these gaps needed to exist.
 
 ---
 
