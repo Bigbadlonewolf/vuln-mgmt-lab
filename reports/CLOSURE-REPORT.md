@@ -94,7 +94,7 @@ Deletion is a legitimate treatment under NIST IR 8286 and real programmes use it
 | **CONTROL-DEPENDENCY action 5** — overtaken | **Carried forward** as a design principle |
 | **CONTROL-DEPENDENCY action 6** — no live acceptance carried a re-check trigger | **Addressed in part.** R-18 and R-19 were written with triggers. Earlier acceptances were not |
 | **pfSense never scanned** — POL-001 names it in scope | **Permanent scope gap.** Recorded 19 Dec 2026, see below. Not scanned before retirement and now unrecoverable |
-| **OpenVAS credentialed never proven** — Run 5 failed on all three hosts, cause never found | `[TBC — test against the Payments host on 19 Dec, or record as permanently unanswered]` |
+| **OpenVAS credentialed never proven** — Run 5 failed on all three hosts, cause never found | **Partly answered 20 December 2026.** Run 9 authenticated against the Payments host — the report records SSH Success for user `scansvc` — which rules out the credentials. The 2 December fault was never identified and is no longer reproducible. See below |
 | **Run 8 credentialed infrastructure scan** | **Not applicable.** Would have required weakening the scanner host to measure it. [ADR-008](../architecture/adr/ADR-008-do-not-weaken-the-scanner-host-to-scan-it.md) |
 | **Windows non-credentialed baseline** | **Permanent gap.** The host was retired before one was taken. Recorded, not recoverable |
 | **POA&M-002 Run 5 medium count** | Not recorded. Remains not recorded; no number is invented to close it |
@@ -115,6 +115,30 @@ That closure also removed the scanner's path to the target. From 11 December a s
 This is the second permanent gap created the same way as the first. The Windows non-credentialed baseline was lost because the host was retired before anyone took one. Both follow the same pattern: a decision that was correct on its own terms closed a measurement window that nobody noticed was closing.
 
 The transferable lesson, and the one a successor programme should carry: **when a control change alters what can be scanned, the baseline is taken before the change, not after.** Neither of these gaps needed to exist.
+
+### The Run 5 question, partly answered
+
+Run 5 reported authentication failure against all three hosts on 2 December. The cause was never found and the reports were filed as they stood.
+
+Run 9 ran against the Payments host on 20 December — same target definition, same credential account, same scan configuration. The report states the result directly:
+
+| Host | Protocol | Result | Port/User |
+|---|---|---|---|
+| 10.10.10.50 | SSH | Success | Protocol SSH, Port 22, User `scansvc` |
+
+Two of the five findings are local checks that run only over SSH: missing kernel mitigations for RETbleed (CVSS 6.5) and for Speculative Store Bypass (CVSS 5.5), both read from `/sys/devices/system/cpu/vulnerabilities/`. Neither can be produced without a login.
+
+That rules out one thing, and one thing only. The credentials were not the cause of Run 5.
+
+Three checks agree:
+
+- Nessus Run 4 authenticated to this host with the same `scansvc` account on 30 November, after the sudo fix.
+- An interactive SSH login from the scanner host succeeded on 19 December, returning `uid=1001(scansvc) gid=1001(scansvc) groups=1001(scansvc),27(sudo)`.
+- Run 5 failed on all three hosts at once, including hosts where the credentials were independently proven.
+
+What Run 9 does not do is identify the 2 December fault. The stack that ran Run 9 is not the stack that ran Run 5. Between the two the VT feed moved from 202611210546 to 202612170559, and the whole service stack was stopped and restarted after the 18 December disk-exhaustion outage. The conditions of 2 December are gone and cannot be recreated.
+
+The entry closes as: credentials ruled out, cause unidentified, not reproducible. Getting the real answer would have meant diagnosing it on 2 December, against that day's logs, before anything was changed. That is the lesson, and it is the one the firewall scope gap teaches in another form — evidence is taken at the time of the fault, not after the repair.
 
 ---
 

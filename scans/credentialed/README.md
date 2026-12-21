@@ -206,3 +206,61 @@ The rule generalises. **A scan's name is not evidence of what it did.** Read `Au
 ### Next
 
 Re-run as Run 7 with the Credentials tab empty **and** with *Only run network port scanners if local port enumeration failed* unchecked. Either change alone is not enough: with no credentials the first setting would be harmless, but leaving it in place keeps a single misconfiguration able to void the run again.
+
+---
+
+## Run 9, 20 December 2026 — the credentialed Ubuntu scan Run 5 never produced
+
+**Bottom line.** Run 5 reported authentication failure against all three hosts on 2 December and the cause was never found. Run 9 repeated the test against the Payments host eighteen days later and authenticated. That rules out the credentials. It does not identify what broke on 2 December, and that question is now closed unanswered.
+
+### The run
+
+| | |
+|---|---|
+| Task | `Run9-OPENVAS-cred-ubuntu` |
+| Target | `cred-ubuntu`, 10.10.10.50, All TCP and Nmap top 100 UDP |
+| Scan config | Full and Fast |
+| Credential | `scansvc-ubuntu`, SSH, re-entered from the working password before the run |
+| VT feed | `202612170559` |
+| Started | Mon 21 Dec 2026 00:24:08 UTC |
+| Ended | Mon 21 Dec 2026 00:32:58 UTC |
+| Duration | 8m 50s total, 8m 03s host scan |
+| Report | [2026-12-20_Run9-OPENVAS-cred-ubuntu.pdf](openvas/2026-12-20_Run9-OPENVAS-cred-ubuntu.pdf) |
+
+The target definition was reused unchanged from Run 5, so the only variable between the two runs is the platform.
+
+### Authentication
+
+The report answers this directly rather than by inference:
+
+| Host | Protocol | Result | Port/User |
+|---|---|---|---|
+| 10.10.10.50 | SSH | Success | Protocol SSH, Port 22, User `scansvc` |
+
+Two findings corroborate it. The RETbleed and Speculative Store Bypass results are read from `/sys/devices/system/cpu/vulnerabilities/` and carry `(SSH response)` in their detection output. Neither is reachable from the network.
+
+This is the test Run 6 should have been read with. A header line stating the authentication result is stronger evidence than any plugin-by-plugin inference, and it was available in the report the whole time.
+
+### Results
+
+| Severity | Count |
+|---|---|
+| Critical | 0 |
+| High | 0 |
+| Medium | 2 |
+| Low | 3 |
+| Log | 0 shown |
+
+108 results before filtering, 5 after. The filter is QoD 70 or above with Log, Debug and False Positive suppressed.
+
+The two mediums are missing kernel mitigations for RETbleed (CVSS 6.5, CVE-2022-29900/29901) and Speculative Store Bypass (CVSS 5.5, CVE-2018-3639), both reported Vulnerable by the kernel's own sysfs interface. The three lows are weak SSH MAC algorithms on 22/tcp, ICMP timestamp reply, and TCP timestamps.
+
+### What this run does not show
+
+**No package-level vulnerabilities appear.** A credentialed Ubuntu scan would normally raise Ubuntu Security Notice results against installed package versions, and none are present above the filter threshold. Two readings fit: the host is current on patches, or the Ubuntu local security checks produced nothing. The 103 filtered results were not reviewed, and reviewing them would settle it. Until they are, no claim is made either way.
+
+The duration is not a concern here, for the reason it was in Run 6. Run 7 took 8m 03s for a single host against the same port list. Run 9's host scan took 8m 03s. The port scan ran.
+
+### Disposition
+
+Recorded in the [closure report](../../reports/CLOSURE-REPORT.md) as partly answered: credentials ruled out, cause unidentified, not reproducible. The stack that ran Run 9 is not the stack that ran Run 5 — the feed moved from `202611210546` to `202612170559` and every service was restarted after the 18 December disk-exhaustion outage. The conditions of 2 December no longer exist.
