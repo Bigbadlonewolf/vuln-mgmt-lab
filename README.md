@@ -2,9 +2,11 @@
 
 ![Vulnerability Management Lab: MTTR 1.6 days per ticket, 10 of 10 P1 tickets on time, OpenVAS critical findings 11 to 2, no KEV left unmanaged](dashboard/social-preview.png)
 
-**Status (12 Dec 2026): Phase 1 complete. Phase 2 complete apart from two governance actions still open (CONTROL-DEPENDENCY actions 4 and 6); action 5 is carried forward into the next risk acceptance written.** This is a home lab, not production. One person played every role, and every finding is from deliberately vulnerable lab machines. Every claim links to dated evidence.
+**Status: Programme closed 20 Dec 2026. The lab has been torn down.** One month (20 Nov – 20 Dec 2026), three scanners (OpenVAS, Nessus, Qualys), three simulated business units. 10 of 10 urgent (P1) tickets fixed on time, mean time to fix 1.6 days, every fix proved by a re-scan. 8 of 19 risks closed by retiring the machine, not by fixing it, so read the numbers as evidence of method, not scale.
 
-**Start here:** [Executive dashboard](DASHBOARD.md) · [Risk register](governance/RISK-REGISTER.md) · [One-page brief](business/BISO-BRIEF.md) · [How metrics are counted](METRICS.md) · [Evidence index](EVIDENCE.md)
+This is a home lab, not production. One person played every role, and every finding is from deliberately vulnerable lab machines. Every claim links to dated evidence.
+
+**Start here:** [Executive summary](reports/EXECUTIVE-SUMMARY.md) · [Closure report](reports/CLOSURE-REPORT.md) · [Risk register](governance/RISK-REGISTER.md) · [Executive dashboard](DASHBOARD.md) · [Evidence index](EVIDENCE.md)
 
 ## In one paragraph
 
@@ -104,8 +106,8 @@ More: [evidence index](EVIDENCE.md).
 | Risk manager | [Risk register](governance/RISK-REGISTER.md), [risk appetite and KRIs](governance/RISK-APPETITE.md), [RA-001](governance/RA-001_risk-acceptance_training-apps.md), [RA-002](governance/RA-002_risk-acceptance_ssh-legacy-algorithms.md), [RA-003](governance/RA-003_risk-acceptance_unpatched-windows-server.md), [ownership and approvals](governance/OWNERSHIP-AND-APPROVALS.md), [control dependency review](governance/CONTROL-DEPENDENCY.md), [FAIR estimate](governance/FAIR-R13_payments-egress.md) |
 | System security officer | [System security plan](governance/SSP-LITE.md), [POA&M-001](governance/POAM-001_eol-os_metasploitable2.md), [POA&M-002](governance/POAM-002_patch-failure_winsrv-target.md) |
 | Compliance | [Control mapping](governance/CONTROL-MAPPING.md): NIST CSF 2.0, NIST SP 800-53, CIS Controls v8, ISO 27001, NYDFS Part 500 (indicative, not an audit opinion) |
-| CISO | Not yet written — see [What is open](#what-is-open) |
-| Security programme manager | Not yet written — see [What is open](#what-is-open) |
+| CISO | [Board risk report](governance/CISO-BOARD-REPORT.md) (draft), [executive summary](reports/EXECUTIVE-SUMMARY.md) |
+| Security programme manager | [Requirements (PRD)](PRD.md), [closure report](reports/CLOSURE-REPORT.md) (draft) |
 
 Also: [all scan reports](scans/), [step-by-step build report](reports/BUILD-REPORT.md), [data files](data/).
 
@@ -118,28 +120,24 @@ Also: [all scan reports](scans/), [step-by-step build report](reports/BUILD-REPO
 - Free Nessus can't export reports, so Nessus results are screenshots.
 - The one dollar figure (FAIR, R-13) uses simulated inputs.
 
-## What is open
+## Status at closure
 
-| Item | Plan |
-|---|---|
-| Three systems in scope have never been scanned | [POL-001](governance/POL-001_vulnerability-remediation-standard.md) puts scanners and the firewall in scope. pfSense, Kali and the Qualys appliance have not been scanned. Scheduled next |
-| Ubuntu's finding count is twelve days old | 0 critical and 0 high, plus one minor finding, is Nessus Run 4 on 30 Nov. The host currently reports around 50 pending updates. Re-scan before the figure is quoted again |
-| pfSense 2.9.2 upgrade verified on dashboard only | Confirm with `pkg-static info` and check the egress rule survived |
-| Egress block is a host list, not a default-deny rule | [CONTROL-DEPENDENCY](governance/CONTROL-DEPENDENCY.md) action 4. Now down to one address, which makes the flaw easier to miss rather than less real |
-| No live risk acceptance carries a re-check trigger | [CONTROL-DEPENDENCY](governance/CONTROL-DEPENDENCY.md) action 6. Must go into the template before the next acceptance is signed |
-| Scan service account holds full sudo | R-06. `scansvc` has `(ALL : ALL) ALL` on the Ubuntu target, and the acceptance its compensating controls cited is closed |
-| Nessus Essentials licence expires 26 Dec 2026 | R-10. Decision due 20 Dec |
-| Five records missing from the standard set | PRD, roadmap, CISO one-page risk report, programme plan with RACI and blocker log, DPIA-not-applicable statement |
-| Phase 3 direction | Not yet chosen. One option is a patchable server, to show a full patch cycle rather than a containment and a retirement |
+The programme is closed. Open items were dispositioned at closure, not left running. The full list is in the [closure report](reports/CLOSURE-REPORT.md). The main ones:
+
+- The firewall was never scanned. Moving its admin page off the lab network ([ADR-007](architecture/adr/ADR-007-move-the-firewall-admin-interface-off-the-network-it-protects.md)) also removed the scanner's path to it. Recorded as a permanent scope gap.
+- Kali and pfSense retirement is shown by hypervisor state only, because Kali was the machine that ran every other host-down check.
+- Phase 3 (container and pipeline scanning) would be a separate project. Not started.
 
 ## Lab setup
 
+The lab was retired on 20 Dec 2026. This is what it ran on.
+
 | Machine | Job | Address |
 |---|---|---|
-| pfSense 2.9.2 | Firewall; blocks targets from the internet; admin on a separate management network | 10.10.10.1 (admin on 192.168.56.10) |
-| Kali Linux | Runs OpenVAS and Nessus | 10.10.10.101 |
-| Qualys scanner | Runs Qualys | 10.10.10.102 |
-| Ubuntu 26.04 (Payments) | Target. 0 critical and 0 high, one minor finding, at the last credentialed scan on 30 Nov 2026 | 10.10.10.50 |
+| pfSense 2.9.2 | Firewall; blocks targets from the internet; admin on a separate management network. Retired 20 Dec 2026 | 10.10.10.1 (admin on 192.168.56.10) |
+| Kali Linux | Runs OpenVAS and Nessus. Retired 20 Dec 2026 | 10.10.10.101 |
+| Qualys scanner | Runs Qualys. Retired 20 Dec 2026 | 10.10.10.102 |
+| Ubuntu 26.04 (Payments) | Target. 0 critical and 0 high, one minor finding, at the last credentialed scan on 30 Nov 2026. Retired 20 Dec 2026 | 10.10.10.50 |
 | Metasploitable 2, Windows Server 2022 | Targets, retired 10 Dec 2026 | 10.10.10.100, 10.10.10.51 |
 
 All machines run in VirtualBox on one PC.
