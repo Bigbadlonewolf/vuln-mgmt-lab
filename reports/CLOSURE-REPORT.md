@@ -164,8 +164,8 @@ The entry closes as: credentials ruled out, cause unidentified, not reproducible
 | winsrv-target | 10.10.10.51 | 10 Dec 2026 | As above |
 | ubuntu-target | 10.10.10.50 | 20 Dec 2026 | [nmap, absent from lab-net](../evidence/2026-12-20_nmap-lab-net-after-teardown.png) · [removed from hypervisor](../evidence/2026-12-20_virtualbox-remaining-vms.png) |
 | lab-qualys-scanner | 10.10.10.102 | 20 Dec 2026 | As above |
-| kali (scanner host) | 10.10.10.101 | `[TBC]` | `[TBC — hypervisor capture only; see note]` |
-| pfSense | 10.10.10.1 / 192.168.56.10 | `[TBC]` | `[TBC — hypervisor capture only; see note]` |
+| kali (scanner host) | 10.10.10.101 | 20 Dec 2026 | [hypervisor empty](../evidence/2026-12-20_virtualbox-empty-after-teardown.png) — weaker evidence, see note |
+| pfSense | 10.10.10.1 / 192.168.56.10 | 20 Dec 2026 | As above |
 
 **On the evidence for the last two rows.** The 10 December and 20 December confirmations are nmap sweeps run from Kali, showing the retired addresses absent from lab-net. That evidence cannot exist for Kali and pfSense themselves: Kali is the host doing the scanning, and deleting it removes the instrument. Their retirement can only be evidenced by a hypervisor capture showing the VMs gone, which proves removal from VirtualBox and not absence from a network that no longer has an observer on it. The weaker evidence is labelled rather than presented as equivalent.
 
