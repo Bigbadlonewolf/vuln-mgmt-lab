@@ -2,7 +2,7 @@
 
 Scanners log in to nothing. They see only what the network exposes.
 
-Two phases. Runs 1 to 3c, November 2026, scanned the target: Metasploitable 2 at 10.10.10.100, since decommissioned. Run 7, December 2026, scanned the lab's own infrastructure — the scanners themselves, which POL-001 has always had in scope and which had never been scanned.
+Three phases. Runs 1 to 3c, November 2026, scanned the target: Metasploitable 2 at 10.10.10.100, since decommissioned. Run 7, December 2026, scanned the lab's own infrastructure — the scanners themselves, which POL-001 has always had in scope and which had never been scanned. Run 10, 20 December 2026, scanned the Payments host hours before teardown, to give the programme one matched credentialed and non-credentialed pair on the same host.
 
 ## Runs
 
@@ -96,3 +96,80 @@ Run 7 is the first OpenVAS result since 27 November that can be trusted, and its
 |---|---|
 | Run 7 report, both hosts | [2026-12-18_Run7-OPENVAS-noncred-infrastructure-kali-qualys.pdf](openvas/2026-12-18_Run7-OPENVAS-noncred-infrastructure-kali-qualys.pdf) |
 | Kali has no network listeners | [2026-12-18_run7-kali-no-network-listeners.png](openvas/2026-12-18_run7-kali-no-network-listeners.png) |
+
+---
+
+## Run 10, 20 December 2026 — the non-credentialed baseline for the Payments host
+
+**Bottom line.** Credentialed scanning of 10.10.10.50 added exactly two findings, both kernel mitigations readable only over SSH. Everything the network exposed was identical in both modes. The programme now has one matched pair on one host with one configuration, which is the only clean measurement of the credentialed delta it ever produced.
+
+This run closes the fourth measurement gap, recorded in [PRD.md](../../PRD.md) a few hours earlier and closed the same evening. The host was torn down after it.
+
+### The run
+
+| | |
+|---|---|
+| Task | `Run10-OPENVAS-noncred-ubuntu` |
+| Target | `noncred-ubuntu` — a clone of `cred-ubuntu` with the SSH credential cleared and nothing else changed |
+| Address | 10.10.10.50, All TCP and Nmap top 100 UDP |
+| Scan config | Full and Fast |
+| VT feed | `202612170559` |
+| Started | Mon 21 Dec 2026 01:02:21 UTC |
+| Ended | Mon 21 Dec 2026 01:20:00 UTC |
+| Duration | 17m 39s total, 17m 02s host scan |
+| Report | [2026-12-20_Run10-OPENVAS-noncred-ubuntu.pdf](openvas/2026-12-20_Run10-OPENVAS-noncred-ubuntu.pdf) |
+
+The clone is the point. Changing the credential and nothing else makes authentication the only variable between Run 9 and Run 10.
+
+### Proof the run was non-credentialed
+
+Two independent checks, for the reason [Run 6](../credentialed/README.md) exists: a scan's name is not evidence of what it did.
+
+| Check | Run 9 | Run 10 |
+|---|---|---|
+| `Host Authentications` section | `SSH Success, Port 22, User scansvc` | **Section absent entirely** |
+| RETbleed, read from `/sys/devices/system/cpu/vulnerabilities/` | Present | **Absent** |
+| Speculative Store Bypass, same source | Present | **Absent** |
+
+The second and third are the stronger evidence. Both are local file reads with no network path, so their absence cannot be faked by a mislabelled report.
+
+### The delta
+
+| | Run 9, credentialed | Run 10, non-credentialed | Difference |
+|---|---|---|---|
+| Critical | 0 | 0 | — |
+| High | 0 | 0 | — |
+| Medium | 2 | 0 | **−2** |
+| Low | 3 | 3 | — |
+| Results before filtering | 108 | 14 | −94 |
+| Host scan duration | 8m 03s | 17m 02s | +8m 59s |
+
+The three lows are the same three in both reports: ICMP timestamp reply (CVSS 2.1), TCP timestamps (CVSS 2.6), and weak SSH MAC algorithms on 22/tcp (CVSS 2.6, `umac-64` and `umac-64-etm`). Identical findings, identical severities.
+
+The entire credentialed difference on this host is two missing kernel mitigations: RETbleed (CVSS 6.5, CVE-2022-29900/29901) and Speculative Store Bypass (CVSS 5.5, CVE-2018-3639), both reported Vulnerable by the kernel's own sysfs interface.
+
+### What the delta does and does not say
+
+**It does not say credentialed scanning finds a little more.** Read it against the Windows host, where the first credentialed Nessus scan of a server that looked clean from outside returned 25 critical and 48 high missing updates. Two hosts in the same programme, two credentialed deltas: two mediums, and seventy-three critical-or-high.
+
+The conclusion is not that the delta is large or small. **It is that the size of the delta is unknowable without measuring it.** An estate assessed only from outside has an unknown exposure, not a low one — and the Payments result shows that a hardened, current host genuinely can come back nearly flat, which is exactly why the flat result has to be earned by a scan rather than assumed.
+
+**It does not settle the open question from Run 9.** No package-level findings appeared above the filter threshold in either run. A non-credentialed scan would not produce Ubuntu Security Notice results in any case, so Run 10 is silent on whether the Ubuntu local security checks fired in Run 9 and found nothing, or did not fire. The 103 filtered Run 9 results were never reviewed. That question stays open and now stays open permanently, because the host is gone.
+
+### Runtime is not a signal of authentication
+
+The non-credentialed scan took **more than twice as long** as the credentialed one: 17m 02s against 8m 03s, same host, same port list, same scan config, same feed.
+
+This matters because runtime has been used as evidence twice in this repository, and only one of those uses survives.
+
+- **Sound:** Run 7's ten-minute runtime against the ninety-second runs of 2–16 December. That distinguishes a scan that ran from a scan that did not, and the gap is an order of magnitude.
+- **Not sound:** inferring authentication state from duration, which is how [Run 6](../credentialed/README.md) came to be doubted. Run 10 is the slower run and it is the one with no credentials. The relationship is inverted from the intuition.
+
+The likely cause — and this is not verified, no instrumentation was run to confirm it — is that without a login the scanner has to establish service and version information by probing remotely across the full TCP range, where a credentialed scan reads much of the same information locally and moves on. **Treated as a hypothesis, not a finding.** The measurement is the finding; the explanation is a guess.
+
+### Evidence
+
+| What | File |
+|---|---|
+| Run 10 report, non-credentialed | [2026-12-20_Run10-OPENVAS-noncred-ubuntu.pdf](openvas/2026-12-20_Run10-OPENVAS-noncred-ubuntu.pdf) |
+| Run 9 report, credentialed, same host | [2026-12-20_Run9-OPENVAS-cred-ubuntu.pdf](../credentialed/openvas/2026-12-20_Run9-OPENVAS-cred-ubuntu.pdf) |

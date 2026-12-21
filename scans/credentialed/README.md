@@ -257,9 +257,13 @@ The two mediums are missing kernel mitigations for RETbleed (CVSS 6.5, CVE-2022-
 
 ### What this run does not show
 
-**No package-level vulnerabilities appear.** A credentialed Ubuntu scan would normally raise Ubuntu Security Notice results against installed package versions, and none are present above the filter threshold. Two readings fit: the host is current on patches, or the Ubuntu local security checks produced nothing. The 103 filtered results were not reviewed, and reviewing them would settle it. Until they are, no claim is made either way.
+**No package-level vulnerabilities appear.** A credentialed Ubuntu scan would normally raise Ubuntu Security Notice results against installed package versions, and none are present above the filter threshold. Two readings fit: the host is current on patches, or the Ubuntu local security checks produced nothing. The 103 filtered results were not reviewed, and reviewing them would have settled it.
 
-The duration is not a concern here, for the reason it was in Run 6. Run 7 took 8m 03s for a single host against the same port list. Run 9's host scan took 8m 03s. The port scan ran.
+**This is now permanently unanswerable.** The host was torn down on 20 December. [Run 10](../non-credentialed/README.md) does not settle it either — a non-credentialed scan would not raise package findings in any case, so it is silent on whether the checks fired. The review needed to happen while the host existed and did not. No claim is made either way, and none can be.
+
+~~The duration is not a concern here, for the reason it was in Run 6. Run 7 took 8m 03s for a single host against the same port list. Run 9's host scan took 8m 03s. The port scan ran.~~
+
+**Struck 20 December 2026.** The reasoning was sound on its own terms and the conclusion is still right — the port scan did run — but the argument is not. [Run 10](../non-credentialed/README.md) scanned the same host with the same port list and the same config, without credentials, and took 17m 02s against Run 9's 8m 03s. Runtime distinguishes a scan that ran from one that did not. It does not indicate whether credentials were used, and here it points the opposite way to the intuition. The struck text is left in place rather than deleted, because a repository that quietly removes its wrong arguments is worth less than one that shows them.
 
 ### Disposition
 

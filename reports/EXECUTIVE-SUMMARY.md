@@ -50,11 +50,13 @@ Four transferable rules, and a clear statement of what the numbers cannot suppor
 | Finding | The rule it produced |
 |---|---|
 | A host that is clean from outside and badly exposed once you log in | **Non-credentialed scanning measures reachability, not vulnerability.** An estate assessed only from outside has an unknown exposure, not a low one |
+| Two hosts in the same estate, scanned both ways. One gained 73 critical-or-high findings on login. The other gained two mediums | **The size of the credentialed delta cannot be predicted, only measured.** A near-flat credentialed result is a real outcome on a current host — which is why it has to be earned by a scan rather than assumed from a clean external view |
 | A firewall administering itself from the network it protects | **A control inside the blast radius of what it contains is not a control.** Every acceptance leaning on it inherits that |
 | Four services reporting healthy while the platform did nothing | **A health check that tests process state tests nothing.** Verification has to exercise the function. A control that reports success while idle is worse than no control, because it suppresses the alarm |
 | A scan filed under a name that contradicted its contents | **A scan's name is not evidence of what it did.** Read the authentication result in the report, not the label on the file |
+| A non-credentialed scan that took twice as long as the credentialed scan of the same host | **Runtime distinguishes a scan that ran from one that did not. It says nothing about whether credentials were used.** The programme had used duration as a proxy for authentication and was wrong by a factor of two, in the wrong direction |
 
-Each is written up as a decision record with the evidence that forced it. Three of the four were discovered by reading the programme's own records against each other, not by any automated control.
+Each is written up as a decision record or a scan write-up with the evidence that forced it. Most were discovered by reading the programme's own records against each other, not by any automated control.
 
 ## What the numbers will and will not support
 
@@ -72,10 +74,12 @@ Stated here because a summary that omits them is not a summary.
 
 - **The firewall was never assessed.** Moving its administration off the lab network closed the only out-of-appetite risk and simultaneously removed the scanner's route to it. The design question was opened and never resolved.
 - **The Retail Banking non-credentialed baseline was never taken.** The host was retired first.
-- **The Payments host has no non-credentialed baseline.** Its credentialed assessment completed on 20 December. There is nothing to compare it against, in a programme whose central comparison is that delta.
 - **One severity count from a failed scan run is permanently unrecorded.** The number existed at the time and was not captured. No figure has been reconstructed for it, and none will be.
+- **Whether one scanner's package-level checks ran on the Payments host is now unanswerable.** Its credentialed scan returned no package findings above the reporting threshold, which means either a current host or checks that did not fire. Settling it needed a review of the filtered results while the host existed. It was not done.
 
 All four follow one pattern: a measurement was available at one moment, was not taken, and could not be recovered. Each is cheap to prevent and impossible to fix late. The rule a successor carries is that when a control change alters what can be scanned, the baseline is taken before the change.
+
+**A fourth gap was caught with hours to spare.** When this summary was first written the Payments host had a credentialed assessment and no non-credentialed baseline to compare it against — in a programme whose central comparison is exactly that delta. [Run 10](../scans/non-credentialed/README.md) took the baseline the same evening, before teardown. It is recorded here rather than quietly removed, because the gap was closed by someone noticing late, not by the process working.
 
 ## Cost
 

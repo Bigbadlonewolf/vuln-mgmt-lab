@@ -97,10 +97,14 @@ Deletion is a legitimate treatment under NIST IR 8286 and real programmes use it
 | **OpenVAS credentialed never proven** — Run 5 failed on all three hosts, cause never found | **Partly answered 20 December 2026.** Run 9 authenticated against the Payments host — the report records SSH Success for user `scansvc` — which rules out the credentials. The 2 December fault was never identified and is no longer reproducible. See below |
 | **Run 8 credentialed infrastructure scan** | **Not applicable.** Would have required weakening the scanner host to measure it. [ADR-008](../architecture/adr/ADR-008-do-not-weaken-the-scanner-host-to-scan-it.md) |
 | **Windows non-credentialed baseline** | **Permanent gap.** The host was retired before one was taken. Recorded, not recoverable |
+| **Payments host non-credentialed baseline** | **Closed 20 December 2026.** The gap was spotted while writing [PRD.md](../PRD.md) and the baseline was taken the same evening as [Run 10](../scans/non-credentialed/README.md), hours before teardown. It gives the programme its only matched credentialed and non-credentialed pair on a single host. It was closed by someone noticing late, not by the process working |
 | **POA&M-002 Run 5 medium count** | Not recorded. Remains not recorded; no number is invented to close it |
+| **Run 9 package-level checks** — no Ubuntu Security Notice results appeared above the reporting threshold | **Permanently unanswerable.** Either the host was current on patches or the local security checks did not fire. Settling it needed a review of the 103 filtered results while the host existed. That review was not done and the host is gone |
 | `config/assets.csv` **lists only the three targets**, not the scanner or firewall systems that were later brought into scope | `[TBC — reconcile or note as a known inventory gap]` |
 
-Three of these — the pfSense scope gap, the Windows baseline and the Run 5 question — are the ones a careful reader will find. All three are stated here before they are found.
+Four of these — the pfSense scope gap, the Windows baseline, the Run 5 question and the unanswerable Run 9 package question — are the ones a careful reader will find. All four are stated here before they are found.
+
+A fifth was found in time. The Payments host had a credentialed assessment and no non-credentialed baseline, in a programme whose central comparison is exactly that delta. The gap survived the whole programme and was closed on its last evening. That it closed at all is worth less than the fact that nothing in the process caught it.
 
 ### Permanent scope gap: the firewall was never scanned
 

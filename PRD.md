@@ -120,7 +120,7 @@ The honest delta, and the reason this document is worth writing late.
 
 | An up-front PRD would have required | What happened without it |
 |---|---|
-| A baseline captured for every host in both credentialed and non-credentialed modes, before any control change | Three permanent gaps: the firewall was never scanned, the Windows non-credentialed baseline was never taken, and the Payments host has a credentialed view with no non-credentialed baseline to compare it against — in a programme whose central comparison is exactly that delta |
+| A baseline captured for every host in both credentialed and non-credentialed modes, before any control change | Two permanent gaps: the firewall was never scanned, and the Windows non-credentialed baseline was never taken. A third was caught in time — the Payments host had a credentialed assessment and no non-credentialed baseline when this document was written. [Run 10](scans/non-credentialed/README.md) took it that evening, hours before teardown. It should not have needed catching |
 | A named exit criterion per phase | Phases closed on judgement. Defensible each time, but not pre-stated, so "complete" means something slightly different in each phase |
 | A stated retention rule for scan artefacts before the first scan | POA&M-002's Run 5 medium count is permanently unrecorded. The number existed and was not captured |
 | A dependency walk when any cited record closes | Reference rot in four register rows, found by hand |
