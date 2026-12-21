@@ -162,10 +162,14 @@ The entry closes as: credentials ruled out, cause unidentified, not reproducible
 |---|---|---|---|
 | metasploitable | 10.10.10.100 | 10 Dec 2026 | [nmap, host down](../evidence/2026-12-10_nmap-both-targets-down-after-decommission.png) |
 | winsrv-target | 10.10.10.51 | 10 Dec 2026 | As above |
-| ubuntu-target | 10.10.10.50 | `[TBC]` | `[TBC]` |
-| lab-qualys-scanner | 10.10.10.102 | `[TBC]` | `[TBC]` |
-| kali (scanner host) | 10.10.10.101 | `[TBC]` | `[TBC]` |
-| pfSense | 10.10.10.1 / 192.168.56.10 | `[TBC]` | `[TBC]` |
+| ubuntu-target | 10.10.10.50 | 20 Dec 2026 | [nmap, absent from lab-net](../evidence/2026-12-20_nmap-lab-net-after-teardown.png) · [removed from hypervisor](../evidence/2026-12-20_virtualbox-remaining-vms.png) |
+| lab-qualys-scanner | 10.10.10.102 | 20 Dec 2026 | As above |
+| kali (scanner host) | 10.10.10.101 | `[TBC]` | `[TBC — hypervisor capture only; see note]` |
+| pfSense | 10.10.10.1 / 192.168.56.10 | `[TBC]` | `[TBC — hypervisor capture only; see note]` |
+
+**On the evidence for the last two rows.** The 10 December and 20 December confirmations are nmap sweeps run from Kali, showing the retired addresses absent from lab-net. That evidence cannot exist for Kali and pfSense themselves: Kali is the host doing the scanning, and deleting it removes the instrument. Their retirement can only be evidenced by a hypervisor capture showing the VMs gone, which proves removal from VirtualBox and not absence from a network that no longer has an observer on it. The weaker evidence is labelled rather than presented as equivalent.
+
+The 20 December nmap capture has a region masked. The terminal had transparency enabled and the window behind it was legible in the original. The masked band covers background bleed-through only; no terminal output was obscured. The unmasked original is not committed.
 
 ---
 
