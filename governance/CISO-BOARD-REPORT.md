@@ -1,21 +1,21 @@
 # Board risk report — Vulnerability Management Programme
 
-**DRAFT — pending the closure actions of 19–20 December 2026.** Figures marked `[TBC]` are filled from those results.
+**Final, 30 December 2026.** Drafted on 19 December for a simulated board. The lab was deleted on 20 December.
 
 | | |
 |---|---|
 | **To** | Board Risk Committee (simulated) |
 | **From** | Lanre Oluokun, acting CISO |
-| **Date** | 19 December 2026 (draft) |
+| **Date** | 30 December 2026 |
 | **Decision required** | Yes — four decisions, listed at the end |
 
 ---
 
 ## Bottom line
 
-**The programme achieved what it was chartered to do and should now close.** Every P1 finding was remediated and verified, mean time to remediate was 1.6 days against a 7-day policy, and no KEV-listed vulnerability remains open without a signed exception. No risk sits outside appetite.
+**The programme achieved what it was chartered to do and should now close.** 10 of 11 P1 tickets were fixed and verified by a re-scan, and the other was accepted in writing. Mean time to remediate was 1.6 days against a 7-day policy, and no KEV-listed vulnerability remained open without a signed exception. No risk sat outside appetite. Two P1 issues missed their 1 December deadline and ended when the server was retired.
 
-**The caveat the Board should hear plainly: a large share of that result came from deleting assets, not from fixing them.** Of nineteen risks on the register, eight close under **Avoid** — the asset was retired. That treatment is available to a lab and is almost never available to a bank. The remediation statistics are therefore evidence of method, not of scale.
+**The caveat the Board should hear plainly: a large share of that result came from deleting assets, not from fixing them.** Of nineteen risks on the register, ten close under **Avoid** — the asset was retired. That treatment is available to a lab and is almost never available to a bank. The remediation statistics are therefore evidence of method, not of scale.
 
 ---
 
@@ -51,7 +51,7 @@ Close it, with all residual items explicitly dispositioned rather than declared 
 | KEV CVEs open without signed exception | **0** | 0 | Green |
 | Tickets reopened after failed re-scan | **1** (VT-003) | — | Noted |
 | Risks outside appetite | **0** | 0 | Green |
-| Risks closed by asset retirement (Avoid) | **8 of 19** | — | **Amber — see caveat** |
+| Risks closed by asset retirement (Avoid) | **10 of 19** | — | **Amber — see caveat** |
 | Scanner platform availability | **One undetected outage, up to 24 hours** | — | **Amber** |
 
 The amber items are the two the Board should ask about. The greens are not in dispute.
@@ -64,7 +64,7 @@ The amber items are the two the Board should ask about. The greens are not in di
 |---|---|---|---|
 | **R-18** — the scanning platform can fail silently; a full disk stopped the database and every process-level health check still reported healthy | Mitigate | Medium / Medium | A control that reports success while doing nothing is worse than no control. The same pattern appeared three times in this programme in three different forms |
 | **R-19** — the scanner appliance carries findings that can be neither patched nor inspected | Mitigate | Medium / Low | Vendor appliances inside a security estate are a blind spot by design, not by oversight |
-| **R-06** — a service account holds unrestricted privilege on the Payments host, and its compensating controls cite an acceptance that has since closed | Mitigate | `[TBC]` | Controls documented against a closed record are controls in name only |
+| **R-06** — a service account holds unrestricted privilege on the Payments host, and its compensating controls cite an acceptance that has since closed | Avoid, on teardown | Closed. The rights were never reduced | Controls documented against a closed record are controls in name only |
 | **R-10** — scanner licence expiry | Moot on retirement | Closed | Commercial dependency in a security toolchain. Resolved here by the estate ceasing to exist, which is not a strategy |
 
 ## Risk appetite position
@@ -82,7 +82,7 @@ Risk in monetary terms is modelled under FAIR in [FAIR-R13](FAIR-R13_payments-eg
 ## Decisions requested
 
 1. **Approve closure** of the Vulnerability Management Programme effective 20 December 2026, on the terms in the [closure report](../reports/CLOSURE-REPORT.md) — every open item dispositioned, none declared resolved that is not.
-2. **Note and accept** that eight of nineteen risks close under Avoid, and that the programme's remediation statistics are evidence of method rather than of operating at scale.
+2. **Note and accept** that ten of nineteen risks close under Avoid, and that the programme's remediation statistics are evidence of method rather than of operating at scale.
 3. **Approve the retirement** of the remaining estate: the Payments host, the three scanner and firewall systems, and the lab network.
 4. **Approve a successor programme** for container and pipeline scanning, as a separate initiative with its own charter, scope and risk register — not a continuation of this one.
 

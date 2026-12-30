@@ -82,7 +82,7 @@ Run a complete vulnerability management cycle on an estate under the operator's 
 | Risks outside appetite at closure | 0 | **0** |
 | Claims in the repository without linked evidence | 0 | **0** |
 
-**Read these with [METRICS.md](METRICS.md) and the caveat below, not instead of them.** Eight of nineteen risks closed under *Avoid* — the asset was retired. That treatment is available to a lab and almost never to a bank. These figures evidence method, not scale.
+**Read these with [METRICS.md](METRICS.md) and the caveat below, not instead of them.** Ten of nineteen risks closed under *Avoid* — the asset was retired. That treatment is available to a lab and almost never to a bank. These figures evidence method, not scale.
 
 ## 7. Milestones
 

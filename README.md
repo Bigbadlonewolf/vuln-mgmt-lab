@@ -2,7 +2,7 @@
 
 ![Vulnerability Management Lab: MTTR 1.6 days per ticket, 10 of 10 P1 tickets on time, OpenVAS critical findings 11 to 2, no KEV left unmanaged](dashboard/social-preview.png)
 
-**Status: Programme closed 20 Dec 2026. The lab has been torn down.** One month (20 Nov – 20 Dec 2026), three scanners (OpenVAS, Nessus, Qualys), three simulated business units. 10 of 10 urgent (P1) tickets fixed on time, mean time to fix 1.6 days, every fix proved by a re-scan. 8 of 19 risks closed by retiring the machine, not by fixing it, so read the numbers as evidence of method, not scale.
+**Status: Programme closed 20 Dec 2026. The lab has been torn down.** One month (20 Nov – 20 Dec 2026), three scanners (OpenVAS, Nessus, Qualys), three simulated business units. 10 of 10 urgent (P1) tickets fixed on time, mean time to fix 1.6 days, every fix proved by a re-scan. 10 of 19 risks closed by retiring the machine, not by fixing it, so read the numbers as evidence of method, not scale.
 
 This is a home lab, not production. One person played every role, and every finding is from deliberately vulnerable lab machines. Every claim links to dated evidence.
 
@@ -40,7 +40,7 @@ Read those two figures with the register, not instead of it. They count tickets,
 | Firewall admin page reachable from the network it protects (R-15) | Admin interface moved to a separate management network; lab hosts blocked from it. **Closed 11 Dec, six days early**, verified from the lab hosts | [ADR-007](architecture/adr/ADR-007-move-the-firewall-admin-interface-off-the-network-it-protects.md), [evidence](evidence/2026-12-11_ubuntu-target-blocked-from-pfsense-admin.png) |
 | Both vulnerable targets retired 10 Dec | Recorded as the risk treatment **Avoid**, not counted as fixes | [remediation register](governance/REMEDIATION-REGISTER.md) |
 | Loss estimate | A FAIR model for the egress gap: about $120,000 → $24,000 expected annual loss after one firewall rule. **All inputs simulated**; the method is the point | [FAIR R-13](governance/FAIR-R13_payments-egress.md) |
-| Where the risk stands now | No risk in the register is outside appetite. R-06 is rated inside, but its compensating controls have not yet been re-documented — the acceptance they cited is closed | [risk register](governance/RISK-REGISTER.md) |
+| Where the risk stands now | No risk in the register is outside appetite. R-06, the scan account with full admin rights, was never fixed. It ended when the server was deleted | [risk register](governance/RISK-REGISTER.md) |
 
 ## How I worked
 
@@ -106,8 +106,8 @@ More: [evidence index](EVIDENCE.md).
 | Risk manager | [Risk register](governance/RISK-REGISTER.md), [risk appetite and KRIs](governance/RISK-APPETITE.md), [RA-001](governance/RA-001_risk-acceptance_training-apps.md), [RA-002](governance/RA-002_risk-acceptance_ssh-legacy-algorithms.md), [RA-003](governance/RA-003_risk-acceptance_unpatched-windows-server.md), [ownership and approvals](governance/OWNERSHIP-AND-APPROVALS.md), [control dependency review](governance/CONTROL-DEPENDENCY.md), [FAIR estimate](governance/FAIR-R13_payments-egress.md) |
 | System security officer | [System security plan](governance/SSP-LITE.md), [POA&M-001](governance/POAM-001_eol-os_metasploitable2.md), [POA&M-002](governance/POAM-002_patch-failure_winsrv-target.md) |
 | Compliance | [Control mapping](governance/CONTROL-MAPPING.md): NIST CSF 2.0, NIST SP 800-53, CIS Controls v8, ISO 27001, NYDFS Part 500 (indicative, not an audit opinion) |
-| CISO | [Board risk report](governance/CISO-BOARD-REPORT.md) (draft), [executive summary](reports/EXECUTIVE-SUMMARY.md) |
-| Security programme manager | [Requirements (PRD)](PRD.md), [closure report](reports/CLOSURE-REPORT.md) (draft) |
+| CISO | [Board risk report](governance/CISO-BOARD-REPORT.md), [executive summary](reports/EXECUTIVE-SUMMARY.md) |
+| Security programme manager | [Requirements (PRD)](PRD.md), [closure report](reports/CLOSURE-REPORT.md) |
 
 Also: [all scan reports](scans/), [step-by-step build report](reports/BUILD-REPORT.md), [data files](data/).
 

@@ -1,12 +1,12 @@
 # Programme closure report
 
-**DRAFT — pending the closure actions of 19–20 December 2026.** Items marked `[TBC]` are filled from those results.
+**Final, 30 December 2026.** Drafted on 19 December. The lab was deleted on 20 December.
 
 | | |
 |---|---|
 | Programme | Vulnerability Management, simulated three-business-unit estate |
-| Ran | 20 November 2026 – closure in progress |
-| Closed | `[TEARDOWN DATE]` |
+| Ran | 20 November – 20 December 2026 |
+| Closed | 20 December 2026 |
 | Closure type | **Complete, with residual items dispositioned** — not "all resolved" |
 | Successor | Container and pipeline scanning, separate charter |
 
@@ -16,9 +16,9 @@
 
 The programme ran a full vulnerability management lifecycle end to end and produced the artifacts of one: a written remediation standard, a risk register with signed acceptances, a POA&M, control mappings against five frameworks, nine architecture decision records and a dated evidence log behind every claim.
 
-It closes with **nothing outside risk appetite, no KEV-listed vulnerability open without a signed exception, and every P1 ticket remediated and verified by a re-scan from the scanner that raised it.**
+It closes with **nothing outside risk appetite, no KEV-listed vulnerability open without a signed exception, and 10 of 11 P1 tickets fixed and verified by a re-scan.** The other one, VT-010, was accepted in writing under RA-001.
 
-It also closes with eight of nineteen risks resolved by deleting the asset, one scope area never scanned, and one scanner capability never proven. Those are stated below rather than omitted.
+It also closes with ten of nineteen risks resolved by deleting the asset, one scope area never scanned, and one scanner capability never proven. Those are stated below rather than omitted.
 
 ---
 
@@ -73,7 +73,7 @@ The rule that came out of all three: **the thing reporting success is not the th
 
 ## The caveat that governs every metric above
 
-Of nineteen risks, **eight close under Avoid — the asset was retired.** Metasploitable 2 and the Windows file server went on 10 December; the remaining estate goes at closure.
+Of nineteen risks, **ten close under Avoid — the asset was retired.** Metasploitable 2 and the Windows file server went on 10 December, which closed eight. The rest of the lab went on 20 December, which closed R-06 and R-19.
 
 The remediation register already states it: *"Nine of the fourteen rows end in a retired asset. A remediation statistic that counted those as successes would be measuring the delete key."*
 
@@ -85,12 +85,12 @@ Deletion is a legitimate treatment under NIST IR 8286 and real programmes use it
 
 | Item | Disposition |
 |---|---|
-| **R-06** — service account holds unrestricted privilege on the Payments host; compensating controls cite a closed acceptance | `[TBC — resolve or close as Avoid on teardown]` |
+| **R-06** — service account holds unrestricted privilege on the Payments host; compensating controls cite a closed acceptance | Closed as **Avoid** on teardown. **Never fixed.** The account kept full admin rights until the server was deleted on 20 December |
 | **R-10** — scanner licence expiry, 26 Dec | **Moot.** The estate ceases to exist before the licence does |
 | **R-18** — platform can fail silently | **Carried forward** to the successor programme. The failure mode is tooling-independent |
 | **R-19** — appliance neither patchable nor inspectable | Closed as **Avoid** on teardown. The finding and the reasoning stand as a documented blind-spot class |
 | **VT-012** — ICMP timestamp on the scanner appliance, P4, due Jun 2027 | Closed as **Avoid** on teardown. Opened 18 Dec, closed by deletion — an honest illustration of the caveat above |
-| **CONTROL-DEPENDENCY action 4** — egress block is a host list, not a default-deny subnet rule | `[TBC]` |
+| **CONTROL-DEPENDENCY action 4** — egress block is a host list, not a default-deny subnet rule | Closed as **Avoid** on teardown. **Never fixed.** The block was still a list of addresses when the lab was deleted. The lesson carries forward: block the whole subnet by default, so a new server is covered from its first day |
 | **CONTROL-DEPENDENCY action 5** — overtaken | **Carried forward** as a design principle |
 | **CONTROL-DEPENDENCY action 6** — no live acceptance carried a re-check trigger | **Addressed in part.** R-18 and R-19 were written with triggers. Earlier acceptances were not |
 | **pfSense never scanned** — POL-001 names it in scope | **Permanent scope gap.** Recorded 19 Dec 2026, see below. Not scanned before retirement and now unrecoverable |
@@ -100,7 +100,7 @@ Deletion is a legitimate treatment under NIST IR 8286 and real programmes use it
 | **Payments host non-credentialed baseline** | **Closed 20 December 2026.** The gap was spotted while writing [PRD.md](../PRD.md) and the baseline was taken the same evening as [Run 10](../scans/non-credentialed/README.md), hours before teardown. It gives the programme its only matched credentialed and non-credentialed pair on a single host. It was closed by someone noticing late, not by the process working |
 | **POA&M-002 Run 5 medium count** | Not recorded. Remains not recorded; no number is invented to close it |
 | **Run 9 package-level checks** — no Ubuntu Security Notice results appeared above the reporting threshold | **Permanently unanswerable.** Either the host was current on patches or the local security checks did not fire. Settling it needed a review of the 103 filtered results while the host existed. That review was not done and the host is gone |
-| `config/assets.csv` **lists only the three targets**, not the scanner or firewall systems that were later brought into scope | `[TBC — reconcile or note as a known inventory gap]` |
+| `config/assets.csv` **lists only the three targets**, not the scanner or firewall systems that were later brought into scope | **Known inventory gap.** The file was not updated before teardown and is left as it was. The three missing systems are in the teardown record below |
 
 Four of these — the pfSense scope gap, the Windows baseline, the Run 5 question and the unanswerable Run 9 package question — are the ones a careful reader will find. All four are stated here before they are found.
 

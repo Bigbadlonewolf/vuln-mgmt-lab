@@ -16,7 +16,7 @@
 
 **The programme did what it was chartered to do, and the most valuable thing it produced is not the remediation statistics.** Every P1 finding was remediated and verified, at a mean of 1.6 days against a 7-day standard, with no KEV-listed vulnerability left open without a signed exception.
 
-**Those numbers are the least interesting output.** They were produced on three hosts by one person who could retire an asset rather than fix it, and eight of nineteen risks closed exactly that way. The durable output is four documented failures, each one generalised into a rule a larger programme can apply.
+**Those numbers are the least interesting output.** They were produced on three hosts by one person who could retire an asset rather than fix it, and ten of nineteen risks closed exactly that way. The durable output is four documented failures, each one generalised into a rule a larger programme can apply.
 
 ---
 
@@ -65,7 +65,7 @@ Each is written up as a decision record or a scan write-up with the evidence tha
 | The method is sound: findings were ranked by exploitation evidence, fixed against written deadlines, and closed only on re-scan by the engine that raised them | **Yes.** Every ticket traces to a dated scan, fix and verification. One ticket failed re-scan and was correctly reopened |
 | Credentialed scanning changes the picture materially | **Yes.** Demonstrated on the same host, unchanged, in both modes |
 | Risk was governed, not just measured: treatments chosen, acceptances signed with expiry, exposure modelled in money | **Yes**, with the money figures labelled illustrative throughout. Inputs are assumed, not observed |
-| The programme operated at scale, or the MTTR figure would survive a real estate | **No.** Three hosts, one operator, and the option to retire an asset instead of patching it. Eight of nineteen risks closed that way |
+| The programme operated at scale, or the MTTR figure would survive a real estate | **No.** Three hosts, one operator, and the option to retire an asset instead of patching it. Ten of nineteen risks closed that way |
 | Nothing was missed | **No.** Four measurement gaps are permanent and are stated before a reader finds them |
 
 ## What is permanently missing
