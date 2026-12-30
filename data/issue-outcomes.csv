@@ -1,0 +1,15 @@
+issue,title,tier,outcome,what_happened
+2,"Backdoors (vsftpd, Ingreslock, UnrealIRCd)",P1,Fixed,"Services turned off on 26 Nov. A scan had opened a root shell through one of them"
+3,"Remote code execution with no login (DistCC, dRuby, Java RMI, r-services)",P1,Fixed,Services turned off on 26 Nov
+4,Default or weak logins,P1,Fixed,"Reopened once: a re-scan found accounts I had missed. Fixed again the same day. One default password, msfadmin, was kept and accepted in writing"
+6,"Web server misconfiguration (file upload, TRACE)",P1,Fixed,"Closed on 26 Nov. Two low-risk pages, /doc and phpinfo, stayed"
+8,Samba command execution,P1,Fixed,Reconfigured on 26 Nov
+9,UnrealIRCd,P2,Fixed,Turned off with the backdoors on 26 Nov
+1,End-of-life operating system (Ubuntu 8.04),P1,Ended with the server,"Missed its 1 Dec deadline by 9 days. The server was blocked from the internet from 23 Nov"
+5,Outdated web software,P1,Ended with the server,"Ghostcat was fixed. PHP-CGI was accepted, because the fix broke the training sites. The rest missed the 1 Dec deadline"
+7,Training apps built to be vulnerable,Accepted,Ended with the server,Accepted in writing. Never fixed
+11,Old encryption on PostgreSQL,P2,Ended with the server,The weak certificate was replaced. Old protocols stayed
+13,Mail server weaknesses,P2,Ended with the server,The weak certificate was replaced. Two problems stayed
+12,Weak SSH settings,P3,Ended with the server,The weak host key was replaced. Old ciphers were accepted in writing
+10,"Unencrypted logins (Telnet, FTP, VNC)",P3,Ended with the server,Never fixed
+14,Network information leaks,P4,Ended with the server,Never fixed

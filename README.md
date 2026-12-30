@@ -12,6 +12,12 @@ This is a home lab, not production. One person played every role, and every find
 
 I built an isolated lab network and ran a vulnerability management program on it, end to end. I scanned it with three tools, ranked findings by what attackers actually use (CISA KEV, EPSS), not by CVSS alone, fixed the urgent ones on a deadline, and closed tickets only when a re-scan proved the fix. In Phase 1 I fixed 10 of 10 urgent tickets in 0 to 3 days. In Phase 2 I added two servers owned by simulated business units and switched to credentialed scans. That exposed problems the outside scans missed, and it uncovered three firewall control gaps (R-13, R-14, R-15), all closed. When a server could not be patched, I contained it, accepted the risk in writing for 30 days, and then retired it.
 
+## What got fixed
+
+![10 of 11 urgent tickets were fixed within 3 days, against a 7-day limit. One was accepted in writing. 8 of 14 issues ended because the server was deleted](dashboard/outcomes.png)
+
+**[Open the live page](https://bigbadlonewolf.github.io/vuln-mgmt-lab/dashboard/outcomes.html)**: one tab each for executives, system owners and analysts. It is built from [the tickets](data/tickets.csv), [how each issue ended](data/issue-outcomes.csv) and [the first scans](data/findings-enriched-baseline.csv) by [this script](tools/outcome_page.py).
+
 ## Results
 
 ### Phase 1: one server, non-credentialed scans (finished 27 Nov 2026)

@@ -75,7 +75,7 @@ The rule that came out of all three: **the thing reporting success is not the th
 
 Of nineteen risks, **ten close under Avoid — the asset was retired.** Metasploitable 2 and the Windows file server went on 10 December, which closed eight. The rest of the lab went on 20 December, which closed R-06 and R-19.
 
-The remediation register already states it: *"Nine of the fourteen rows end in a retired asset. A remediation statistic that counted those as successes would be measuring the delete key."*
+The remediation register already states it: *"Eight of the fourteen rows end in a retired asset. A remediation statistic that counted those as successes would be measuring the delete key."*
 
 Deletion is a legitimate treatment under NIST IR 8286 and real programmes use it. But a lab can retire anything, and a bank can retire almost nothing. **The method demonstrated here is transferable; the completion rate is not.** A reader should weight the ADRs, the register and the evidence log above the headline percentages.
 

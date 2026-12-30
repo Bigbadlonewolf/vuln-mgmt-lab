@@ -1,0 +1,59 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Vulnerability lab outcomes</title>
+<meta name="claude:search" content="A vulnerability management report on what happened after the scans, with three tabs: an executive page charting days to fix for each urgent ticket, a list of issues and how each one ended for the system owner, and a searchable table of every finding. Blue, white and black.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600&family=Sofia+Sans+Condensed:wght@800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0b1220);--ink:light-dark(#000,#eef3fb);--soft:light-dark(#53575f,#a9b4c6);--line:light-dark(#d5d8de,#2b3850);--hot:#0c3c7c}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Instrument Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,.fact b{font-family:"Sofia Sans Condensed","Arial Narrow",sans-serif;font-weight:800;line-height:1.05;margin:0;text-wrap:balance}
+h1{font-size:clamp(34px,6vw,52px)}h2{font-size:30px;margin-bottom:12px}p{max-width:68ch;margin:8px 0 0}
+main{scroll-margin-top:90px}.band{padding:clamp(24px,4vw,52px) max(5vw,16px)}.in{max-width:1160px;margin:auto}.gap{margin-top:48px}
+nav{display:flex;flex-wrap:wrap;gap:4px;padding:8px max(5vw,16px);border-bottom:1px solid var(--line)}
+button,select,input{font:inherit;color:inherit;background:var(--bg);border:1px solid var(--line);min-height:44px;padding:0 14px;border-radius:0}
+nav button{border:0}nav button[aria-selected=true]{background:var(--ink);color:var(--bg);font-weight:600}
+:focus-visible{outline:3px solid #ffb300;outline-offset:2px}.note{color:var(--soft);font-size:14px}
+.hero{background:var(--hot);color:#fff}
+.row{display:grid;grid-template-columns:minmax(0,250px) minmax(0,1fr) 78px;gap:14px;align-items:center;margin-top:7px;font-size:15px}
+.row i{height:24px;border-right:2px dashed #ffb300;font-style:normal}.row b{display:block;height:100%;background:#fff;border-radius:0 4px 4px 0}.row em{font-style:normal;line-height:24px}
+.axis{display:grid;grid-template-columns:minmax(0,250px) minmax(0,1fr) 78px;gap:14px;font-size:14px;margin-top:8px}.axis span{grid-column:2;text-align:right}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:28px}.fact b{font-size:44px}
+.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:15px}th,td{text-align:left;vertical-align:top;padding:9px 14px 9px 0;border-bottom:1px solid var(--line)}th{color:var(--soft);font-weight:600;font-size:14px}
+.tier{display:inline-block;padding:1px 8px;border:1px solid var(--ink);font-weight:600}
+.tools{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0}.tools input{flex:1 1 220px;font-size:16px}
+@media(max-width:600px){.row{grid-template-columns:minmax(0,1fr) 78px;gap:2px 12px;margin-top:12px}.row span{grid-column:1/3}.row i{height:16px}.row em{line-height:16px}.axis{grid-template-columns:minmax(0,1fr) 78px}.axis span{grid-column:1}
+.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0 3px 8em}.stack td::before{content:attr(data-l);float:left;width:7.5em;margin-left:-8em;color:var(--soft)}}
+</style></head><body>
+<nav role="tablist" aria-label="Views"><button role="tab" id="t-executive" aria-controls="executive">Executive</button><button role="tab" id="t-owners" aria-controls="owners">System owners</button><button role="tab" id="t-analyst" aria-controls="analyst">Analyst</button></nav>
+
+<main id="executive" role="tabpanel" aria-labelledby="t-executive">
+<div class="band hero"><div class="in"><h1>%%F%% of %%N%% urgent tickets were fixed within %%MAX%% days</h1><p>The policy allowed 7. Every fix was confirmed by a new scan.</p>
+<div style="margin-top:26px" role="group" aria-label="Days to fix each urgent ticket">%%BARS%%<div class="axis"><span>7-day limit</span></div></div></div></div>
+<div class="band"><div class="in"><p class="note" style="margin:0 0 24px">Lab simulation. One server built to be vulnerable, scanned from 24 to 27 November 2026.</p>
+<div class="facts"><div class="fact"><b>%%MTTR%% days</b><p>Average time to fix, for the %%F%% fixed tickets.</p></div><div class="fact"><b>11 to 2</b><p>Critical findings in OpenVAS. Nessus went from 7 to 2.</p></div><div class="fact"><b>%%GONE%% of %%ISSUES%%</b><p>Issues that ended because the server was deleted, not because they were fixed.</p></div></div>
+<div class="gap"><h2>Read these numbers with care</h2><p>A lab can delete a server that is hard to fix. A bank usually cannot. The speed shows the method works. It does not show that a real company would finish this fast.</p><p>Two urgent issues, the old operating system and the outdated web software, missed their 1 December deadline. Both ended when the server was deleted on 10 December.</p></div>
+<div class="gap"><h2>The server that would not update</h2><p>A Windows server was added later. From outside it looked clean. With a login, Nessus found 25 critical and 48 high missing updates. Four attempts to install them failed, so it was cut off from the internet, the risk was accepted for 30 days, and the server was deleted on 10 December.</p></div></div></div></main>
+
+<main id="owners" role="tabpanel" aria-labelledby="t-owners"><div class="band"><div class="in"><h1>How each issue ended</h1><p>%%ISSUES%% issues from the first scan. The owner is the Training Platform Lead, a simulated role.</p>
+<div class="gap"><h2>Fixed: %%DONE%%</h2><div class="scroll"><table class="stack"><thead><tr><th>Priority</th><th>Issue</th><th>What happened</th></tr></thead><tbody>%%TDONE%%</tbody></table></div></div>
+<div class="gap"><h2>Ended when the server was deleted: %%GONE%%</h2><div class="scroll"><table class="stack"><thead><tr><th>Priority</th><th>Issue</th><th>What happened</th></tr></thead><tbody>%%TGONE%%</tbody></table></div></div>
+<p class="note" style="margin-top:28px">Issues and tickets are counted differently. Four of the %%N%% tickets came from problems that Qualys and Nessus found later, so they are not counted as separate issues here.</p></div></div></main>
+
+<main id="analyst" role="tabpanel" aria-labelledby="t-analyst"><div class="band"><div class="in"><h1>Every finding before the fixes</h1><p>%%COUNT%% findings from OpenVAS and Qualys, scanned without a login. The same problem can appear twice, once from each scanner. Severity is the scanner's own rating: Qualys uses 1 to 5, where 5 is worst.</p>
+<div class="tools"><input id="q" type="search" placeholder="Search severity, title or CVE" aria-label="Search"><select id="fa" aria-label="Software"><option value="">All software</option>%%AREAS%%</select><select id="ft" aria-label="Priority"><option value="">All priorities</option><option>P1</option><option>P2</option><option>P3</option><option>P4</option></select></div>
+<p class="note" id="count" aria-live="polite"></p><div class="scroll"><table class="stack"><thead><tr><th>Priority</th><th>Finding</th><th>Software</th><th>Severity</th><th>CVSS</th><th>EPSS</th><th>On KEV list</th><th>Scanner</th></tr></thead><tbody id="rows"></tbody></table></div><button id="more" style="margin-top:16px">Show 100 more</button></div></div></main>
+
+<script>{
+const D=%%DATA%%,$=i=>document.getElementById(i),tabs=['executive','owners','analyst'];
+const label=t=>t.querySelectorAll('tbody tr').forEach(r=>[...r.cells].forEach((c,i)=>c.dataset.l=t.rows[0].cells[i].textContent));
+const show=()=>{const h=tabs.includes(location.hash.slice(1))?location.hash.slice(1):'executive';tabs.forEach(t=>{$(t).hidden=t!==h;$('t-'+t).setAttribute('aria-selected',t===h)})};
+tabs.forEach(t=>$('t-'+t).onclick=()=>{location.hash=t;show();scrollTo(0,0)});addEventListener('hashchange',show);
+let limit=100;
+const draw=()=>{const q=$('q').value.trim().toLowerCase(),a=$('fa').value,p=$('ft').value,sev=['critical','high','medium','low'].includes(q),
+hit=D.filter(r=>(!a||r[2]===a)&&(!p||r[0]===p)&&(!q||(sev?r[3].toLowerCase()===q:r.join(' ').toLowerCase().includes(q))));
+$('rows').replaceChildren(...hit.slice(0,limit).map(r=>{const tr=document.createElement('tr');[r[0],r[1],r[2],r[3].replace('Sev','Level'),r[4].toFixed(1),(r[5]>.999?'over 99.9':(r[5]*100).toFixed(1))+'%',r[6]?'Yes':'No',r[8]].forEach((v,i)=>{const td=tr.insertCell();if(i===0){const b=document.createElement('span');b.className='tier';b.textContent=v;td.append(b)}else td.textContent=v;if(i===6)td.title=r[6]});return tr}));
+label($('rows').parentNode);$('count').textContent=hit.length?`Showing ${Math.min(limit,hit.length)} of ${hit.length}`:'Nothing matches. Try critical, Samba, backdoor or a CVE number, or set the lists back to All.';$('more').hidden=hit.length<=limit};
+['q','fa','ft'].forEach(i=>$(i).oninput=()=>{limit=100;draw()});$('more').onclick=()=>{limit+=100;draw()};
+document.querySelectorAll('table.stack').forEach(label);draw();show();
+}</script></body></html>

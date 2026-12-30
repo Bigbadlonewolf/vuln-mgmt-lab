@@ -6,7 +6,7 @@ This is the **inventory view**: every issue from the first scan, any priority. I
 
 **Headline metrics are counted per ticket, not per issue.** Ticket view: MTTR 1.6 days, 10 of 10 on time. Why the two differ, and the standard used: [METRICS.md](../METRICS.md).
 
-**Read those figures against the table, not instead of it.** "All on time" describes the issues that were fixed. It does not describe the register as a whole. Issues **1** and **5** are P1 items that passed their 1 December deadline unfixed and were closed nine days later by decommissioning the host. Issues 7, 10, 12 (in part), 11, 13 and 14 were also closed by **Avoid** rather than by remediation. Nine of the fourteen rows end in a retired asset. A remediation statistic that counted those as successes would be measuring the delete key.
+**Read those figures against the table, not instead of it.** "All on time" describes the issues that were fixed. It does not describe the register as a whole. Issues **1** and **5** are P1 items that passed their 1 December deadline unfixed and were closed nine days later by decommissioning the host. Issues 7, 10, 12 (in part), 11, 13 and 14 were also closed by **Avoid** rather than by remediation. Eight of the fourteen rows end in a retired asset. A remediation statistic that counted those as successes would be measuring the delete key.
 
 | # | Issue | Tier | Due | Fixed | Days to fix | Met deadline | Why this tier | KEV | Max EPSS | Scan confirmed | Fix | Status / notes |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|

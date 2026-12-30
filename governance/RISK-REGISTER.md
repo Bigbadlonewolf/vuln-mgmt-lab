@@ -109,7 +109,7 @@ The decommissioning closed four rows the same evening — R-02, R-05, R-09, R-16
 
 That is the same lesson as [action 6](CONTROL-DEPENDENCY.md) in the control dependency review, arriving from the opposite direction: there, an acceptance leaned on a control nobody audited; here, a risk leaned on an acceptance nobody re-read. Both are reference rot, and both are invisible until something is retired.
 
-**What this reconciliation did not do.** It did not re-rate anything, re-open anything, or change any treatment that was decided on the evidence at the time. Every closure above is dated 10 December and attributed to **Avoid**, not to remediation. Nine of the fourteen remediation-register rows now end in a retired asset, and the [remediation register](REMEDIATION-REGISTER.md) says so above its metrics.
+**What this reconciliation did not do.** It did not re-rate anything, re-open anything, or change any treatment that was decided on the evidence at the time. Every closure above is dated 10 December and attributed to **Avoid**, not to remediation. Eight of the fourteen remediation-register rows now end in a retired asset, and the [remediation register](REMEDIATION-REGISTER.md) says so above its metrics.
 
 **Still live after reconciliation:** R-06 (narrowed), R-07, R-08, R-10, R-11, R-12, R-15. R-15 remains the only risk outside appetite. *(R-15 closed the following evening — see below. Live rows are now R-06, R-07, R-08, R-10, R-11 and R-12, and none is outside appetite.)*
 
