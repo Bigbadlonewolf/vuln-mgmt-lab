@@ -12,7 +12,7 @@ tickets CSV ──────────────────────�
 
 | Step | Detail |
 |---|---|
-| Read | OpenVAS/Greenbone CSV, Qualys "Scan Results" CSV, Nessus CSV (paid editions; Essentials cannot export). The format is detected automatically |
+| Read | OpenVAS/Greenbone CSV, Qualys "Scan Results" CSV, Nessus CSV (paid editions; Essentials cannot export), Nessus summary CSV made from an HTML report by cloud-vuln-lab's `nessus_html.py`. The format is detected automatically |
 | Enrich | Adds every CVE's CISA KEV status (with ransomware flag) and EPSS score |
 | Own | Stamps each finding with business unit, system owner, risk approver and criticality from [config/assets.csv](../config/assets.csv) |
 | Prioritise | Applies [POL-001](../governance/POL-001_vulnerability-remediation-standard.md): P1 to P4, due date, and one tier up for High-criticality systems. Rules live in [config/policy.json](../config/policy.json), not in code |
@@ -37,6 +37,18 @@ python -m vmtriage metrics data/tickets.csv
 python -m vmtriage dashboard data/findings-enriched-baseline.csv data/tickets.csv --out dashboard/priority
 ```
 
+Tickets and the three-view page, run on any ranked findings file:
+
+```bash
+# 4. One ticket per server and fix. Findings no rule covers go to review.csv
+python -m vmtriage tickets ranked.csv --scan-date 2026-12-28 --assets assets.csv --out out
+
+# 5. out/views.html: executive, system owner and analyst views of the same data
+python -m vmtriage views out --scan-date 2026-12-28 --assets assets.csv --after rescan.csv --exceptions exceptions.csv
+```
+
+Grouping rules live in [config/ticket-groups.json](../config/ticket-groups.json).
+
 Run these with `PYTHONPATH=tools`, or `cd tools` and adjust the paths.
 
 Offline or reproducible runs: pass `--kev <file>` (KEV CSV or JSON) and `--epss <file>` (any CSV with `cve,epss` columns).
@@ -47,7 +59,7 @@ Offline or reproducible runs: pass `--kev <file>` (KEV CSV or JSON) and `--epss 
 python -m unittest discover -s tools/tests
 ```
 
-Ten tests cover parsing, KEV and EPSS lookups, tiering, the criticality uplift, ranking order and the published metrics. The metrics test checks that the tool reproduces the hand-calculated figures in METRICS.md: MTTR 1.6 days, 2.4 days to verified close, 10 of 10 on time.
+Nineteen tests cover parsing, ticket grouping, the views page, KEV and EPSS lookups, tiering, the criticality uplift, ranking order and the published metrics. The metrics test checks that the tool reproduces the hand-calculated figures in METRICS.md: MTTR 1.6 days, 2.4 days to verified close, 10 of 10 on time.
 
 ## How well it matches manual triage
 

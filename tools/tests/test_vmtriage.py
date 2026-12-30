@@ -2,13 +2,14 @@
 import datetime as dt
 import os
 import sys
+import tempfile
 import unittest
 
 HERE = os.path.dirname(__file__)
 ROOT = os.path.abspath(os.path.join(HERE, "..", ".."))
 sys.path.insert(0, os.path.join(ROOT, "tools"))
 
-from vmtriage import feeds, metrics, parsers, prioritise  # noqa: E402
+from vmtriage import feeds, metrics, parsers, prioritise, tickets, views  # noqa: E402
 
 FX = os.path.join(HERE, "fixtures")
 POLICY = prioritise.load_policy(os.path.join(ROOT, "config", "policy.json"))
@@ -28,6 +29,25 @@ class Parsers(unittest.TestCase):
         self.assertTrue(all(x.scanner == "Qualys" for x in f))
         self.assertTrue(f, "expected findings")
         self.assertFalse([x for x in f if x.raw_id == ""])
+
+    def test_nessus_summary_reads_and_skips_info(self):
+        f = parsers.detect_and_read(os.path.join(FX, "nessus_summary_sample.csv"))
+        self.assertEqual([x.raw_id for x in f], ["104722", "166555", "999999"])
+        self.assertTrue(all(x.scanner == "Nessus" for x in f))
+        self.assertEqual((f[0].ip, f[0].cvss, f[0].severity), ("10.20.2.4", 9.8, "Critical"))
+        self.assertEqual(f[1].cves, ["CVE-2013-3900"])
+
+    def test_nessus_summary_without_score_uses_bottom_of_band(self):
+        f = parsers.detect_and_read(os.path.join(FX, "nessus_summary_sample.csv"))
+        self.assertEqual(f[2].cvss, 7.0)
+
+    def test_nessus_gets_cves_from_openvas_for_the_same_advisory(self):
+        f = parsers.detect_and_read(os.path.join(FX, "nessus_summary_sample.csv"))
+        ov = parsers.Finding("OpenVAS", "10.20.2.4", "", "general", "Debian: Security Advisory (DSA-4043-1)", 9.8,
+                             "Critical", ["CVE-2017-14746"])
+        parsers.fill_nessus_cves(f + [ov])
+        self.assertEqual(f[0].cves, ["CVE-2017-14746"])
+        self.assertEqual(f[2].cves, [])
 
 
 class Prioritise(unittest.TestCase):
@@ -67,6 +87,61 @@ class Prioritise(unittest.TestCase):
                             ["CVE-2020-1938"], confirmed=False)
         r = prioritise.enrich([f], self.kev, self.epss, ASSETS, POLICY, dt.date(2026, 11, 24))[0]
         self.assertEqual((r["kev"], r["tier"]), ("Y", "P2"))
+
+
+class Tickets(unittest.TestCase):
+    ASSETS = {ip: {"hostname": h, "business_unit": "Ops", "system_owner": "Owner", "criticality": "Medium"}
+              for ip, h in (("10.0.0.1", "one"), ("10.0.0.2", "two"))}
+
+    def build(self, *specs):
+        fs = [parsers.Finding(sc, ip, "", "general", title, cvss, "High", package=pkg)
+              for sc, ip, title, cvss, pkg in specs]
+        rows = prioritise.enrich(fs, {}, {}, self.ASSETS, POLICY, dt.date(2026, 12, 28))
+        groups = tickets.load_groups(os.path.join(ROOT, "config", "ticket-groups.json"))
+        return (rows,) + tickets.build(rows, groups, self.ASSETS, "2026-12-28")
+
+    def test_two_scanners_same_package_make_one_ticket_with_the_most_urgent_date(self):
+        _, made, review = self.build(("Nessus", "10.0.0.1", "Debian DSA-1-1 : samba - security update", 5.0, "samba"),
+                                     ("OpenVAS", "10.0.0.1", "Debian: Security Advisory (DSA-2-1)", 9.0, "samba"))
+        self.assertEqual([(t["title"], t["tier"], t["deadline"], t["detected_by"], t["findings"]) for t in made],
+                         [("Update samba", "P2", "2027-01-27", "Nessus+OpenVAS", 2)])
+        self.assertEqual(review, [])
+
+    def test_package_is_read_from_every_debian_title_style(self):
+        path = os.path.join(FX, "nessus_summary_sample.csv")
+        head = open(path, encoding="utf-8").readline()
+        for title in ("Debian DSA-4043-1 : samba - security update", "Debian DLA-2534-1 : sudo security update",
+                      "Debian DLA-3065-1 : linux - LTS security update"):
+            with tempfile.NamedTemporaryFile("w", suffix=".csv", delete=False) as fh:
+                fh.write(f"{head}10.0.0.1,High,7.0,-,-,1,{title}\n")
+            self.assertEqual(parsers.detect_and_read(fh.name)[0].package, title.split(" : ")[1].split()[0])
+            os.remove(fh.name)
+
+    def test_a_later_clean_scan_replaces_the_older_one(self):
+        head = "host,severity,cvss3,vpr,epss,plugin,name\n"
+        with tempfile.TemporaryDirectory() as d:
+            old, new = os.path.join(d, "old.csv"), os.path.join(d, "new.csv")
+            with open(old, "w") as fh:
+                fh.write(head + "10.0.0.1,High,7.0,-,-,1,A\n10.0.0.2,High,7.0,-,-,1,B\n")
+            with open(new, "w") as fh:
+                fh.write(head + "10.0.0.1,Info,N/A,-,-,2,Host up\n")
+            self.assertEqual([f.title for f in parsers.latest_per_host([old, new])], ["B"])
+
+    def test_same_fix_on_two_servers_makes_two_tickets(self):
+        _, made, _ = self.build(("Nessus", "10.0.0.1", "SMB Signing not required", 5.3, ""),
+                                ("Nessus", "10.0.0.2", "SMB Signing not required", 5.3, ""))
+        self.assertEqual([t["hostname"] for t in made], ["one", "two"])
+
+    def test_unknown_finding_goes_to_review_and_nothing_is_lost(self):
+        rows, made, review = self.build(("Nessus", "10.0.0.1", "Something no rule covers", 5.0, ""),
+                                        ("Nessus", "10.0.0.1", "SMB Signing not required", 5.3, ""))
+        self.assertEqual([r["title"] for r in review], ["Something no rule covers"])
+        self.assertEqual(sum(t["findings"] for t in made) + len(review), len(rows))
+
+    def test_page_escapes_scanner_text(self):
+        rows, made, _ = self.build(("Nessus", "10.0.0.1", "SMB Signing </script><b>x", 5.3, ""))
+        page = views.render(rows, made, self.ASSETS, None, [], "2026-12-28", "Lab")
+        self.assertNotIn("</script><b>", page)
 
 
 class Metrics(unittest.TestCase):

@@ -1,0 +1,27 @@
+{
+  "note": "One ticket per server and fix. A Debian advisory is grouped by its package. Any other finding takes the first rule that matches its title. No match: it goes to the review list, never into a guessed ticket.",
+  "package_aliases": {"gir1.2-polkit-1.0": "policykit-1", "linux": "the Linux kernel"},
+  "rules": [
+    ["Adobe Flash", "Remove Adobe Flash"],
+    ["\\.NET Framework", "Update .NET Framework"],
+    ["Defender|Malware Protection Engine|Forefront", "Update Microsoft Defender"],
+    ["WinVerifyTrust", "Turn on strict signature checking"],
+    ["IExpress", "Decide on IExpress: no update exists"],
+    ["Speculative Execution", "Set processor protections"],
+    ["Missing Linux Kernel mitigations", "Set processor protections"],
+    ["^KB\\d+: Windows|Microsoft Windows Multiple Vulnerabilities|Windows Modules Installer|Malicious Software Removal Tool", "Install the Windows monthly update"],
+    ["Operating System \\(OS\\) End of Life", "Replace the out-of-support system"],
+    ["^Sudo ", "Update sudo"],
+    ["Redis RCE", "Update redis"],
+    ["Redis Server (No|Unprotected by) Password", "Set a Redis password"],
+    ["Deprecated TLSv1|TLS Version 1\\.[01]|Cipher Suites", "Turn off weak encryption"],
+    ["SSL Certificate Cannot Be Trusted|SSL Self-Signed", "Replace the self-signed certificate"],
+    ["SMB Signing|SMB Shares", "Secure file sharing"],
+    ["Network Level Authentication", "Require network login for remote desktop"],
+    ["\\(SSH\\)|SSH Terrapin", "Turn off weak SSH settings"],
+    ["^jQuery", "Update jQuery"],
+    ["TCP Timestamps", "Turn off TCP timestamps"],
+    ["server-status|HSTS|Cleartext Transmission", "Tighten web server settings"],
+    ["IMAP Unencrypted", "Require encrypted mail login"]
+  ]
+}

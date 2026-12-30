@@ -86,7 +86,7 @@ def enrich(findings: list[Finding], kev: dict, epss: dict, assets: dict, policy:
 
 FIELDS = ["tier", "score", "base_tier", "due", "business_unit", "criticality", "ip", "hostname", "port",
           "scanner", "title", "cvss", "severity", "confirmed", "proven", "kev", "kev_cves", "kev_ransomware",
-          "max_epss", "cves", "system_owner", "risk_approver", "raw_id"]
+          "max_epss", "cves", "system_owner", "risk_approver", "raw_id", "package"]
 
 
 def write_csv(rows: list[dict], path: str) -> None:

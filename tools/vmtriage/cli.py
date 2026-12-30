@@ -9,12 +9,13 @@ Examples
 from __future__ import annotations
 
 import argparse
+import csv
 import datetime as dt
 import json
 import os
 import sys
 
-from . import dashboard, feeds, metrics, parsers, prioritise
+from . import dashboard, feeds, metrics, parsers, prioritise, tickets, views
 
 
 def _here(*parts):
@@ -29,6 +30,7 @@ def cmd_enrich(a):
         got = parsers.detect_and_read(path, policy["openvas_min_qod"])
         print(f"{path}: {len(got)} findings ({got[0].scanner if got else 'none'})", file=sys.stderr)
         findings += got
+    parsers.fill_nessus_cves(findings)
     kev = feeds.load_kev(a.kev)
     cves = sorted({c for f in findings for c in f.cves})
     epss = feeds.load_epss_file(a.epss) if a.epss else feeds.load_epss_api(cves)
@@ -63,6 +65,33 @@ def cmd_dashboard(a):
     print(f"wrote {md} and 3 charts ({len(rows)} deduplicated findings)")
 
 
+def _rows(path):
+    with open(path, newline="", encoding="utf-8") as fh:
+        return list(csv.DictReader(fh))
+
+
+def cmd_tickets(a):
+    rows = _rows(a.findings)
+    made, review = tickets.build(rows, tickets.load_groups(a.groups), prioritise.load_assets(a.assets), a.scan_date)
+    os.makedirs(a.out, exist_ok=True)
+    tickets.write(made, os.path.join(a.out, "tickets.csv"), tickets.FIELDS)
+    fields = ["ticket"] + prioritise.FIELDS
+    tickets.write(review, os.path.join(a.out, "review.csv"), fields)
+    tickets.write(rows, os.path.join(a.out, "findings.csv"), fields)
+    print(json.dumps({"findings": len(rows), "tickets": len(made), "review": len(review),
+                      "p1_tickets": sum(t["tier"] == "P1" for t in made)}, indent=2))
+
+
+def cmd_views(a):
+    after = parsers.latest_per_host(a.after) if a.after else None
+    path = os.path.join(a.folder, "views.html")
+    with open(path, "w", encoding="utf-8") as fh:
+        fh.write(views.render(_rows(os.path.join(a.folder, "findings.csv")), _rows(os.path.join(a.folder, "tickets.csv")),
+                              prioritise.load_assets(a.assets), after, _rows(a.exceptions) if a.exceptions else [],
+                              a.scan_date, a.label))
+    print(f"wrote {path}")
+
+
 def main(argv=None):
     p = argparse.ArgumentParser(prog="vmtriage", description="Scanner export -> KEV/EPSS -> POL-001 priority")
     sub = p.add_subparsers(dest="cmd", required=True)
@@ -89,6 +118,23 @@ def main(argv=None):
     d.add_argument("--as-of")
     d.add_argument("--note", help="Line shown under the title, e.g. which scans the data comes from")
     d.set_defaults(fn=cmd_dashboard)
+
+    t = sub.add_parser("tickets", help="Group ranked findings into one ticket per server and fix")
+    t.add_argument("findings")
+    t.add_argument("--scan-date", required=True)
+    t.add_argument("--assets", default=_here("config", "assets.csv"))
+    t.add_argument("--groups", default=_here("config", "ticket-groups.json"))
+    t.add_argument("--out", default="tickets")
+    t.set_defaults(fn=cmd_tickets)
+
+    v = sub.add_parser("views", help="One page with an executive, an owner and an analyst view")
+    v.add_argument("folder", help="The folder that the tickets command wrote")
+    v.add_argument("--scan-date", required=True)
+    v.add_argument("--assets", default=_here("config", "assets.csv"))
+    v.add_argument("--after", nargs="+", help="Nessus exports taken after the fixes, oldest first. A later scan of a server replaces earlier ones")
+    v.add_argument("--exceptions", help="CSV: id,server,risk,reason,accepted_by,accepted,ended")
+    v.add_argument("--label", default="")
+    v.set_defaults(fn=cmd_views)
 
     a = p.parse_args(argv)
     a.fn(a)

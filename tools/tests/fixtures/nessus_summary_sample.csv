@@ -1,0 +1,5 @@
+host,severity,cvss3,vpr,epss,plugin,name
+10.20.2.4,Critical,9.8,-,-,104722,Debian DSA-4043-1 : samba - security update
+10.20.2.8,High,8.8,-,-,166555,WinVerifyTrust Signature Validation CVE-2013-3900 Mitigation (EnableCertPaddingCheck)
+10.20.2.4,High,N/A,-,-,999999,Example finding with no CVSS score
+10.20.2.4,Info,N/A,-,-,10395,Microsoft Windows SMB Shares Enumeration
