@@ -69,7 +69,7 @@ Read those two figures with the register, not instead of it. They count tickets,
 
 ## The tool: `vmtriage`
 
-Scanner CSV in, ranked and owned work list out, with KEV, EPSS, due date, owner and approver on every row. Nineteen tests run in GitHub Actions; KEV and EPSS data refresh every Monday. [Docs](tools/README.md).
+Scanner CSV in, ranked and owned work list out, with KEV, EPSS, due date, owner and approver on every row. Twenty tests run in GitHub Actions; KEV and EPSS data refresh every Monday. [Docs](tools/README.md).
 
 ```bash
 PYTHONPATH=tools python -m vmtriage enrich <scanner exports...> --out findings.csv

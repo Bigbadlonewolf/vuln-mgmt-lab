@@ -58,7 +58,7 @@ def render(findings, tickets, assets, after, exceptions, scan_date, label) -> st
                    f'<tbody>{rows}</tbody></table></div></section>')
 
     data = [[f["tier"], name.get(f["ip"], f["ip"]), f["scanner"], f["title"], float(f["cvss"]), float(f["max_epss"]),
-             f["kev_cves"], f["ticket"], f["raw_id"]] for f in findings]
+             f["kev_cves"], f["ticket"], f["raw_id"], f["severity"]] for f in findings]
     fill = {
         "LABEL": esc(label), "DATE": _date(scan_date), "SHARE": f"{share}%", "TOP": esc(top), "TOPN": str(top_n),
         "P1": str(total), "BARS": bars, "N": str(len(findings)), "T": str(len(tickets)), "P1T": str(len(p1_t)),

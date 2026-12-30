@@ -143,6 +143,11 @@ class Tickets(unittest.TestCase):
         page = views.render(rows, made, self.ASSETS, None, [], "2026-12-28", "Lab")
         self.assertNotIn("</script><b>", page)
 
+    def test_analyst_rows_carry_the_scanner_severity(self):
+        rows, made, _ = self.build(("Nessus", "10.0.0.1", "SMB Signing not required", 5.3, ""))
+        page = views.render(rows, made, self.ASSETS, None, [], "2026-12-28", "Lab")
+        self.assertIn('"T-001","","High"]', page)
+
 
 class Metrics(unittest.TestCase):
     def test_matches_published_figures(self):

@@ -37,9 +37,9 @@ main{scroll-margin-top:90px}td:last-child{white-space:nowrap}.owner{margin-top:3
 
 <main id="owners" role="tabpanel" aria-labelledby="t-owners"><div class="band"><div class="in"><h1>What each owner has to fix</h1><p>The work list as it stood on %%DATE%%, before any fixes. Urgent work is first.</p><div class="tools"><select id="who" aria-label="Server"><option value="">All servers</option>%%SERVERS%%</select></div>%%OWNERS%%</div></div></main>
 
-<main id="analyst" role="tabpanel" aria-labelledby="t-analyst"><div class="band"><div class="in"><h1>Every finding</h1><p>%%N%% findings with the ticket each one went to. "Review" means no rule covered it.</p>
-<div class="tools"><input id="q" type="search" placeholder="Search title, CVE or ticket" aria-label="Search"><select id="fs" aria-label="Server"><option value="">All servers</option>%%SERVERS%%</select><select id="ft" aria-label="Priority"><option value="">All priorities</option><option>P1</option><option>P2</option><option>P3</option><option>P4</option></select></div>
-<p class="note" id="count" aria-live="polite"></p><div class="scroll"><table class="stack"><thead><tr><th>Priority</th><th>Server</th><th>Finding</th><th>CVSS</th><th>EPSS</th><th>On KEV list</th><th>Scanner</th><th>Ticket</th></tr></thead><tbody id="rows"></tbody></table></div><button id="more" style="margin-top:16px">Show 100 more</button></div></div></main>
+<main id="analyst" role="tabpanel" aria-labelledby="t-analyst"><div class="band"><div class="in"><h1>Every finding</h1><p>%%N%% findings with the ticket each one went to. "Review" means no rule covered it. Severity is the scanner's rating. Priority also counts known attacks, chance of attack and how important the server is.</p>
+<div class="tools"><input id="q" type="search" placeholder="Search severity, title, CVE or ticket" aria-label="Search"><select id="fs" aria-label="Server"><option value="">All servers</option>%%SERVERS%%</select><select id="ft" aria-label="Priority"><option value="">All priorities</option><option>P1</option><option>P2</option><option>P3</option><option>P4</option></select></div>
+<p class="note" id="count" aria-live="polite"></p><div class="scroll"><table class="stack"><thead><tr><th>Priority</th><th>Server</th><th>Finding</th><th>Severity</th><th>CVSS</th><th>EPSS</th><th>On KEV list</th><th>Scanner</th><th>Ticket</th></tr></thead><tbody id="rows"></tbody></table></div><button id="more" style="margin-top:16px">Show 100 more</button></div></div></main>
 
 <script>{
 const D=%%DATA%%,$=i=>document.getElementById(i),tabs=['executive','owners','analyst'];
@@ -48,9 +48,9 @@ const show=()=>{const h=tabs.includes(location.hash.slice(1))?location.hash.slic
 tabs.forEach(t=>$('t-'+t).onclick=()=>{location.hash=t;show();scrollTo(0,0)});addEventListener('hashchange',show);
 $('who').onchange=()=>document.querySelectorAll('.owner').forEach(o=>o.hidden=$('who').value&&o.dataset.server!==$('who').value);
 let limit=100;
-const draw=()=>{const q=$('q').value.toLowerCase(),s=$('fs').value,p=$('ft').value,hit=D.filter(r=>(!s||r[1]===s)&&(!p||r[0]===p)&&(!q||(r[3]+' '+r[6]+' '+r[7]).toLowerCase().includes(q)));
-$('rows').replaceChildren(...hit.slice(0,limit).map(r=>{const tr=document.createElement('tr');[r[0],r[1],r[3],r[4].toFixed(1),(r[5]>.999?'over 99.9':(r[5]*100).toFixed(1))+'%',r[6]?r[6].split(' ').length+(r[6].includes(' ')?' flaws':' flaw'):'No',r[2]+' '+r[8],r[7]].forEach((v,i)=>{const td=tr.insertCell();if(i===0){const b=document.createElement('span');b.className='tier '+r[0];b.textContent=v;td.append(b)}else td.textContent=v});return tr}));
-label($('rows').parentNode);$('count').textContent=`Showing ${Math.min(limit,hit.length)} of ${hit.length}`;$('more').hidden=hit.length<=limit};
+const draw=()=>{const q=$('q').value.trim().toLowerCase(),s=$('fs').value,p=$('ft').value,sev=['critical','high','medium','low'].includes(q),hit=D.filter(r=>(!s||r[1]===s)&&(!p||r[0]===p)&&(!q||(sev?r[9].toLowerCase()===q:[r[1],r[2],r[3],r[6],r[7],r[8],r[9]].join(' ').toLowerCase().includes(q))));
+$('rows').replaceChildren(...hit.slice(0,limit).map(r=>{const tr=document.createElement('tr');[r[0],r[1],r[3],r[9],r[4].toFixed(1),(r[5]>.999?'over 99.9':(r[5]*100).toFixed(1))+'%',r[6]?r[6].split(' ').length+(r[6].includes(' ')?' flaws':' flaw'):'No',r[2],r[7]].forEach((v,i)=>{const td=tr.insertCell();if(i===0){const b=document.createElement('span');b.className='tier '+r[0];b.textContent=v;td.append(b)}else td.textContent=v;if(i===7)td.title=r[8]});return tr}));
+label($('rows').parentNode);$('count').textContent=hit.length?`Showing ${Math.min(limit,hit.length)} of ${hit.length}`:'Nothing matches. Try critical, sudo, payroll, a CVE number or a ticket such as T-001, or set the lists back to All.';$('more').hidden=hit.length<=limit};
 ['q','fs','ft'].forEach(i=>$(i).oninput=()=>{limit=100;draw()});$('more').onclick=()=>{limit+=100;draw()};
 document.querySelectorAll('table.stack').forEach(label);draw();show();
 }</script></body></html>

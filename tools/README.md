@@ -59,7 +59,7 @@ Offline or reproducible runs: pass `--kev <file>` (KEV CSV or JSON) and `--epss 
 python -m unittest discover -s tools/tests
 ```
 
-Nineteen tests cover parsing, ticket grouping, the views page, KEV and EPSS lookups, tiering, the criticality uplift, ranking order and the published metrics. The metrics test checks that the tool reproduces the hand-calculated figures in METRICS.md: MTTR 1.6 days, 2.4 days to verified close, 10 of 10 on time.
+Twenty tests cover parsing, ticket grouping, the views page, KEV and EPSS lookups, tiering, the criticality uplift, ranking order and the published metrics. The metrics test checks that the tool reproduces the hand-calculated figures in METRICS.md: MTTR 1.6 days, 2.4 days to verified close, 10 of 10 on time.
 
 ## How well it matches manual triage
 
