@@ -26,7 +26,7 @@ How fast can these be closed, and how do we know they are really closed?
 | Ways in without a password | Many (backdoors, remote command services, default logins) | None found by three scanners, apart from the training web apps (PHP-CGI, TWiki), accepted in RA-001 |
 | Critical findings (OpenVAS) | 11 | 2 |
 | Open network ports | 28 | 12 |
-| Urgent problems fixed inside the 7-day target | | 10 of 10, in 0 to 3 days |
+| Urgent problems fixed inside the 7-day target | | 10 of 11, in 0 to 3 days. The other was accepted in writing |
 | Average time to fix (MTTR) | | 1.6 days per ticket ([how counted](../METRICS.md)) |
 | Licence cost | | $0 (free and community editions) |
 

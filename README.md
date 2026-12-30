@@ -1,8 +1,8 @@
 # Vulnerability Management Lab
 
-![Vulnerability Management Lab: MTTR 1.6 days per ticket, 10 of 10 P1 tickets on time, OpenVAS critical findings 11 to 2, no KEV left unmanaged](dashboard/social-preview.png)
+![Vulnerability Management Lab: MTTR 1.6 days per ticket, 10 of 11 P1 tickets fixed and 1 accepted, OpenVAS critical findings 11 to 2, no KEV left unmanaged](dashboard/social-preview.png)
 
-**Status: Programme closed 20 Dec 2026. The lab has been torn down.** One month (20 Nov – 20 Dec 2026), three scanners (OpenVAS, Nessus, Qualys), three simulated business units. 10 of 10 urgent (P1) tickets fixed on time, mean time to fix 1.6 days, every fix proved by a re-scan. 10 of 19 risks closed by retiring the machine, not by fixing it, so read the numbers as evidence of method, not scale.
+**Status: Programme closed 20 Dec 2026. The lab has been torn down.** One month (20 Nov – 20 Dec 2026), three scanners (OpenVAS, Nessus, Qualys), three simulated business units. 10 of 11 urgent (P1) tickets fixed on time, one accepted in writing, mean time to fix 1.6 days, every fix proved by a re-scan. 10 of 19 risks closed by retiring the machine, not by fixing it, so read the numbers as evidence of method, not scale.
 
 This is a home lab, not production. One person played every role, and every finding is from deliberately vulnerable lab machines. Every claim links to dated evidence.
 
@@ -10,7 +10,7 @@ This is a home lab, not production. One person played every role, and every find
 
 ## In one paragraph
 
-I built an isolated lab network and ran a vulnerability management program on it, end to end. I scanned it with three tools, ranked findings by what attackers actually use (CISA KEV, EPSS), not by CVSS alone, fixed the urgent ones on a deadline, and closed tickets only when a re-scan proved the fix. In Phase 1 I fixed 10 of 10 urgent tickets in 0 to 3 days. In Phase 2 I added two servers owned by simulated business units and switched to credentialed scans. That exposed problems the outside scans missed, and it uncovered three firewall control gaps (R-13, R-14, R-15), all closed. When a server could not be patched, I contained it, accepted the risk in writing for 30 days, and then retired it.
+I built an isolated lab network and ran a vulnerability management program on it, end to end. I scanned it with three tools, ranked findings by what attackers actually use (CISA KEV, EPSS), not by CVSS alone, fixed the urgent ones on a deadline, and closed tickets only when a re-scan proved the fix. In Phase 1 I fixed 10 of 11 urgent tickets in 0 to 3 days and accepted the other in writing. In Phase 2 I added two servers owned by simulated business units and switched to credentialed scans. That exposed problems the outside scans missed, and it uncovered three firewall control gaps (R-13, R-14, R-15), all closed. When a server could not be patched, I contained it, accepted the risk in writing for 30 days, and then retired it.
 
 ## What got fixed
 
@@ -28,7 +28,7 @@ I built an isolated lab network and ran a vulnerability management program on it
 | OpenVAS: critical / high | 11 / 8 | 2 / 3 |
 | Nessus: critical / high | 7 / 4 | 2 / 1 |
 | Qualys: confirmed findings (most severe level) | 74 (4) | 51 (0) |
-| Urgent (P1) tickets fixed on time | | 10 of 10 |
+| Urgent (P1) tickets fixed on time | | 10 of 11 |
 | Mean time to fix (MTTR) | | 1.6 days per ticket |
 | Urgent problems accepted as risk | | 1 ([RA-001](governance/RA-001_risk-acceptance_training-apps.md)) |
 
